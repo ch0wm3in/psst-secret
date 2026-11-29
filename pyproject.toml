@@ -20,6 +20,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "fakeredis>=2.37.0",
+    "playwright==1.64.1",
     "polib>=1.2.0",
     "pre-commit>=4.6.2",
     "pytest-django>=4.14.0",

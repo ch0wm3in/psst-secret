@@ -325,11 +325,13 @@ def test_statistics_live_totals_and_all_ranges(page, app_url, create_whisper):
     expect(page.get_by_text("No whispers submitted in this period.")).to_be_visible()
     send_url = create_whisper()
     _reveal(page, send_url)
+    expect(page.locator("#decrypted-content")).to_be_visible()
     submit_url, receive_url = create_whisper(kind="receive")
     page.goto(app_url + "/stats")
     expect(page.locator("dl").first.locator("dd")).to_have_text(["1", "1", "0", "1"])
     _submit(page, submit_url)
     _reveal(page, receive_url)
+    expect(page.locator("#decrypted-content")).to_be_visible()
     page.goto(app_url + "/stats")
     expect(page.locator("dl").first.locator("dd")).to_have_text(["2", "1", "1", "2"])
     for preset in ("1d", "1w", "1m", "3m", "6m", "1y"):

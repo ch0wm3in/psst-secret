@@ -190,6 +190,7 @@ def test_plain_text_mode_sends_raw_content(page, app_url):
     page.goto(app_url)
     _editor(page).click()
     page.get_by_role("button", name="Bold", exact=True).click()
+    expect(_editor(page)).to_be_focused()
     page.keyboard.type("formatted")
     toggle = page.get_by_role("button", name="Plain text")
     toggle.click()
