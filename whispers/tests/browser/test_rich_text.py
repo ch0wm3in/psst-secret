@@ -23,20 +23,27 @@ def _editor(page):
     return page.locator("[data-rich-editor] .psst-editor")
 
 
+@pytest.mark.smoke
 def test_markdown_whisper_round_trip(page, app_url):
     page.goto(app_url)
     expect(page.locator("#whisper")).to_be_hidden()
     expect(page.locator("[data-rich-editor-count]")).to_have_text("0 characters")
     _editor(page).click()
-    page.get_by_role("button", name="Heading 1").click()
+    expect(_editor(page)).to_be_focused()
+    h1 = page.get_by_role("button", name="Heading 1")
+    h1.click()
+    expect(h1).to_have_attribute("aria-pressed", "true")
+    expect(_editor(page)).to_be_focused()
     page.keyboard.type("Server access")
     page.keyboard.press("Enter")
     bold = page.get_by_role("button", name="Bold", exact=True)
     bold.click()
     expect(bold).to_have_attribute("aria-pressed", "true")
+    expect(_editor(page)).to_be_focused()
     page.keyboard.type("password")
     bold.click()
     expect(bold).to_have_attribute("aria-pressed", "false")
+    expect(_editor(page)).to_be_focused()
     page.keyboard.type(" below")
     expect(page.locator("#whisper")).to_have_value(
         "# Server access\n\n**password** below"
@@ -90,6 +97,7 @@ def test_formatted_whisper_preserves_whitespace(page, app_url, create_whisper, k
     assert page.locator("#decrypted-content").text_content() == content
 
 
+@pytest.mark.smoke
 def test_markdown_rendering_blocks_unsafe_content(page, app_url):
     page.goto(app_url)
     html = page.evaluate(
@@ -110,13 +118,33 @@ def test_markdown_rendering_blocks_unsafe_content(page, app_url):
     assert page.evaluate("window.pwned") is None
 
 
-def test_link_dialog_rejects_unsafe_urls(page, app_url):
+def test_link_dialog(page, app_url):
     page.goto(app_url)
     _editor(page).click()
+    link = page.get_by_role("button", name="Link", exact=True)
+    link.click()
+    dialog = page.get_by_role("dialog", name="Insert link")
+    dialog.get_by_label("URL").fill("https://example.com")
+    dialog.get_by_role("button", name="Cancel").click()
+    expect(dialog).to_be_hidden()
+    expect(page.locator("#whisper")).to_have_value("")
+
+    link.click()
+    dialog.get_by_label("URL").fill("mailto:team@example.com")
+    dialog.get_by_label("Link text").fill("Email us")
+    dialog.get_by_role("button", name="Save link").click()
+    expect(page.locator("#whisper")).to_have_value(
+        "[Email us](mailto:team@example.com)"
+    )
+    expect(_editor(page)).to_be_focused()
+
+    _editor(page).click()
+    page.keyboard.press("ControlOrMeta+a")
+    page.keyboard.press("Backspace")
+    expect(page.locator("#whisper")).to_have_value("")
     page.keyboard.type("docs")
     page.keyboard.press("ControlOrMeta+a")
-    page.get_by_role("button", name="Link", exact=True).click()
-    dialog = page.get_by_role("dialog", name="Insert link")
+    link.click()
     expect(dialog).to_be_visible()
     expect(dialog.get_by_label("Link text")).to_be_hidden()
     url = dialog.get_by_label("URL")
@@ -132,31 +160,11 @@ def test_link_dialog_rejects_unsafe_urls(page, app_url):
     expect(dialog).to_be_hidden()
     expect(page.locator("#whisper")).to_have_value("[docs](https://example.com/help)")
 
-    page.get_by_role("button", name="Link", exact=True).click()
+    link.click()
     expect(url).to_have_value("https://example.com/help")
     dialog.get_by_role("button", name="Remove link").click()
     expect(dialog).to_be_hidden()
     expect(page.locator("#whisper")).to_have_value("docs")
-
-
-def test_link_dialog_inserts_text_and_cancels(page, app_url):
-    page.goto(app_url)
-    _editor(page).click()
-    link = page.get_by_role("button", name="Link", exact=True)
-    link.click()
-    dialog = page.get_by_role("dialog", name="Insert link")
-    dialog.get_by_label("URL").fill("https://example.com")
-    dialog.get_by_role("button", name="Cancel").click()
-    expect(dialog).to_be_hidden()
-    expect(page.locator("#whisper")).to_have_value("")
-    link.click()
-    dialog.get_by_label("URL").fill("mailto:team@example.com")
-    dialog.get_by_label("Link text").fill("Email us")
-    dialog.get_by_role("button", name="Save link").click()
-    expect(page.locator("#whisper")).to_have_value(
-        "[Email us](mailto:team@example.com)"
-    )
-    expect(_editor(page)).to_be_focused()
 
 
 def test_secret_generator_inserts_into_editor(page, app_url):
@@ -176,7 +184,10 @@ def test_markdown_submission_to_receive_request(page, create_whisper):
     submit_url, view_url = create_whisper(kind="receive")
     page.goto(submit_url)
     _editor(page).click()
-    page.get_by_role("button", name="Bulleted list").click()
+    bullets = page.get_by_role("button", name="Bulleted list")
+    bullets.click()
+    expect(bullets).to_have_attribute("aria-pressed", "true")
+    expect(_editor(page)).to_be_focused()
     page.keyboard.type("first")
     page.keyboard.press("Enter")
     page.keyboard.type("second")

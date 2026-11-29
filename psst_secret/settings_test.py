@@ -1,13 +1,6 @@
-import environ
-
 from whispers.apps import WhispersConfig
 
 from .settings import *  # noqa: F401, F403
-
-env = environ.Env(
-    # Set casting, default value
-    DEBUG=(bool, False)
-)
 
 
 class WhispersTestConfig(WhispersConfig):
@@ -26,6 +19,10 @@ PSST_ENABLE_RECEIVE_ACCESS = False
 PSST_RECEIVE_ACCESS_DEFAULT = False
 PSST_FORCE_RECEIVE_ACCESS = False
 PSST_ENABLE_RECEIVE_HISTORY = False
+PSST_ENABLE_API_TOKENS = False
+PSST_ENABLE_API_TOKEN_MANUAL_CODE = False
+PSST_API_TOKEN_EXTENSION_REDIRECT_URIS = []
+PSST_ENABLE_THEMES = False
 
 # Keep tests independent of white-label and deployment values in a developer's .env.
 PSST_BRAND_NAME = "psst-secret"
@@ -44,5 +41,5 @@ STORAGES = {
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
 DATABASES = {
-    "default": env.db_url("DATABASE_URL", default="sqlite:///:memory"),
+    "default": env.db_url("DATABASE_URL", default="sqlite:///:memory"),  # noqa: F405
 }

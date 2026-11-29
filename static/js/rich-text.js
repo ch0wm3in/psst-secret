@@ -184,6 +184,11 @@
         }
 
         buttons.forEach(function (button) {
+            // Keep focus in the editor on pointer clicks so keystrokes are never
+            // routed to the toolbar button while focus is restored.
+            button.addEventListener('mousedown', function (event) {
+                event.preventDefault();
+            });
             button.addEventListener('click', function () {
                 var name = button.getAttribute('data-command');
                 if (name === 'link') {

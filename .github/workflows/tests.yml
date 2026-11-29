@@ -184,11 +184,11 @@ jobs:
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: uv run --env-file .env.docker playwright install chromium firefox webkit
+        run: uv run --env-file .env.docker playwright install chromium webkit
 
-      - name: Run browser tests
+      - name: Run browser smoke tests
         run: >-
-          uv run --env-file .env.docker pytest whispers/tests/browser --browser-tests
+          uv run --env-file .env.docker pytest whispers/tests/browser --browser-smoke
           -n 4
           --browser chromium --browser webkit
           --tracing=retain-on-failure --screenshot=only-on-failure

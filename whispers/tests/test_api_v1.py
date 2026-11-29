@@ -541,7 +541,7 @@ class WhisperStatusTests(TestCase):
             },
         }
     )
-    def test_status_has_its_own_rate_limit(self):
+    def test_status_rate_limit(self):
         from whispers.views import WhisperStatusThrottle
 
         whisper = self._request()
@@ -550,31 +550,17 @@ class WhisperStatusTests(TestCase):
             "DEFAULT_THROTTLE_RATES"
         ]
         self.addCleanup(setattr, WhisperStatusThrottle, "THROTTLE_RATES", original)
-        codes = [self._status(whisper.id).status_code for _ in range(3)]
-        self.assertEqual(codes, [200, 200, 429])
-        self.assertEqual(
-            self._reveal(whisper.id).status_code, 404, "reveal limit is separate"
-        )
 
-    @override_settings(
-        REST_FRAMEWORK={
-            **_TEST_REST_FRAMEWORK,
-            "DEFAULT_THROTTLE_RATES": {
-                **_TEST_REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"],
-                "whisper_status": "2/minute",
-            },
-        }
-    )
-    def test_status_rate_limit_applies_to_authenticated_users(self):
-        from whispers.views import WhisperStatusThrottle
-
-        whisper = self._request()
-        self.client.force_login(User.objects.create_user("status-reader"))
-
-        original = WhisperStatusThrottle.THROTTLE_RATES
-        WhisperStatusThrottle.THROTTLE_RATES = settings.REST_FRAMEWORK[
-            "DEFAULT_THROTTLE_RATES"
-        ]
-        self.addCleanup(setattr, WhisperStatusThrottle, "THROTTLE_RATES", original)
-        codes = [self._status(whisper.id).status_code for _ in range(3)]
-        self.assertEqual(codes, [200, 200, 429])
+        for authenticated in (False, True):
+            with self.subTest(authenticated=authenticated):
+                cache.clear()
+                if authenticated:
+                    self.client.force_login(User.objects.create_user("status-reader"))
+                codes = [self._status(whisper.id).status_code for _ in range(3)]
+                self.assertEqual(codes, [200, 200, 429])
+                if not authenticated:
+                    self.assertEqual(
+                        self._reveal(whisper.id).status_code,
+                        404,
+                        "reveal limit is separate",
+                    )
