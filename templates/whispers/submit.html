@@ -109,13 +109,13 @@
         if (mode === 'file') {
             textMode.classList.add('hidden');
             fileMode.classList.remove('hidden');
-            tabFile.className = tabFile.className.replace('bg-gray-800 text-gray-400', 'bg-brand-600 text-on-accent');
-            tabText.className = tabText.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400');
+            tabFile.className = tabFile.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
+            tabText.className = tabText.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
         } else {
             fileMode.classList.add('hidden');
             textMode.classList.remove('hidden');
-            tabText.className = tabText.className.replace('bg-gray-800 text-gray-400', 'bg-brand-600 text-on-accent');
-            tabFile.className = tabFile.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400');
+            tabText.className = tabText.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
+            tabFile.className = tabFile.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
         }
     }
 

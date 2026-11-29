@@ -147,6 +147,7 @@ def test_drawer_lists_entries_and_is_keyboard_accessible(page, app_url):
     expect(_card(page)).to_have_count(1)
 
 
+@pytest.mark.browser_settings(PSST_ENABLE_RECEIVE_HISTORY=True, PSST_ENABLE_THEMES=True)
 def test_drawer_fits_mobile_viewport(page, app_url):
     _create_saved(page, app_url)
     page.set_viewport_size({"width": 360, "height": 640})

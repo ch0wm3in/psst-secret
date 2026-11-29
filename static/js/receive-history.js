@@ -631,6 +631,7 @@
                 node.classList.toggle('text-on-accent', active);
                 node.classList.toggle('bg-gray-800', !active);
                 node.classList.toggle('text-gray-400', !active);
+                node.classList.toggle('hover:text-white', !active);
             });
             clearButton.disabled = all.length === 0;
             empty.classList.toggle('hidden', shown.length > 0);

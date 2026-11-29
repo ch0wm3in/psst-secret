@@ -29,7 +29,9 @@ def _contrast_ratio(colors):
     return (high + 0.05) / (low + 0.05)
 
 
-@pytest.mark.browser_settings(PSST_ENABLE_STATS=True, PSST_ENABLE_RICH_TEXT=True)
+@pytest.mark.browser_settings(
+    PSST_ENABLE_STATS=True, PSST_ENABLE_RICH_TEXT=True, PSST_ENABLE_THEMES=True
+)
 def test_selectable_themes(page, app_url):
     page.goto(app_url)
     html = page.locator("html")
@@ -72,7 +74,9 @@ def test_selectable_themes(page, app_url):
     expect(page.locator(":focus-visible")).to_have_css("outline-width", "3px")
 
 
-@pytest.mark.browser_settings(ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True)
+@pytest.mark.browser_settings(
+    ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_THEMES=True
+)
 def test_theme_on_sign_in_and_invalid_preference(page, app_url):
     page.goto(app_url + "/login/")
     page.evaluate("localStorage.setItem('psst-theme', 'invalid')")
@@ -96,8 +100,35 @@ def test_themes_can_be_disabled(page, app_url):
         page.goto(app_url + path)
         expect(page.get_by_role("combobox", name="Theme")).to_have_count(0)
         expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+        expect(page.locator('script[src$="/theme-preference.min.js"]')).to_have_count(0)
 
     assert page.evaluate("localStorage.getItem('psst-theme')") == "light"
+
+
+@pytest.mark.browser_settings(PSST_ENABLE_THEMES=True, PSST_ENABLE_RECEIVE_HISTORY=True)
+def test_selected_controls_keep_accent_text_on_hover(page, app_url, create_whisper):
+    submit_url, _ = create_whisper(kind="receive")
+    page.get_by_role("combobox", name="Theme").select_option("high-contrast")
+
+    def select_and_check(active, inactive):
+        page.locator(active).click()
+        expect(page.locator(active)).to_have_css("color", "rgb(0, 0, 0)")
+        page.locator(inactive).hover()
+        expect(page.locator(inactive)).to_have_css("color", "rgb(255, 255, 255)")
+
+    page.goto(app_url)
+    select_and_check("#tab-file", "#tab-text")
+    select_and_check("#tab-text", "#tab-file")
+    select_and_check("#tab-receive", "#tab-send")
+    select_and_check("#tab-send", "#tab-receive")
+    page.locator("#generate-secret-options-btn").click()
+    select_and_check("#sg-tab-passphrase", "#sg-tab-password")
+
+    page.goto(submit_url)
+    select_and_check("#tab-file", "#tab-text")
+
+    page.goto(app_url + "/receives")
+    select_and_check('[data-receive-filter="pending"]', '[data-receive-filter="all"]')
 
 
 def test_navigation_optional_features_and_not_found(page, app_url):

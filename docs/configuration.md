@@ -179,7 +179,7 @@ infrastructure logs need their own retention policies.
 | `PSST_BRAND_LOGO_URL` | Logo replacing the lock icon in the navigation bar, sign-in page, and email headers. | _(lock icon)_ |
 | `PSST_BRAND_FAVICON_URL` | Favicon replacing the default lock icon (drawn in the `400` brand shade). | _(lock icon)_ |
 | `BRAND_COLORS` | Tailwind palette as JSON (shade → hex). The Dark theme uses it unchanged; other themes use their own UI accents for contrast. | Teal |
-| `PSST_ENABLE_THEMES` | Set to `False` to hide the theme picker and always use Dark, even when a visitor has a saved theme. | `True` |
+| `PSST_ENABLE_THEMES` | Set to `True` to show the theme picker. When disabled, the site always uses Dark and ignores saved preferences. | `False` |
 | `PSST_HIDE_SOCIAL_LINKS` | Hide the footer GitHub link and show the version as plain text. | `False` |
 | `PSST_HIDE_FOOTER_TEXT` | Hide the `<name> — Psst! Don't tell anyone.` footer tagline. | `False` |
 | `PSST_HIDE_NAV_BRAND_NAME` | Hide the name next to the logo (it stays in tab titles and for screen readers). | `False` |
