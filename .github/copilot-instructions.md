@@ -49,6 +49,7 @@ Whenever user-facing strings are added or changed in templates, Python, or JavaS
 - Templates use the existing dark theme: `bg-gray-950/900/800`, `border-gray-700/800`, `text-gray-*`, and `brand-*`. Do not add CDNs or frontend dependencies.
 - When new functionality is added, make sure to write playwright tests to cover it.
 - We only run playwright tests with the browsers `chromium`, `webkit`. `firefox` is not used in the test suite, as it is too unstable.
+- Only add tests that would catch a real regression in behaviour: security/crypto guarantees, auth and permissions, API contracts, email content, end-to-end user flows, or a specific bug fix. Don't write tests that only assert markup or copy, such as a div, id, class, data-attribute, script/link tag, icon or heading, or that restate templates, settings, constants or defaults. Don't duplicate coverage across the Django and Playwright layers; keep whichever test is cheaper. Selectors are fine for driving user actions, but don't make them the thing under test.
 
 ## About page
 - The about page serves as a brief introduction to the project, its purpose, and key features.

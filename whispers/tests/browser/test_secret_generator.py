@@ -212,7 +212,6 @@ def test_entropy_estimate_respects_constrained_minima(page, app_url):
     page.locator("#sg-min-digits").fill("15")
     entropy = page.locator("#sg-entropy")
     expect(entropy).to_have_text("Estimated strength: ≈ 49 bits")
-    expect(entropy).to_have_class(re.compile(r"\btext-red-400\b"))
     secret = page.locator("#sg-preview").text_content()
     assert re.fullmatch(r"[A-HJ-NP-Z2-9]{16}", secret)
     assert len(re.findall(r"[0-9]", secret)) >= 15
@@ -295,7 +294,6 @@ def test_generator_api_presets(page, app_url):
             clampedLength: G.resolveOptions({type: 'password', length: 1000}).length,
             clampedWords: G.resolveOptions('passphrase', {words: 1}).words,
             entropy: Math.round(G.estimateEntropy('passphrase')),
-            frozen: Object.isFrozen(G.PRESETS.password),
             wordlist: window.PsstWordlistEN.length,
         };
     }""")
@@ -315,5 +313,4 @@ def test_generator_api_presets(page, app_url):
     assert result["clampedLength"] == 128
     assert result["clampedWords"] == 3
     assert result["entropy"] == 83
-    assert result["frozen"]
     assert result["wordlist"] == 7776

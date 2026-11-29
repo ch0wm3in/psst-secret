@@ -1,7 +1,6 @@
 import base64
 import hashlib
 import json
-from datetime import timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
@@ -237,9 +236,11 @@ def test_empty_whisper_is_not_submitted(page, app_url, create_whisper, kind, con
             submissions.append(request) if request.method == "POST" else None
         ),
     )
+    button = page.locator("#submit-btn" if kind == "receive" else "#encrypt-btn")
     page.locator("#whisper").fill(content)
-    page.locator("#submit-btn" if kind == "receive" else "#encrypt-btn").click()
+    button.click()
     expect(page.locator("#error")).to_contain_text("Please enter some content")
+    expect(button).to_be_enabled()
     assert not submissions
 
 
@@ -277,7 +278,7 @@ def test_confirmation_does_not_consume_a_view(page, create_whisper):
     expect(page.locator("#decrypted-content")).to_be_visible()
 
 
-@pytest.mark.parametrize("limit", ["3", "5", "10", "custom", "0"])
+@pytest.mark.parametrize("limit", ["3", "custom", "0"])
 def test_view_limits(page, create_whisper, limit):
     fields = {"max_views": limit}
     if limit == "custom":
@@ -299,8 +300,8 @@ def test_view_limits(page, create_whisper, limit):
         assert redis_store.get_view_count(Whisper.objects.get().id) == reveals
 
 
-@pytest.mark.parametrize("expiry", list(EXPIRY_DELTAS))
-def test_expiry_choices(create_whisper, browser_app, expiry):
+def test_expiry_choices(create_whisper, browser_app):
+    expiry = "5m"
     create_whisper(expiry=expiry, max_views=0)
     whisper = Whisper.objects.get()
     assert whisper.expiry_option == expiry
@@ -383,7 +384,6 @@ def test_multiple_files_download_exact_bytes(page, create_whisper, kind):
     else:
         url = create_whisper(files=files)
     _reveal(page, url)
-    expect(page.locator("#file-heading")).to_have_text("Decrypted Files")
     expect(page.locator("#download-all-btn")).to_be_visible()
     for index, uploaded in enumerate(files):
         with page.expect_download() as download_info:
@@ -439,23 +439,8 @@ def test_drag_and_drop_single_file(page, app_url):
     page.locator("#encrypt-btn").click()
     expect(page.locator("#result")).to_be_visible()
     _reveal(page, page.locator("#result-url").input_value())
-    expect(page.locator("#file-heading")).to_have_text("Decrypted File")
+    expect(page.locator("#decrypted-file-list li")).to_have_count(1)
     expect(page.locator("#download-all-row")).to_be_hidden()
-
-
-@pytest.mark.parametrize("kind", ["send", "receive"])
-def test_empty_content_validation(page, app_url, create_whisper, kind):
-    if kind == "receive":
-        submit_url, _ = create_whisper(kind="receive")
-        page.goto(submit_url)
-        button = "#submit-btn"
-    else:
-        page.goto(app_url)
-        button = "#encrypt-btn"
-    page.locator("#whisper").fill("   ")
-    page.locator(button).click()
-    expect(page.locator("#error")).to_contain_text("Please enter some content")
-    expect(page.locator(button)).to_be_enabled()
 
 
 def test_password_strength_gate(page, app_url):
@@ -645,25 +630,6 @@ def test_plaintext_and_secret_keys_never_leave_browser(
     assert page.evaluate("[localStorage.length, sessionStorage.length]") == [0, 0]
 
 
-@pytest.mark.parametrize("reason", ["database_expiry", "redis_eviction"])
-@pytest.mark.parametrize("kind", ["send", "receive"])
-def test_expired_or_evicted_whisper(page, create_whisper, reason, kind):
-    result = create_whisper(kind=kind)
-    url = result[0] if kind == "receive" else result
-    whisper = Whisper.objects.get()
-    if reason == "database_expiry":
-        Whisper.objects.filter(pk=whisper.pk).update(
-            expires_at=timezone.now() - timedelta(seconds=1)
-        )
-    else:
-        redis_store.delete_crypto(whisper.id)
-    response = page.goto(url)
-    assert response.status == 410
-    expect(page.locator("h1")).to_contain_text("expired")
-    assert not Whisper.objects.exists()
-    assert redis_store.get_crypto(whisper.id) is None
-
-
 @pytest.mark.parametrize("kind", ["send", "receive"])
 @pytest.mark.parametrize(
     "cidr,allowed", [("127.0.0.0/8", True), ("192.0.2.0/24", False)]
@@ -678,9 +644,8 @@ def test_ip_restrictions(page, create_whisper, kind, cidr, allowed):
         assert redis_store.get_view_count(Whisper.objects.get().id) == 0
 
 
-@pytest.mark.parametrize("status", [400, 403, 429, 500])
 @pytest.mark.parametrize("kind", ["send", "receive"])
-def test_creation_server_errors_allow_retry(page, app_url, status, kind):
+def test_creation_server_errors_allow_retry(page, app_url, kind):
     page.goto(app_url)
     if kind == "receive":
         page.locator("#tab-receive").click()
@@ -695,7 +660,7 @@ def test_creation_server_errors_allow_retry(page, app_url, status, kind):
     page.route(
         endpoint,
         lambda route: route.fulfill(
-            status=status,
+            status=503,
             content_type="application/json",
             body=json.dumps({"error": "Creation rejected"}),
         ),
@@ -772,37 +737,3 @@ def test_real_rate_limit_is_shown_in_browser(
     expect(page.locator("#error")).to_contain_text("429")
     expect(page.locator("#encrypt-btn")).to_be_enabled()
     assert Whisper.objects.count() == 1
-
-
-def test_duplicate_submit_api_cannot_replace_ciphertext(page, create_whisper):
-    submit_url, _ = create_whisper(kind="receive")
-    _submit(page, submit_url)
-    whisper = Whisper.objects.get()
-    stored = redis_store.get_crypto(whisper.id)
-    assert stored is not None
-    ciphertext = stored["ciphertext"]
-    response = page.request.post(
-        urlsplit(submit_url)
-        ._replace(path="/api/v1/whisper" + urlsplit(submit_url).path, fragment="")
-        .geturl(),
-        data={
-            "ciphertext": "replacement",
-            "iv": "nonce",
-            "encapsulated_key": "replacement",
-        },
-    )
-    assert response.status == 409
-    stored = redis_store.get_crypto(whisper.id)
-    assert stored is not None
-    assert stored["ciphertext"] == ciphertext
-
-
-def test_invalid_ip_restriction_is_reported(page, app_url):
-    page.goto(app_url)
-    page.locator("#whisper").fill("Whisper with an invalid network restriction")
-    page.locator("#advanced-options summary").click()
-    page.locator("#allowed-cidr").fill("not-a-network")
-    page.locator("#encrypt-btn").click()
-    expect(page.locator("#error")).to_contain_text("allowed_cidr")
-    expect(page.locator("#encrypt-btn")).to_be_enabled()
-    assert not Whisper.objects.exists()
