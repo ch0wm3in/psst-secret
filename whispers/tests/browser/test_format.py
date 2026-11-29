@@ -101,6 +101,7 @@ def _vectors(mode):
     return vectors["cases"]
 
 
+@pytest.mark.smoke
 @pytest.mark.parametrize("mode", ["send", "password", "receive"])
 def test_bundled_crypto_matches_format_vectors(page, app_url, mode):
     cases = _vectors(mode)
@@ -240,6 +241,7 @@ def test_unknown_request_version_is_not_submitted(page, create_whisper, legacy_l
     assert (stored["v"], stored["ciphertext"]) == (2, "")
 
 
+@pytest.mark.smoke
 def test_mismatched_fingerprint_is_not_submitted(page, create_whisper):
     submit_url, _ = create_whisper(kind="receive")
     base = submit_url.split("#", 1)[0]

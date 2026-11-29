@@ -12,6 +12,7 @@ pytestmark = [
 ]
 
 
+@pytest.mark.smoke
 @pytest.mark.browser_settings(
     ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, MIDDLEWARE=django_settings.MIDDLEWARE
 )
@@ -80,6 +81,7 @@ def test_authentication_required_to_submit(
     expect(page.locator("#decrypted-content")).to_be_visible()
 
 
+@pytest.mark.smoke
 @pytest.mark.browser_settings(
     ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_RECEIVE_ACCESS=True
 )

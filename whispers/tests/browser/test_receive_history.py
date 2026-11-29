@@ -74,6 +74,7 @@ def test_disabled_instance_has_no_history_ui(page, app_url, create_whisper):
     assert page.goto(app_url + "/receives").status == 404
 
 
+@pytest.mark.smoke
 def test_history_is_opt_in_and_writes_nothing_by_default(page, app_url, create_whisper):
     page.goto(app_url)
     page.locator("#tab-receive").click()
@@ -177,6 +178,7 @@ def test_submission_updates_status_without_consuming_a_view(page, app_url):
     assert redis_store.get_crypto(whisper.id)["ciphertext"]
 
 
+@pytest.mark.smoke
 def test_view_whisper_decrypts_locally_and_burn_removes_entry(page, app_url):
     submit_url, _ = _create_saved(page, app_url)
     _submit(page, submit_url, content="Burn after reading reply")

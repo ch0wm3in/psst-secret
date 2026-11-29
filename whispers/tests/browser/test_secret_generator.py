@@ -32,6 +32,7 @@ def _open_generator(page):
     return dialog
 
 
+@pytest.mark.smoke
 def test_quick_generate_inserts_secure_password(page, app_url):
     page.goto(app_url)
     whisper = page.locator("#whisper")

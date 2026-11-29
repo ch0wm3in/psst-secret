@@ -109,6 +109,7 @@ def test_protected_whisper_cannot_use_legacy_link(page, create_whisper, kind, pa
     assert redis_store.get_crypto(whisper.id)["reveal_token_hash"]
 
 
+@pytest.mark.smoke
 def test_text_round_trip_and_burn(page, app_url):
     page.goto(app_url)
     page.locator("#whisper").fill("A private browser-only whisper")
@@ -268,6 +269,7 @@ def test_whitespace_only_text_allows_file_upload(page, app_url, create_whisper, 
     assert Path(download.value.path()).read_bytes() == b"file content"
 
 
+@pytest.mark.smoke
 def test_confirmation_does_not_consume_a_view(page, create_whisper):
     url = create_whisper()
     for _ in range(2):
@@ -321,6 +323,7 @@ def test_expiry_choices(create_whisper, browser_app):
     )
 
 
+@pytest.mark.smoke
 @pytest.mark.parametrize("kind", ["send", "receive"])
 def test_password_round_trip_and_wrong_password(page, create_whisper, kind):
     result = create_whisper(kind=kind, password=PASSWORD)
@@ -344,6 +347,7 @@ def test_password_round_trip_and_wrong_password(page, create_whisper, kind):
     expect(page.locator("#decrypted-content")).to_have_text(plaintext)
 
 
+@pytest.mark.smoke
 def test_receive_pending_submission_and_duplicate(page, create_whisper):
     submit_url, view_url = create_whisper(kind="receive")
     assert (
@@ -364,6 +368,7 @@ def test_receive_pending_submission_and_duplicate(page, create_whisper):
     )
 
 
+@pytest.mark.smoke
 @pytest.mark.parametrize("kind", ["send", "receive"])
 def test_multiple_files_download_exact_bytes(page, create_whisper, kind):
     files = [
@@ -581,6 +586,7 @@ def test_submit_fingerprint_required_and_checked(page, create_whisper, bad_fragm
     assert not stored["ciphertext"]
 
 
+@pytest.mark.smoke
 @pytest.mark.parametrize("kind", ["send", "receive"])
 @pytest.mark.parametrize("password", ["", PASSWORD])
 def test_plaintext_and_secret_keys_never_leave_browser(

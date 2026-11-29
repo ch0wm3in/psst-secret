@@ -25,6 +25,7 @@ def _contrast_ratio(colors):
     return (high + 0.05) / (low + 0.05)
 
 
+@pytest.mark.smoke
 @pytest.mark.browser_settings(
     PSST_ENABLE_STATS=True, PSST_ENABLE_RICH_TEXT=True, PSST_ENABLE_THEMES=True
 )
@@ -121,7 +122,10 @@ def test_selected_controls_keep_accent_text_on_hover(page, app_url, create_whisp
     select_and_check('[data-receive-filter="pending"]', '[data-receive-filter="all"]')
 
 
-@pytest.mark.parametrize("language", ["en", "da", "cs", "sv", "fil"])
+@pytest.mark.parametrize(
+    "language",
+    ["en", pytest.param("da", marks=pytest.mark.smoke), "cs", "sv", "fil"],
+)
 def test_language_switching_translates_html_and_javascript(page, app_url, language):
     page.goto(app_url)
     page.locator('select[name="language"]').select_option(language)
@@ -160,6 +164,7 @@ def test_statistics_live_totals_and_all_ranges(page, app_url, create_whisper):
     assert HourlyWhisperStats.objects.count() == 1
 
 
+@pytest.mark.smoke
 @pytest.mark.browser_settings(
     PSST_ENABLE_EMAIL=True,
     MAILERS={"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}},
@@ -273,6 +278,7 @@ def test_legacy_file_sanitizes_filename(page, create_whisper):
     assert download_info.value.suggested_filename == "_.._private.txt"
 
 
+@pytest.mark.smoke
 def test_encrypted_html_is_rendered_as_text(page, create_whisper):
     content = '<img src=x onerror="window.whisperXss=true"><script>window.whisperXss=true</script>'
     url = create_whisper(content=content)

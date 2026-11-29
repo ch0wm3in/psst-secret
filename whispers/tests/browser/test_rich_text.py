@@ -23,6 +23,7 @@ def _editor(page):
     return page.locator("[data-rich-editor] .psst-editor")
 
 
+@pytest.mark.smoke
 def test_markdown_whisper_round_trip(page, app_url):
     page.goto(app_url)
     expect(page.locator("#whisper")).to_be_hidden()
@@ -90,6 +91,7 @@ def test_formatted_whisper_preserves_whitespace(page, app_url, create_whisper, k
     assert page.locator("#decrypted-content").text_content() == content
 
 
+@pytest.mark.smoke
 def test_markdown_rendering_blocks_unsafe_content(page, app_url):
     page.goto(app_url)
     html = page.evaluate(

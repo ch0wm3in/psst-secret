@@ -88,6 +88,7 @@ def _start_sign_in(page, app_url, redirect_uri, user=None):
     return verifier
 
 
+@pytest.mark.smoke
 def test_loopback_sign_in_issues_token_that_can_be_revoked(
     page, app_url, verified_user, loopback
 ):

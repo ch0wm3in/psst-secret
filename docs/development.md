@@ -131,7 +131,8 @@ The Docker entrypoint compiles messages on startup. To add a language, add it to
 
 ```bash
 pytest -n 4                                  # Django tests (browser tests skipped)
-pytest --browser-tests -n 4                  # Django and browser tests
+pytest --browser-smoke -n 4                  # Django and browser smoke tests
+pytest --browser-tests -n 4                  # Django and all browser tests
 ```
 
 Adjust `-n` to your machine, or use `-n 0` to run sequentially. Before committing, run
@@ -144,10 +145,20 @@ against an isolated live server, with a fresh fake Redis and test database per t
 No running app or Redis is needed, and they must never target a deployed instance. Set
 `DATABASE_URL=sqlite:///:memory:` to run without PostgreSQL.
 
+Browser tests are split into two groups:
+
+- **Smoke tests** (`@pytest.mark.smoke`, enabled with `--browser-smoke`): fast core
+  end-to-end flows and client-side security checks run on every pull request in CI.
+- **Complementary tests** (all other browser tests, enabled with `--browser-complementary`
+  or included in `--browser-tests`): extended compatibility, translation, error-recovery,
+  and multi-tab edge cases run locally by developers.
+
 ```bash
 playwright install chromium webkit   # once; on Linux also: playwright install-deps
 npm ci --prefix theme/static_src
 python manage.py tailwind build              # after changing JavaScript or templates
+pytest whispers/tests/browser --browser-smoke -n 4 --browser chromium --browser webkit
+pytest whispers/tests/browser --browser-complementary -n 4 --browser chromium --browser webkit
 pytest whispers/tests/browser --browser-tests -n 4 --browser chromium --browser webkit # Firefox is left out on purpose, since it's too unstable to run atm.
 ```
 
@@ -159,7 +170,7 @@ pytest whispers/tests/browser --browser-tests -n 4 --browser chromium --browser 
   setups.
 
 CI runs the Django tests, the `@psst-secret/crypto` package tests, and the Chromium and
-WebKit browser tests as separate parallel jobs.
+WebKit browser smoke tests as separate parallel jobs on every pull request.
 
 ## Format specification and API schema
 

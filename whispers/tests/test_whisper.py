@@ -18,6 +18,7 @@ from django.utils import timezone
 from rest_framework.throttling import SimpleRateThrottle
 
 from whispers import redis_store
+from whispers.constants import EXPIRY_DELTAS
 from whispers.models import HourlyWhisperStats, Whisper
 from whispers.stats import prune_stats, record_stats, stats_report
 
@@ -638,13 +639,19 @@ class ApiCreateWhisperTests(TestCase):
         self.assertEqual(w.allowed_cidr, "10.0.0.0/24")
 
     def test_expiry_options(self):
-        for opt in ("5m", "1h", "1d", "1w", "1M"):
+        for opt, delta in EXPIRY_DELTAS.items():
             with self.subTest(expiry=opt):
                 resp = self._post({"ciphertext": "ct", "iv": "iv", "expiry": opt})
                 self.assertEqual(resp.status_code, 200)
                 w = Whisper.objects.get(id=resp.json()["id"])
                 self.assertEqual(w.expiry_option, opt)
-                self.assertGreater(self.redis.ttl(redis_store._key(w.id)), 0)
+                self.assertLess(
+                    abs((w.expires_at - timezone.now() - delta).total_seconds()), 10
+                )
+                ttl = self.redis.ttl(redis_store._key(w.id))
+                expected_seconds = delta.total_seconds()
+                self.assertGreater(ttl, expected_seconds - 10)
+                self.assertLessEqual(ttl, expected_seconds)
 
     # -- validation --
 
@@ -774,6 +781,7 @@ class ViewWhisperTests(TestCase):
                 resp = self.client.get(f"/whisper/{w.id}")
                 self.assertEqual(resp.status_code, 410)
                 self.assertFalse(Whisper.objects.filter(id=w.id).exists())
+                self.assertIsNone(redis_store.get_crypto(w.id))
 
     def test_burn_after_read_deletes(self):
         w = self._create_whisper(max_views=1)
@@ -852,6 +860,7 @@ class ViewWhisperTests(TestCase):
                             resp.json()["error"], "This whisper has expired"
                         )
                     self.assertFalse(Whisper.objects.filter(id=w.id).exists())
+                    self.assertIsNone(redis_store.get_crypto(w.id))
 
     def test_reveal_requires_auth_responses(self):
         w = self._create_whisper(require_auth_view=True)
@@ -1073,15 +1082,15 @@ class SubmitWhisperFlowTests(TestCase):
 
     def test_submit_page_states(self):
         expired = self._create_request(expires_at=timezone.now() - timedelta(seconds=1))
-        self.assertEqual(
-            self.client.get(f"/submit/{expired.submit_token}").status_code, 410
-        )
-
         evicted = self._create_request()
         redis_store.delete_crypto(evicted.id)
-        self.assertEqual(
-            self.client.get(f"/submit/{evicted.submit_token}").status_code, 410
-        )
+        for w in (expired, evicted):
+            with self.subTest(whisper=w.id):
+                self.assertEqual(
+                    self.client.get(f"/submit/{w.submit_token}").status_code, 410
+                )
+                self.assertFalse(Whisper.objects.filter(id=w.id).exists())
+                self.assertIsNone(redis_store.get_crypto(w.id))
 
         blocked = self._create_request(allowed_cidr="192.168.1.0/24")
         self.assertEqual(
@@ -1503,6 +1512,8 @@ class ReceiveAccessTests(TestCase):
             data=json.dumps({"reveal_token": _REVEAL_TOKEN}),
             content_type="application/json",
         )
+        self.assertEqual(reveal.status_code, 200)
+        self.assertFalse(Whisper.objects.filter(pk=whisper.pk).exists())
         self.assertNotIn("manage_receive_access", reveal.context)
 
     @override_settings(PSST_ENABLE_RECEIVE_ACCESS=False)
