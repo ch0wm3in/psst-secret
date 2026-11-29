@@ -34,6 +34,12 @@ the source files, never the generated assets. Nothing is loaded from a CDN at ru
 both, including noble-post-quantum, into `crypto.min.js`. Templates call package
 functions through `window.PsstCrypto`.
 
+The UI theme palettes live in `theme/static_src/src/themes.css`. Keep new components
+on the shared color utilities so they follow the active palette. Use `text-on-accent`
+for text on solid `bg-brand-600` controls and `text-white` for headings and strong
+text on neutral surfaces. The theme preference script runs before the stylesheet
+so saved themes take effect before the page is painted.
+
 | Command | Use |
 |---|---|
 | `python manage.py tailwind start` | Watch CSS while editing templates (builds JavaScript once at startup) |

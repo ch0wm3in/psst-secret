@@ -14,7 +14,7 @@
         <!-- Mode toggle -->
         <div class="flex gap-2">
             <button id="tab-text" onclick="switchMode('text')"
-                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-white transition">
+                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-on-accent transition">
                 {% icon "pencil-square" %} {% trans "Text" %}
             </button>
             <button id="tab-file" onclick="switchMode('file')"
@@ -60,7 +60,7 @@
 
         <div class="flex items-end">
             <button id="submit-btn" onclick="handleSubmit()"
-                class="px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-gray-950">
+                class="px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-gray-950">
                 {% icon "lock-closed" %} <span data-btn-label>{% trans "Encrypt & Submit" %}</span>
             </button>
         </div>
@@ -109,13 +109,13 @@
         if (mode === 'file') {
             textMode.classList.add('hidden');
             fileMode.classList.remove('hidden');
-            tabFile.className = tabFile.className.replace('bg-gray-800 text-gray-400', 'bg-brand-600 text-white');
-            tabText.className = tabText.className.replace('bg-brand-600 text-white', 'bg-gray-800 text-gray-400');
+            tabFile.className = tabFile.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
+            tabText.className = tabText.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
         } else {
             fileMode.classList.add('hidden');
             textMode.classList.remove('hidden');
-            tabText.className = tabText.className.replace('bg-gray-800 text-gray-400', 'bg-brand-600 text-white');
-            tabFile.className = tabFile.className.replace('bg-brand-600 text-white', 'bg-gray-800 text-gray-400');
+            tabText.className = tabText.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
+            tabFile.className = tabFile.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
         }
     }
 

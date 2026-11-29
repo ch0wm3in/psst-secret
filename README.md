@@ -24,6 +24,9 @@ default, ciphertext is kept only in Redis memory and never touches disk.
 - **API tokens:** command-line and extension clients sign in through the browser with a
   loopback redirect and PKCE, using any configured login method.
 - **White-labeling:** custom name, logo, favicon, and colors.
+- **Optional themes:** when [enabled](docs/configuration.md#branding), choose Dark
+  (default), Light, Terminal, High contrast, or Dracula from the footer. Your choice
+  is saved in your browser.
 - **Languages:** English, Danish, Czech, Swedish, and Filipino.
 - **CLI:** (https://github.com/ch0wm3in/psst-secret-cli)
 

@@ -234,6 +234,8 @@ PSST_ENABLE_RECEIVE_HISTORY = env.bool("PSST_ENABLE_RECEIVE_HISTORY", default=Fa
 # Markdown WYSIWYG editor for whisper content (rendered client-side only); users can switch to plain text
 PSST_ENABLE_RICH_TEXT = env.bool("PSST_ENABLE_RICH_TEXT", default=True)
 
+PSST_ENABLE_THEMES = env.bool("PSST_ENABLE_THEMES", default=False)
+
 # About page — toggle persistence-aware language
 ABOUT_PAGE_PERSISTENCE_ENABLED = env.bool(
     "ABOUT_PAGE_PERSISTENCE_ENABLED", default=False

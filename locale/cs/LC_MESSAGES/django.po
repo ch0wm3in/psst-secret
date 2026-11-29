@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:41+0000\n"
+"POT-Creation-Date: 2026-11-29 19:55+0000\n"
 "PO-Revision-Date: 2026-10-09 07:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
@@ -54,9 +54,33 @@ msgstr "Odhlásit se"
 msgid "Psst! Don't tell anyone."
 msgstr "Psst! Nikomu to neříkejte."
 
-#: templates/base/layout.html:87
+#: templates/base/layout.html:88
 msgid "GitHub repository"
 msgstr "Repozitář na GitHubu"
+
+#: templates/base/theme_selector.html:3
+msgid "Theme"
+msgstr "Motiv"
+
+#: templates/base/theme_selector.html:5
+msgid "Dark"
+msgstr "Tmavý"
+
+#: templates/base/theme_selector.html:6
+msgid "Light"
+msgstr "Světlý"
+
+#: templates/base/theme_selector.html:7
+msgid "Terminal"
+msgstr "Terminál"
+
+#: templates/base/theme_selector.html:8
+msgid "High contrast"
+msgstr "Vysoký kontrast"
+
+#: templates/base/theme_selector.html:9
+msgid "Dracula"
+msgstr "Dracula"
 
 #: templates/whispers/about.html:9
 #, python-format

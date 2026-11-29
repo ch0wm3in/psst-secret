@@ -13,7 +13,7 @@
     <!-- Send / Receive toggle -->
     <div id="direction-toggle" class="flex gap-2">
         <button id="tab-send" onclick="switchDirection('send')"
-            class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-white transition">
+            class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-on-accent transition">
             {% icon "paper-airplane" %} {% trans "Send" %}
         </button>
         <button id="tab-receive" onclick="switchDirection('receive')"
@@ -26,7 +26,7 @@
         <!-- Text/File mode toggle (send mode only) -->
         <div id="content-toggle" class="flex gap-2">
             <button id="tab-text" onclick="switchMode('text')"
-                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-white transition">
+                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-on-accent transition">
                 {% icon "pencil-square" %} {% trans "Text" %}
             </button>
             <button id="tab-file" onclick="switchMode('file')"
@@ -41,7 +41,7 @@
                 <label for="whisper" class="block text-sm font-medium text-gray-300">{% trans "Whisper content" %}</label>
                 <div class="inline-flex rounded-lg shadow-sm" role="group">
                     <button type="button" id="generate-secret-btn"
-                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-l-lg text-sm font-semibold bg-brand-600 hover:bg-brand-500 text-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:z-10">
+                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-l-lg text-sm font-semibold bg-brand-600 hover:bg-brand-500 text-on-accent transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:z-10">
                         {% icon "sparkles" class="w-4 h-4" %}
                         {% trans "Generate secret" %}
                     </button>
@@ -145,10 +145,10 @@
 
             <!-- Submit -->
             <button id="encrypt-btn" onclick="handleCreate()"
-                class="px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-gray-950">
+                class="px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-gray-950">
                 {% icon "lock-closed" %} <span data-btn-label>{% trans "Encrypt & Share" %}</span>
             </button>
-            <button id="request-btn" onclick="handleCreateRequest()" class="hidden px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-gray-950">
+            <button id="request-btn" onclick="handleCreateRequest()" class="hidden px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-gray-950">
                 {% icon "link" %} <span data-btn-label>{% trans "Create Request" %}</span>
             </button>
         </div>
@@ -170,7 +170,7 @@
                             placeholder="{% trans "Use own password" %}">
                         <button type="button" id="password-visibility-btn"
                             data-label-show="{% trans "Show password" %}" data-label-hide="{% trans "Hide password" %}"
-                            class="shrink-0 px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 aria-pressed:bg-brand-600 aria-pressed:hover:bg-brand-500 text-white text-sm font-medium transition">
+                            class="shrink-0 px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 aria-pressed:bg-brand-600 aria-pressed:hover:bg-brand-500 text-white aria-pressed:text-on-accent text-sm font-medium transition">
                             {% icon "eye" %}
                         </button>
                         <button type="button" id="password-generate-btn"
@@ -375,7 +375,7 @@
 
         <div role="tablist" aria-label="{% trans "Secret type" %}" class="flex gap-2">
             <button type="button" role="tab" id="sg-tab-password" data-sg-tab="password" aria-controls="sg-panel-password"
-                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-white transition">
+                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-on-accent transition">
                 {% icon "hashtag" %} {% trans "Password" %}
             </button>
             <button type="button" role="tab" id="sg-tab-passphrase" data-sg-tab="passphrase" aria-controls="sg-panel-passphrase"
@@ -511,7 +511,7 @@
                     {% trans "Cancel" %}
                 </button>
                 <button type="button" id="sg-use" data-sg-use
-                    class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed">
                     {% trans "Use this secret" %}
                 </button>
             </div>
@@ -602,8 +602,8 @@
         const requestBtn = document.getElementById('request-btn');
 
         if (dir === 'receive') {
-            tabReceive.className = tabReceive.className.replace('bg-gray-800 text-gray-400', 'bg-brand-600 text-white');
-            tabSend.className = tabSend.className.replace('bg-brand-600 text-white', 'bg-gray-800 text-gray-400');
+            tabReceive.className = tabReceive.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
+            tabSend.className = tabSend.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
             contentToggle.classList.add('hidden');
             textMode.classList.add('hidden');
             fileMode.classList.add('hidden');
@@ -616,8 +616,8 @@
             if (authSubmitLabel) authSubmitLabel.classList.remove('hidden');
             toggleEmailLabels('receive');
         } else {
-            tabSend.className = tabSend.className.replace('bg-gray-800 text-gray-400', 'bg-brand-600 text-white');
-            tabReceive.className = tabReceive.className.replace('bg-brand-600 text-white', 'bg-gray-800 text-gray-400');
+            tabSend.className = tabSend.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
+            tabReceive.className = tabReceive.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
             contentToggle.classList.remove('hidden');
             textMode.classList.remove('hidden');
             receiveInfo.classList.add('hidden');
@@ -669,13 +669,13 @@
         if (mode === 'file') {
             textMode.classList.add('hidden');
             fileMode.classList.remove('hidden');
-            tabFile.className = tabFile.className.replace('bg-gray-800 text-gray-400', 'bg-brand-600 text-white');
-            tabText.className = tabText.className.replace('bg-brand-600 text-white', 'bg-gray-800 text-gray-400');
+            tabFile.className = tabFile.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
+            tabText.className = tabText.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
         } else {
             fileMode.classList.add('hidden');
             textMode.classList.remove('hidden');
-            tabText.className = tabText.className.replace('bg-gray-800 text-gray-400', 'bg-brand-600 text-white');
-            tabFile.className = tabFile.className.replace('bg-brand-600 text-white', 'bg-gray-800 text-gray-400');
+            tabText.className = tabText.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
+            tabFile.className = tabFile.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
         }
     }
 

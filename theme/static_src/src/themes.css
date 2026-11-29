@@ -1,0 +1,137 @@
+/* Keep Tailwind's existing palette and the deployment's brand colors for Dark. */
+:root[data-theme="light"] {
+	color-scheme: light;
+	--color-white: #131b2b;
+	--color-gray-100: #192437;
+	--color-gray-200: #22314a;
+	--color-gray-300: #2c3b53;
+	--color-gray-400: #3d4d65;
+	--color-gray-500: #4a5870;
+	--color-gray-600: #c3cfde;
+	--color-gray-700: #d3dce8;
+	--color-gray-800: #e6ecf4;
+	--color-gray-900: #f5f7fb;
+	--color-gray-950: #fff;
+	--brand-200: #12403b;
+	--brand-300: #11524a;
+	--brand-400: #006056;
+	--brand-500: #087166;
+	--brand-600: #006056;
+	--brand-700: #00746a;
+	--brand-900: #c1e9e3;
+	--on-accent: #fff;
+	--color-red-200: #720b1e;
+	--color-red-300: #8d1027;
+	--color-red-400: #9c1733;
+	--color-red-500: #ab2040;
+	--color-red-800: #c7677e;
+	--color-red-900: #f6a4b4;
+	--color-amber-300: #643401;
+	--color-amber-400: #794400;
+	--color-amber-700: #9e6d24;
+	--color-amber-900: #ffd28b;
+	--color-green-400: #17613c;
+	--color-yellow-200: #604708;
+	--color-yellow-800: #947015;
+	--color-yellow-900: #f5d477;
+}
+
+:root[data-theme="terminal"] {
+	--default-font-family: var(--font-mono);
+	--radius-md: 2px;
+	--radius-lg: 2px;
+	--radius-xl: 2px;
+	--color-white: #d7ffe0;
+	--color-gray-100: #b6ffc9;
+	--color-gray-200: #a7f5ba;
+	--color-gray-300: #92e8a7;
+	--color-gray-400: #8bcf9b;
+	--color-gray-500: #85b790;
+	--color-gray-600: #344c39;
+	--color-gray-700: #213826;
+	--color-gray-800: #112217;
+	--color-gray-900: #07160c;
+	--color-gray-950: #000;
+	--brand-200: #d0ffdd;
+	--brand-300: #95ffac;
+	--brand-400: #65f58a;
+	--brand-500: #74ff98;
+	--brand-600: #4bdb73;
+	--brand-700: #64ba7b;
+	--brand-900: #23472d;
+	--on-accent: #001405;
+}
+
+:root[data-theme="high-contrast"] {
+	--color-gray-100: #fff;
+	--color-gray-200: #fff;
+	--color-gray-300: #fff;
+	--color-gray-400: #f2f2f2;
+	--color-gray-500: #e6e6e6;
+	--color-gray-600: #323232;
+	--color-gray-700: #262626;
+	--color-gray-800: #141414;
+	--color-gray-900: #080808;
+	--color-gray-950: #000;
+	--brand-200: #ffffbf;
+	--brand-300: #ffff9a;
+	--brand-400: #ffff60;
+	--brand-500: #ffff80;
+	--brand-600: #ffe552;
+	--brand-700: #ffe552;
+	--brand-900: #393500;
+	--on-accent: #000;
+	--color-red-300: #ffc2cd;
+	--color-red-400: #ffb3c1;
+	--color-red-500: #ffb3c1;
+	--color-red-800: #ffb3c1;
+	--color-amber-700: #ffdb8a;
+	--color-yellow-800: #fff0a5;
+}
+
+:root[data-theme="dracula"] {
+	--color-white: #f8f8f2;
+	--color-gray-100: #f8f8f2;
+	--color-gray-200: #eeeef7;
+	--color-gray-300: #e2e2f0;
+	--color-gray-400: #cbcee4;
+	--color-gray-500: #c2c7dc;
+	--color-gray-600: #4a4e68;
+	--color-gray-700: #44475a;
+	--color-gray-800: #343746;
+	--color-gray-900: #282a36;
+	--color-gray-950: #21222c;
+	--brand-200: #e9d8ff;
+	--brand-300: #d8baff;
+	--brand-400: #bd93f9;
+	--brand-500: #d6abff;
+	--brand-600: #bd93f9;
+	--brand-700: #bd93f9;
+	--brand-900: #49365d;
+	--on-accent: #21222c;
+	--color-red-300: #ff9a9a;
+	--color-red-400: #ff8383;
+	--color-red-500: #ff5555;
+	--color-amber-300: #ffe1a8;
+	--color-amber-400: #ffb86c;
+	--color-green-400: #50fa7b;
+	--color-yellow-200: #f1fa8c;
+}
+
+:root:is([data-theme="terminal"], [data-theme="high-contrast"], [data-theme="dracula"]) {
+	color-scheme: dark;
+}
+
+:root[data-theme]:not([data-theme="dark"]) {
+	--footer-text: var(--color-gray-500);
+	accent-color: var(--brand-500);
+}
+
+:root[data-theme="high-contrast"] :is(button, input, select, textarea, .psst-editor) {
+	border-color: var(--color-gray-500);
+}
+
+:root[data-theme="high-contrast"] :focus-visible {
+	outline: 3px solid var(--brand-400);
+	outline-offset: 3px;
+}
