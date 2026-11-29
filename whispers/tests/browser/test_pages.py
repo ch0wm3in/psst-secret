@@ -17,6 +17,89 @@ from whispers.tests.browser.test_flows import _reveal, _submit
 pytestmark = pytest.mark.browser
 
 
+def _contrast_ratio(colors):
+    def luminance(rgb):
+        channels = [int(value) / 255 for value in re.findall(r"\d+", rgb)]
+        return sum(
+            weight * (x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4)
+            for weight, x in zip((0.2126, 0.7152, 0.0722), channels, strict=True)
+        )
+
+    low, high = sorted(map(luminance, colors))
+    return (high + 0.05) / (low + 0.05)
+
+
+@pytest.mark.browser_settings(PSST_ENABLE_STATS=True, PSST_ENABLE_RICH_TEXT=True)
+def test_selectable_themes(page, app_url):
+    page.goto(app_url)
+    html = page.locator("html")
+    selector = page.get_by_role("combobox", name="Theme")
+    expect(selector).to_have_value("dark")
+    expect(html).to_have_attribute("data-theme", "dark")
+
+    body = page.locator("body")
+    colors = "el => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]"
+    palettes = {tuple(body.evaluate(colors))}
+    for theme in ("light", "terminal", "high-contrast", "dracula"):
+        selector.select_option(theme)
+        expect(html).to_have_attribute("data-theme", theme)
+        palettes.add(tuple(body.evaluate(colors)))
+        expect(page.locator(".psst-editor")).to_be_visible()
+        page.locator("#generate-secret-options-btn").click()
+        expect(page.locator("#secret-generator")).to_be_visible()
+        page.keyboard.press("Escape")
+    assert len(palettes) == 5
+
+    page.add_init_script("""new MutationObserver(records => {
+            if (records.some(record => record.target === document.documentElement)
+                && document.documentElement.dataset.theme === 'dracula') {
+                window.themeAppliedBeforeBody = document.body === null;
+            }
+        }).observe(document, { subtree: true, attributeFilter: ['data-theme'] });""")
+    page.get_by_role("link", name="Statistics", exact=True).click()
+    expect(page.locator("#trend-heading")).to_be_visible()
+    expect(selector).to_have_value("dracula")
+    assert page.evaluate("window.themeAppliedBeforeBody") is True
+    page.reload()
+    expect(selector).to_have_value("dracula")
+    assert page.evaluate("window.themeAppliedBeforeBody") is True
+
+    page.goto(app_url)
+    selector.select_option("high-contrast")
+    for element in (body, selector, page.locator("#tab-text")):
+        assert _contrast_ratio(element.evaluate(colors)) >= 7
+    page.keyboard.press("Tab")
+    expect(page.locator(":focus-visible")).to_have_css("outline-width", "3px")
+
+
+@pytest.mark.browser_settings(ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True)
+def test_theme_on_sign_in_and_invalid_preference(page, app_url):
+    page.goto(app_url + "/login/")
+    page.evaluate("localStorage.setItem('psst-theme', 'invalid')")
+    page.reload()
+    selector = page.get_by_role("combobox", name="Theme")
+    expect(selector).to_have_value("dark")
+    selector.select_option("light")
+    page.goto(app_url)
+    expect(selector).to_have_value("light")
+    expect(page.locator("body")).to_have_css("background-color", "rgb(255, 255, 255)")
+
+
+@pytest.mark.browser_settings(
+    PSST_ENABLE_THEMES=False, ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True
+)
+def test_themes_can_be_disabled(page, app_url):
+    page.goto(app_url)
+    page.evaluate("localStorage.setItem('psst-theme', 'light')")
+
+    for path in ("/", "/login/"):
+        page.goto(app_url + path)
+        expect(page.get_by_role("combobox", name="Theme")).to_have_count(0)
+        expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+
+    assert page.evaluate("localStorage.getItem('psst-theme')") == "light"
+
+
 def test_navigation_optional_features_and_not_found(page, app_url):
     response = page.goto(app_url)
     assert "no-store" in response.headers["cache-control"]
@@ -85,7 +168,7 @@ def test_white_label_branding(page, app_url, create_whisper):
     footer = page.locator("footer")
     expect(footer.locator("[data-footer-text]")).to_have_count(0)
     expect(footer.locator("a")).to_have_count(0)
-    expect(footer).to_have_text("v9.9.9")
+    expect(footer.get_by_text("v9.9.9", exact=True)).to_be_visible()
     page.get_by_role("link", name="About", exact=True).click()
     expect(page).to_have_title("Acme Vault — About")
     expect(page.locator("h1")).to_have_text("About Acme Vault")

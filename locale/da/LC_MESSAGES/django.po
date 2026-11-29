@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:41+0000\n"
+"POT-Creation-Date: 2026-11-29 19:55+0000\n"
 "PO-Revision-Date: 2026-04-17 15:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: Danish\n"
@@ -58,9 +58,33 @@ msgstr "Log ud"
 msgid "Psst! Don't tell anyone."
 msgstr "Psst! Fortæl det ikke til nogen."
 
-#: templates/base/layout.html:87
+#: templates/base/layout.html:88
 msgid "GitHub repository"
 msgstr "GitHub-repository"
+
+#: templates/base/theme_selector.html:3
+msgid "Theme"
+msgstr "Tema"
+
+#: templates/base/theme_selector.html:5
+msgid "Dark"
+msgstr "Mørkt"
+
+#: templates/base/theme_selector.html:6
+msgid "Light"
+msgstr "Lyst"
+
+#: templates/base/theme_selector.html:7
+msgid "Terminal"
+msgstr "Terminal"
+
+#: templates/base/theme_selector.html:8
+msgid "High contrast"
+msgstr "Høj kontrast"
+
+#: templates/base/theme_selector.html:9
+msgid "Dracula"
+msgstr "Dracula"
 
 #: templates/whispers/about.html:9
 #, python-format

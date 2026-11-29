@@ -541,7 +541,7 @@
             input.placeholder = gettext('e.g. AWS credentials from Bob');
             input.dataset.labelInput = '';
             input.dataset.action = 'label';
-            const saveButton = el('button', 'px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition', gettext('Save'));
+            const saveButton = el('button', 'px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent text-sm font-semibold transition', gettext('Save'));
             saveButton.type = 'submit';
             saveButton.dataset.action = 'save-label';
             const cancelButton = button(gettext('Cancel'), secondary, () => closeEditor(entry.id));
@@ -602,7 +602,7 @@
             submit.append(submitInput, copyButton);
 
             const actions = el('div', 'flex flex-wrap gap-2');
-            const viewBtn = button(gettext('View whisper'), 'px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400', () => openWhisper(entry));
+            const viewBtn = button(gettext('View whisper'), 'px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400', () => openWhisper(entry));
             viewBtn.dataset.action = 'view';
             const editBtn = button(gettext('Edit label'), secondary, () => {
                 editing = entry.id;
@@ -628,7 +628,7 @@
                 const active = node.dataset.receiveFilter === filter;
                 node.setAttribute('aria-pressed', String(active));
                 node.classList.toggle('bg-brand-600', active);
-                node.classList.toggle('text-white', active);
+                node.classList.toggle('text-on-accent', active);
                 node.classList.toggle('bg-gray-800', !active);
                 node.classList.toggle('text-gray-400', !active);
             });

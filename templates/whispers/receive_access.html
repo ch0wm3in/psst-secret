@@ -16,7 +16,7 @@
                 placeholder="{% trans 'recipient@example.com' %}">{% for email in receive_access.allowed_reader_emails %}{{ email }}{% if not forloop.last %}
 {% endif %}{% endfor %}</textarea>
         </div>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition">{% trans "Save access" %}</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent text-sm font-semibold transition">{% trans "Save access" %}</button>
         <p id="access-status" role="status" aria-live="polite" class="text-sm text-gray-400 break-words"></p>
     </form>
 </section>

@@ -151,8 +151,13 @@ def test_drawer_fits_mobile_viewport(page, app_url):
     _create_saved(page, app_url)
     page.set_viewport_size({"width": 360, "height": 640})
     page.goto(app_url + "/about")
+    theme = page.get_by_role("combobox", name="Theme")
+    theme.click(trial=True)
+    theme.select_option("light")
     page.locator("#receive-drawer-toggle").click()
-    box = page.locator("#receive-drawer-panel").bounding_box()
+    panel = page.locator("#receive-drawer-panel")
+    expect(panel).to_have_css("background-color", "rgb(245, 247, 251)")
+    box = panel.bounding_box()
     assert box["x"] >= 0 and box["x"] + box["width"] <= 360
 
 

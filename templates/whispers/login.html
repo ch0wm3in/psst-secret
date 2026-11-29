@@ -43,7 +43,7 @@
                     placeholder="{% trans "Enter password…" %}">
             </div>
             <button type="submit"
-                class="w-full rounded-lg bg-brand-600 hover:bg-brand-500 px-4 py-3 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                class="w-full rounded-lg bg-brand-600 hover:bg-brand-500 px-4 py-3 text-sm font-medium text-on-accent focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
                 {% trans "Sign in" %}
             </button>
         </form>
@@ -71,6 +71,9 @@
 
         {% if not enable_local_login and not providers %}
         <p class="text-center text-sm text-gray-500">{% trans "No sign-in methods configured." %}</p>
+        {% endif %}
+        {% if themes_enabled %}
+        <div class="text-center">{% include "base/theme_selector.html" %}</div>
         {% endif %}
     </div>
 </div>

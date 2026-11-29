@@ -1,8 +1,15 @@
 @import "tailwindcss";
+@import "./themes.css";
 
 @source "../../../templates";
 @source "../../../static/js";
 @source not "../../../static/js/wordlist-en.js";
+
+@media (width < 40rem) {
+	body:has(#receive-drawer:not(.hidden)) footer {
+		padding-bottom: 4rem;
+	}
+}
 
 @layer components {
 	.icon {
@@ -73,6 +80,8 @@
 }
 
 @theme inline {
+	--color-on-accent: var(--on-accent, var(--color-white));
+	--color-footer: var(--footer-text, var(--color-gray-600));
 	--color-brand-50: var(--brand-50);
 	--color-brand-100: var(--brand-100);
 	--color-brand-200: var(--brand-200);

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 21:41+0000\n"
+"POT-Creation-Date: 2026-11-29 19:55+0000\n"
 "PO-Revision-Date: 2026-10-09 08:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: Filipino\n"
@@ -55,9 +55,33 @@ msgstr "Mag-sign out"
 msgid "Psst! Don't tell anyone."
 msgstr "Psst! Huwag mong sabihin kahit kanino."
 
-#: templates/base/layout.html:87
+#: templates/base/layout.html:88
 msgid "GitHub repository"
 msgstr "Repository sa GitHub"
+
+#: templates/base/theme_selector.html:3
+msgid "Theme"
+msgstr "Tema"
+
+#: templates/base/theme_selector.html:5
+msgid "Dark"
+msgstr "Madilim"
+
+#: templates/base/theme_selector.html:6
+msgid "Light"
+msgstr "Maliwanag"
+
+#: templates/base/theme_selector.html:7
+msgid "Terminal"
+msgstr "Terminal"
+
+#: templates/base/theme_selector.html:8
+msgid "High contrast"
+msgstr "Mataas na contrast"
+
+#: templates/base/theme_selector.html:9
+msgid "Dracula"
+msgstr "Dracula"
 
 #: templates/whispers/about.html:9
 #, python-format

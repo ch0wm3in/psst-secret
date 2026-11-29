@@ -2111,9 +2111,7 @@ class BrandingTests(TestCase):
     def test_hide_social_links(self):
         resp = self.client.get("/")
         self.assertNotContains(resp, "github.com")
-        self.assertContains(
-            resp, '<span class="text-gray-600">v1.2.3</span>', html=True
-        )
+        self.assertContains(resp, "<span>v1.2.3</span>", html=True)
         self.assertContains(resp, "data-footer-text")
 
     def test_about_intro_explains_default_name(self):
