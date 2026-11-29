@@ -186,10 +186,10 @@ def test_view_whisper_decrypts_locally_and_burn_removes_entry(page, app_url):
     page.get_by_role("button", name="View whisper").click()
     page.locator("#reveal-btn").click()
     expect(page.locator("#decrypted-content")).to_have_text("Burn after reading reply")
+    expect(page.locator("#receive-drawer")).to_be_hidden()
     assert _stored(page)["entries"] == []
     stored = page.evaluate(f"localStorage.getItem({json.dumps(STORAGE_KEY)})")
     assert "Burn after reading reply" not in stored
-    expect(page.locator("#receive-drawer")).to_be_hidden()
 
 
 def test_multi_view_reveal_marks_entry_viewed(page, app_url):
@@ -399,6 +399,7 @@ def test_opening_a_gone_view_link_removes_entry(page, app_url):
     page.route("**/api/v1/whisper/*/status", lambda route: route.abort())
     page.goto(view_url)
     expect(page.locator("h1")).to_contain_text("expired")
+    expect(page.locator("#receive-drawer")).to_be_hidden()
     assert _stored(page)["entries"] == []
 
 
