@@ -12,6 +12,14 @@ class BrowserRequestHandler(QuietWSGIRequestHandler):
     timeout = 1
 
 
+@pytest.fixture(scope="session")
+def base_url(pytestconfig):
+    # Overrides pytest-playwright's _BaseUrlFallback.base_url instance method (PytestRemovedIn10Warning).
+    return (
+        pytestconfig.getoption("--base-url") or pytestconfig.getini("base_url") or None
+    )
+
+
 @pytest.fixture(scope="session", autouse=True)
 def browser_environment(pytestconfig):
     if any(

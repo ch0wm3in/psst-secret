@@ -5,6 +5,7 @@ ci:
     - django-migration-check
     - check-untracked-migrations
     - check-translations
+    - trufflehog
 exclude: .*migrations/
 
 repos:
@@ -17,7 +18,6 @@ repos:
       - id: check-executables-have-shebangs  # check non-binary executables have a shebang
       - id: check-merge-conflict  # check for files with merge-conflict-stings
       - id: debug-statements  # check for debugger imports etc.
-      - id: detect-private-key  # detects the presence of private keys
       - id: name-tests-test  # verify test-files are named correctly
         args: [ "--django" ]
       - id: trailing-whitespace  # trims trailing whitespace
@@ -74,3 +74,12 @@ repos:
       files: \.(py|html|txt|js|po)$
       exclude: ^(theme/static/|staticfiles/)
       pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: trufflehog
+        name: TruffleHog
+        description: Detect secrets in your data.
+        entry: bash -c 'docker run --rm -v "$(pwd):/workdir" -i --rm trufflesecurity/trufflehog:latest git file:///workdir --since-commit HEAD --results=verified,unknown --fail'
+        language: system
+        stages: ["pre-commit", "pre-push"]

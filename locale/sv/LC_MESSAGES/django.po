@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 19:55+0000\n"
+"POT-Creation-Date: 2026-12-02 20:49+0000\n"
 "PO-Revision-Date: 2026-10-09 07:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
@@ -889,12 +889,12 @@ msgstr "Klicka nedan för att dekryptera och visa denna whisper."
 msgid "Reveal whisper"
 msgstr "Visa whisper"
 
-#: templates/whispers/confirm.html:35 templates/whispers/view.html:326
+#: templates/whispers/confirm.html:35 templates/whispers/view.html:358
 msgid "No decryption key found in URL. The link may be incomplete."
 msgstr ""
 "Ingen dekrypteringsnyckel hittades i URL:en. Länken kan vara ofullständig."
 
-#: templates/whispers/confirm.html:36 templates/whispers/view.html:316
+#: templates/whispers/confirm.html:36 templates/whispers/view.html:348
 msgid "This link uses an unsupported format version. Ask for a new link."
 msgstr "Länken använder en formatversion som inte stöds. Be om en ny länk."
 
@@ -914,7 +914,7 @@ msgstr "Laddar…"
 msgid "New Whisper"
 msgstr "Ny whisper"
 
-#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:198
+#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:134
 msgid "Share a whisper"
 msgstr "Dela en whisper"
 
@@ -1258,7 +1258,7 @@ msgstr ""
 
 #: templates/whispers/create.html:293 templates/whispers/create.html:323
 #: templates/whispers/create.html:334 templates/whispers/create.html:660
-#: templates/whispers/view.html:44
+#: templates/whispers/view.html:48 templates/whispers/view.html:66
 msgid "Copy"
 msgstr "Kopiera"
 
@@ -1539,7 +1539,7 @@ msgstr "Användarnamn"
 msgid "Enter username…"
 msgstr "Ange användarnamn…"
 
-#: templates/whispers/login.html:43 templates/whispers/view.html:15
+#: templates/whispers/login.html:43 templates/whispers/view.html:16
 msgid "Enter password…"
 msgstr "Ange lösenord…"
 
@@ -1926,103 +1926,111 @@ msgstr ""
 "En whisper har redan skickats in till denna förfrågan. Varje förfrågan kan "
 "bara ta emot en inlämning."
 
-#: templates/whispers/view.html:11
+#: templates/whispers/view.html:12
 msgid "Password Required"
 msgstr "Lösenord krävs"
 
-#: templates/whispers/view.html:12
+#: templates/whispers/view.html:13
 msgid "This whisper is password-protected. Enter the password to decrypt."
 msgstr "Denna whisper är lösenordsskyddad. Ange lösenordet för att dekryptera."
 
-#: templates/whispers/view.html:18
+#: templates/whispers/view.html:19
 msgid "Decrypt"
 msgstr "Dekryptera"
 
-#: templates/whispers/view.html:27
+#: templates/whispers/view.html:28
 msgid "Decrypting…"
 msgstr "Dekrypterar…"
 
-#: templates/whispers/view.html:34
+#: templates/whispers/view.html:35
 msgid "This whisper has been burned — it can never be viewed again."
 msgstr "Denna whisper har raderats — den kan aldrig visas igen."
 
-#: templates/whispers/view.html:41
+#: templates/whispers/view.html:42
 msgid "Decrypted Whisper"
 msgstr "Dekrypterad whisper"
 
-#: templates/whispers/view.html:54 templates/whispers/view.html:83
-#: templates/whispers/view.html:94
+#: templates/whispers/view.html:51
+msgid "Copy options"
+msgstr "Kopieringsalternativ"
+
+#: templates/whispers/view.html:59
+msgid "Copy as Markdown"
+msgstr "Kopiera som Markdown"
+
+#: templates/whispers/view.html:77 templates/whispers/view.html:106
+#: templates/whispers/view.html:117
 msgid "← Create a new whisper"
 msgstr "← Skapa en ny whisper"
 
-#: templates/whispers/view.html:62
+#: templates/whispers/view.html:85
 msgid ""
 "This whisper has been burned — it can never be viewed again. Download it now."
 msgstr ""
 "Denna whisper har raderats — den kan aldrig visas igen. Ladda ner den nu."
 
-#: templates/whispers/view.html:70 templates/whispers/view.html:235
+#: templates/whispers/view.html:93 templates/whispers/view.html:263
 msgid "Decrypted File"
 msgstr "Dekrypterad fil"
 
-#: templates/whispers/view.html:77
+#: templates/whispers/view.html:100
 msgid "Download all"
 msgstr "Ladda ner alla"
 
-#: templates/whispers/view.html:90
+#: templates/whispers/view.html:113
 msgid "Decryption Failed"
 msgstr "Dekrypteringen misslyckades"
 
-#: templates/whispers/view.html:91
+#: templates/whispers/view.html:114
 msgid "The link may be incomplete or the whisper may have been tampered with."
 msgstr "Länken kan vara ofullständig eller whispern kan ha manipulerats."
 
-#: templates/whispers/view.html:123
+#: templates/whispers/view.html:145
 msgid "View"
 msgstr "Visning"
 
-#: templates/whispers/view.html:123
+#: templates/whispers/view.html:145
 msgid "this whisper has unlimited views"
 msgstr "denna whisper har obegränsat antal visningar"
 
-#: templates/whispers/view.html:125
+#: templates/whispers/view.html:147
 msgid "Final view"
 msgstr "Sista visningen"
 
-#: templates/whispers/view.html:125
+#: templates/whispers/view.html:147
 msgid "this whisper has now been destroyed"
 msgstr "denna whisper har nu raderats"
 
-#: templates/whispers/view.html:128
+#: templates/whispers/view.html:150
 msgid "Viewed"
 msgstr "Visad"
 
-#: templates/whispers/view.html:128
+#: templates/whispers/view.html:150
 msgid "view(s) remaining"
 msgstr "visningar kvar"
 
-#: templates/whispers/view.html:224
+#: templates/whispers/view.html:252
 msgid "Download"
 msgstr "Ladda ner"
 
-#: templates/whispers/view.html:239
+#: templates/whispers/view.html:267
 msgid "Decrypted Files"
 msgstr "Dekrypterade filer"
 
-#: templates/whispers/view.html:240
+#: templates/whispers/view.html:268
 #, python-format
 msgid "%%s files — %%s total"
 msgstr "%%s filer — %%s totalt"
 
-#: templates/whispers/view.html:301
+#: templates/whispers/view.html:333
 msgid "Wrong password. Please try again."
 msgstr "Fel lösenord. Försök igen."
 
-#: templates/whispers/view.html:308
+#: templates/whispers/view.html:340
 msgid "No encrypted data available. The psst may have already been viewed."
 msgstr "Inga krypterade data finns tillgängliga. Whispern kan redan ha visats."
 
-#: templates/whispers/view.html:335
+#: templates/whispers/view.html:367
 msgid "Decryption failed. The link may be incomplete or corrupted."
 msgstr ""
 "Dekrypteringen misslyckades. Länken kan vara ofullständig eller skadad."

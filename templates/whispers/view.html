@@ -4,6 +4,7 @@
 {% block title %}{{ brand_name }} — {% trans "View Whisper" %}{% endblock %}
 
 {% block content %}
+{% settings_value "PSST_ENABLE_RICH_TEXT" as rich_text %}
 <div class="space-y-6">
     <!-- Password prompt (shown when paste is password-protected) -->
     <div id="password-prompt" class="hidden space-y-4">
@@ -39,10 +40,32 @@
         <div>
             <div class="flex items-center justify-between mb-2">
                 <h1 class="text-xl font-bold text-white">{% trans "Decrypted Whisper" %}</h1>
-                <button onclick="copyContent()"
-                    class="text-xs px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 transition">
+                {% if rich_text %}
+                <div class="relative inline-flex rounded" role="group" x-data="{ open: false }"
+                    @click.outside="open = false" @keydown.escape.window="open = false">
+                    <button type="button" onclick="copyContent()" @click="open = false"
+                        class="text-xs px-3 py-1 rounded-l bg-gray-700 hover:bg-gray-600 text-gray-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:z-10">
+                        {% trans "Copy" %}
+                    </button>
+                    <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-haspopup="menu"
+                        aria-label="{% trans "Copy options" %}" title="{% trans "Copy options" %}"
+                        class="inline-flex items-center px-1.5 py-1 rounded-r border-l border-gray-600 bg-gray-700 hover:bg-gray-600 text-gray-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:z-10">
+                        {% icon "chevron-down" class="size-3.5" %}
+                    </button>
+                    <div x-show="open" x-transition role="menu" style="display: none;"
+                        class="absolute right-0 top-full mt-1 min-w-max rounded-lg border border-gray-700 bg-gray-800 py-1 shadow-xl z-50">
+                        <button type="button" role="menuitem" onclick="copyMarkdown()" @click="open = false"
+                            class="block w-full text-left px-3 py-1.5 text-xs text-gray-300 hover:bg-gray-700 hover:text-white transition whitespace-nowrap">
+                            {% trans "Copy as Markdown" %}
+                        </button>
+                    </div>
+                </div>
+                {% else %}
+                <button type="button" onclick="copyContent()"
+                    class="text-xs px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
                     {% trans "Copy" %}
                 </button>
+                {% endif %}
             </div>
             <div id="decrypted-rendered"
                 class="hidden w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-4 py-4 text-sm max-h-[60vh] overflow-y-auto"></div>
@@ -104,7 +127,6 @@
 <template id="download-icon">{% icon "arrow-down-tray" %}</template>
 
 {% load static %}
-{% settings_value "PSST_ENABLE_RICH_TEXT" as rich_text %}
 {% if rich_text %}
 <script src="{% static 'js/tiptap.min.js' %}"></script>
 <script src="{% static 'js/rich-text.min.js' %}"></script>
@@ -135,7 +157,9 @@
         });
     }
 
-    // Store decrypted files for download
+    // Store decrypted content for copy and download
+    let decryptedText = "";
+    let decryptedMarkdown = "";
     let decryptedFiles = [];
 
     function showError(msg) {
@@ -170,8 +194,12 @@
     function showText(text, format) {
         const raw = document.getElementById("decrypted-content");
         raw.textContent = text;
+        decryptedText = text;
+        decryptedMarkdown = text;
         const rendered = document.getElementById("decrypted-rendered");
-        if (format === 'markdown' && window.PsstRichText && window.PsstRichText.render(rendered, text)) {
+        const editor = format === 'markdown' && window.PsstRichText && window.PsstRichText.render(rendered, text);
+        if (editor) {
+            decryptedText = window.PsstRichText.getText(editor);
             rendered.classList.remove("hidden");
             raw.classList.add("hidden");
         }
@@ -268,7 +296,11 @@
     }
 
     function copyContent() {
-        navigator.clipboard.writeText(document.getElementById("decrypted-content").textContent);
+        navigator.clipboard.writeText(decryptedText);
+    }
+
+    function copyMarkdown() {
+        navigator.clipboard.writeText(decryptedMarkdown);
     }
 
     async function decryptPayload(keyB64, password) {

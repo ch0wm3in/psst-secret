@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 20:09+0000\n"
+"POT-Creation-Date: 2026-12-02 20:49+0000\n"
 "PO-Revision-Date: 2026-10-09 07:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
@@ -232,19 +232,19 @@ msgstr "Zobrazit whisper"
 msgid "Edit label"
 msgstr "Upravit štítek"
 
-#: static/js/receive-history.js:638
+#: static/js/receive-history.js:639
 msgid "No saved receive requests in this browser."
 msgstr "V tomto prohlížeči nejsou žádné uložené žádosti o přijetí."
 
-#: static/js/receive-history.js:639
+#: static/js/receive-history.js:640
 msgid "No receive requests match this filter."
 msgstr "Tomuto filtru neodpovídají žádné žádosti o přijetí."
 
-#: static/js/rich-text.js:155
+#: static/js/rich-text.js:156
 msgid "Whisper content"
 msgstr "Obsah whisperu"
 
-#: static/js/rich-text.js:166
+#: static/js/rich-text.js:167
 #, javascript-format
 msgid "%s character"
 msgid_plural "%s characters"
@@ -269,7 +269,7 @@ msgstr "Součet minimálních počtů přesahuje délku."
 msgid "The word list could not be loaded."
 msgstr "Seznam slov se nepodařilo načíst."
 
-#: static/js/secret-generator.js:450
+#: static/js/secret-generator.js:451
 msgid "Estimated strength: ≈ %(bits)s bits"
 msgstr "Odhadovaná síla: ≈ %(bits)s bitů"
 

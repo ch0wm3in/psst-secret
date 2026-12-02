@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 19:55+0000\n"
+"POT-Creation-Date: 2026-12-02 20:49+0000\n"
 "PO-Revision-Date: 2026-10-09 08:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: Filipino\n"
@@ -915,12 +915,12 @@ msgstr "Pindutin sa ibaba upang i-decrypt at tingnan ang whisper na ito."
 msgid "Reveal whisper"
 msgstr "Ipakita ang whisper"
 
-#: templates/whispers/confirm.html:35 templates/whispers/view.html:326
+#: templates/whispers/confirm.html:35 templates/whispers/view.html:358
 msgid "No decryption key found in URL. The link may be incomplete."
 msgstr ""
 "Walang susi para sa pag-decrypt sa URL. Maaaring hindi kumpleto ang link."
 
-#: templates/whispers/confirm.html:36 templates/whispers/view.html:316
+#: templates/whispers/confirm.html:36 templates/whispers/view.html:348
 msgid "This link uses an unsupported format version. Ask for a new link."
 msgstr ""
 "Gumagamit ang link ng bersyon ng format na hindi suportado. Humingi ng "
@@ -942,7 +942,7 @@ msgstr "Naglo-load…"
 msgid "New Whisper"
 msgstr "Bagong whisper"
 
-#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:198
+#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:134
 msgid "Share a whisper"
 msgstr "Magbahagi ng whisper"
 
@@ -1289,7 +1289,7 @@ msgstr ""
 
 #: templates/whispers/create.html:293 templates/whispers/create.html:323
 #: templates/whispers/create.html:334 templates/whispers/create.html:660
-#: templates/whispers/view.html:44
+#: templates/whispers/view.html:48 templates/whispers/view.html:66
 msgid "Copy"
 msgstr "Kopyahin"
 
@@ -1573,7 +1573,7 @@ msgstr "Username"
 msgid "Enter username…"
 msgstr "Ilagay ang username…"
 
-#: templates/whispers/login.html:43 templates/whispers/view.html:15
+#: templates/whispers/login.html:43 templates/whispers/view.html:16
 msgid "Enter password…"
 msgstr "Ilagay ang password…"
 
@@ -1967,107 +1967,115 @@ msgstr ""
 "May naisumite nang whisper para sa kahilingang ito. Isang pagsusumite lamang "
 "ang maaaring matanggap ng bawat kahilingan."
 
-#: templates/whispers/view.html:11
+#: templates/whispers/view.html:12
 msgid "Password Required"
 msgstr "Kailangan ang password"
 
-#: templates/whispers/view.html:12
+#: templates/whispers/view.html:13
 msgid "This whisper is password-protected. Enter the password to decrypt."
 msgstr ""
 "Protektado ng password ang whisper na ito. Ilagay ang password upang i-"
 "decrypt ito."
 
-#: templates/whispers/view.html:18
+#: templates/whispers/view.html:19
 msgid "Decrypt"
 msgstr "I-decrypt"
 
-#: templates/whispers/view.html:27
+#: templates/whispers/view.html:28
 msgid "Decrypting…"
 msgstr "Dine-decrypt…"
 
-#: templates/whispers/view.html:34
+#: templates/whispers/view.html:35
 msgid "This whisper has been burned — it can never be viewed again."
 msgstr "Nabura na ang whisper na ito — hindi na ito maaaring tingnan muli."
 
-#: templates/whispers/view.html:41
+#: templates/whispers/view.html:42
 msgid "Decrypted Whisper"
 msgstr "Na-decrypt na whisper"
 
-#: templates/whispers/view.html:54 templates/whispers/view.html:83
-#: templates/whispers/view.html:94
+#: templates/whispers/view.html:51
+msgid "Copy options"
+msgstr "Mga opsiyon sa pagkopya"
+
+#: templates/whispers/view.html:59
+msgid "Copy as Markdown"
+msgstr "Kopyahin bilang Markdown"
+
+#: templates/whispers/view.html:77 templates/whispers/view.html:106
+#: templates/whispers/view.html:117
 msgid "← Create a new whisper"
 msgstr "← Lumikha ng bagong whisper"
 
-#: templates/whispers/view.html:62
+#: templates/whispers/view.html:85
 msgid ""
 "This whisper has been burned — it can never be viewed again. Download it now."
 msgstr ""
 "Nabura na ang whisper na ito — hindi na ito maaaring tingnan muli. I-"
 "download ito ngayon."
 
-#: templates/whispers/view.html:70 templates/whispers/view.html:235
+#: templates/whispers/view.html:93 templates/whispers/view.html:263
 msgid "Decrypted File"
 msgstr "Na-decrypt na file"
 
-#: templates/whispers/view.html:77
+#: templates/whispers/view.html:100
 msgid "Download all"
 msgstr "I-download lahat"
 
-#: templates/whispers/view.html:90
+#: templates/whispers/view.html:113
 msgid "Decryption Failed"
 msgstr "Hindi nagtagumpay ang pag-decrypt"
 
-#: templates/whispers/view.html:91
+#: templates/whispers/view.html:114
 msgid "The link may be incomplete or the whisper may have been tampered with."
 msgstr "Maaaring hindi kumpleto ang link o maaaring napakialaman ang whisper."
 
-#: templates/whispers/view.html:123
+#: templates/whispers/view.html:145
 msgid "View"
 msgstr "Pagtingin"
 
-#: templates/whispers/view.html:123
+#: templates/whispers/view.html:145
 msgid "this whisper has unlimited views"
 msgstr "walang limitasyon ang pagtingin sa whisper na ito"
 
-#: templates/whispers/view.html:125
+#: templates/whispers/view.html:147
 msgid "Final view"
 msgstr "Huling pagtingin"
 
-#: templates/whispers/view.html:125
+#: templates/whispers/view.html:147
 msgid "this whisper has now been destroyed"
 msgstr "nabura na ang whisper na ito"
 
-#: templates/whispers/view.html:128
+#: templates/whispers/view.html:150
 msgid "Viewed"
 msgstr "Natingnan"
 
-#: templates/whispers/view.html:128
+#: templates/whispers/view.html:150
 msgid "view(s) remaining"
 msgstr "natitirang pagtingin"
 
-#: templates/whispers/view.html:224
+#: templates/whispers/view.html:252
 msgid "Download"
 msgstr "I-download"
 
-#: templates/whispers/view.html:239
+#: templates/whispers/view.html:267
 msgid "Decrypted Files"
 msgstr "Mga na-decrypt na file"
 
-#: templates/whispers/view.html:240
+#: templates/whispers/view.html:268
 #, python-format
 msgid "%%s files — %%s total"
 msgstr "%%s file — %%s sa kabuuan"
 
-#: templates/whispers/view.html:301
+#: templates/whispers/view.html:333
 msgid "Wrong password. Please try again."
 msgstr "Mali ang password. Pakisubukan muli."
 
-#: templates/whispers/view.html:308
+#: templates/whispers/view.html:340
 msgid "No encrypted data available. The psst may have already been viewed."
 msgstr ""
 "Walang naka-encrypt na datos na makukuha. Maaaring natingnan na ang whisper."
 
-#: templates/whispers/view.html:335
+#: templates/whispers/view.html:367
 msgid "Decryption failed. The link may be incomplete or corrupted."
 msgstr ""
 "Hindi nagtagumpay ang pag-decrypt. Maaaring hindi kumpleto o sira ang link."

@@ -23,8 +23,16 @@ def _editor(page):
     return page.locator("[data-rich-editor] .psst-editor")
 
 
+def _grant_clipboard(page, browser_name):
+    if browser_name == "chromium":
+        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    if browser_name == "webkit":
+        page.context.grant_permissions(["clipboard-read"])
+
+
 @pytest.mark.smoke
-def test_markdown_whisper_round_trip(page, app_url):
+def test_markdown_whisper_round_trip(page, app_url, browser_name):
+    _grant_clipboard(page, browser_name)
     page.goto(app_url)
     expect(page.locator("#whisper")).to_be_hidden()
     expect(page.locator("[data-rich-editor-count]")).to_have_text("0 characters")
@@ -44,9 +52,9 @@ def test_markdown_whisper_round_trip(page, app_url):
     bold.click()
     expect(bold).to_have_attribute("aria-pressed", "false")
     expect(_editor(page)).to_be_focused()
-    page.keyboard.type(" below")
+    page.keyboard.type(" test1234~")
     expect(page.locator("#whisper")).to_have_value(
-        "# Server access\n\n**password** below"
+        r"# Server access" + "\n\n" + r"**password** test1234\~"
     )
     expect(page.locator("[data-rich-editor-count]")).to_have_text(
         re.compile(r"^[1-9]\d* characters$")
@@ -60,12 +68,26 @@ def test_markdown_whisper_round_trip(page, app_url):
     expect(rendered.locator("[contenteditable=true]")).to_have_count(0)
     expect(page.locator("#decrypted-content")).to_be_hidden()
     expect(page.locator("#decrypted-content")).to_have_text(
-        "# Server access\n\n**password** below"
+        r"# Server access" + "\n\n" + r"**password** test1234\~"
+    )
+    page.get_by_role("button", name="Copy", exact=True).click()
+    assert (
+        page.evaluate("navigator.clipboard.readText()")
+        == "Server access\npassword test1234~"
+    )
+    page.get_by_role("button", name="Copy options").click()
+    copy_md = page.get_by_role("menuitem", name="Copy as Markdown")
+    expect(copy_md).to_be_visible()
+    copy_md.click()
+    expect(copy_md).to_be_hidden()
+    assert page.evaluate("navigator.clipboard.readText()") == (
+        r"# Server access" + "\n\n" + r"**password** test1234\~"
     )
 
 
-def test_markdown_special_characters_survive_round_trip(page, app_url):
-    secret = "p*ss_w`rd [x] # <b>1</b> \\ ~~no~~"
+def test_markdown_special_characters_survive_round_trip(page, app_url, browser_name):
+    _grant_clipboard(page, browser_name)
+    secret = "test1234~ p*ss_w`rd [x] # <b>1</b> & \\ ~~no~~"
     page.goto(app_url)
     page.evaluate("v => document.getElementById('whisper').insertSecret(v)", secret)
     page.locator("#encrypt-btn").click()
@@ -74,10 +96,15 @@ def test_markdown_special_characters_survive_round_trip(page, app_url):
     rendered = page.locator("#decrypted-rendered")
     expect(rendered).to_have_text(secret)
     expect(rendered.locator("b, strong, s, code, h1, a")).to_have_count(0)
+    page.get_by_role("button", name="Copy", exact=True).click()
+    assert page.evaluate("navigator.clipboard.readText()") == secret
 
 
 @pytest.mark.parametrize("kind", ["send", "receive"])
-def test_formatted_whisper_preserves_whitespace(page, app_url, create_whisper, kind):
+def test_formatted_whisper_preserves_whitespace(
+    page, app_url, create_whisper, browser_name, kind
+):
+    _grant_clipboard(page, browser_name)
     content = "  password with spaces  "
     if kind == "receive":
         submit_url, view_url = create_whisper(kind="receive")
@@ -95,6 +122,8 @@ def test_formatted_whisper_preserves_whitespace(page, app_url, create_whisper, k
     _reveal(page, view_url)
     expect(page.locator("#decrypted-rendered")).to_be_visible()
     assert page.locator("#decrypted-content").text_content() == content
+    page.get_by_role("button", name="Copy", exact=True).click()
+    assert page.evaluate("navigator.clipboard.readText()") == content
 
 
 @pytest.mark.smoke
