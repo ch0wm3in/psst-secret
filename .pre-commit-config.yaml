@@ -5,7 +5,6 @@ ci:
     - django-migration-check
     - check-untracked-migrations
     - check-translations
-    - trufflehog
 exclude: .*migrations/
 
 repos:
