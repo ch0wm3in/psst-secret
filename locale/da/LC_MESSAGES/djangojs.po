@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 20:09+0000\n"
+"POT-Creation-Date: 2026-12-02 20:49+0000\n"
 "PO-Revision-Date: 2026-10-07 15:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: Danish\n"
@@ -235,19 +235,19 @@ msgstr "Vis whisper"
 msgid "Edit label"
 msgstr "Redigér etiket"
 
-#: static/js/receive-history.js:638
+#: static/js/receive-history.js:639
 msgid "No saved receive requests in this browser."
 msgstr "Ingen gemte modtag-forespørgsler i denne browser."
 
-#: static/js/receive-history.js:639
+#: static/js/receive-history.js:640
 msgid "No receive requests match this filter."
 msgstr "Ingen modtag-forespørgsler matcher dette filter."
 
-#: static/js/rich-text.js:155
+#: static/js/rich-text.js:156
 msgid "Whisper content"
 msgstr "Whisper-indhold"
 
-#: static/js/rich-text.js:166
+#: static/js/rich-text.js:167
 #, javascript-format
 msgid "%s character"
 msgid_plural "%s characters"
@@ -271,7 +271,7 @@ msgstr "De mindste antal giver tilsammen mere end længden."
 msgid "The word list could not be loaded."
 msgstr "Ordlisten kunne ikke indlæses."
 
-#: static/js/secret-generator.js:450
+#: static/js/secret-generator.js:451
 msgid "Estimated strength: ≈ %(bits)s bits"
 msgstr "Anslået styrke: ≈ %(bits)s bit"
 

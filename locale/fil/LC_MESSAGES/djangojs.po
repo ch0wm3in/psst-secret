@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 20:09+0000\n"
+"POT-Creation-Date: 2026-12-02 20:49+0000\n"
 "PO-Revision-Date: 2026-10-09 08:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: Filipino\n"
@@ -236,19 +236,19 @@ msgstr "Tingnan ang whisper"
 msgid "Edit label"
 msgstr "I-edit ang label"
 
-#: static/js/receive-history.js:638
+#: static/js/receive-history.js:639
 msgid "No saved receive requests in this browser."
 msgstr "Walang naka-save na kahilingan sa pagtanggap sa browser na ito."
 
-#: static/js/receive-history.js:639
+#: static/js/receive-history.js:640
 msgid "No receive requests match this filter."
 msgstr "Walang kahilingan sa pagtanggap na tumutugma sa filter na ito."
 
-#: static/js/rich-text.js:155
+#: static/js/rich-text.js:156
 msgid "Whisper content"
 msgstr "Nilalaman ng whisper"
 
-#: static/js/rich-text.js:166
+#: static/js/rich-text.js:167
 #, javascript-format
 msgid "%s character"
 msgid_plural "%s characters"
@@ -272,7 +272,7 @@ msgstr "Lumalampas sa haba ang kabuuan ng mga pinakamababang bilang."
 msgid "The word list could not be loaded."
 msgstr "Hindi ma-load ang listahan ng salita."
 
-#: static/js/secret-generator.js:450
+#: static/js/secret-generator.js:451
 msgid "Estimated strength: ≈ %(bits)s bits"
 msgstr "Tinatayang lakas: ≈ %(bits)s bits"
 

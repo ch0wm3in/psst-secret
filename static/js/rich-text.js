@@ -7,6 +7,7 @@
  * Public API (window.PsstRichText):
  *   - mount(root)          Enhance a [data-rich-editor="<textarea id>"] wrapper.
  *   - render(el, markdown) Render markdown read-only into `el`.
+ *   - getText(editor)      Plain text of an editor document, without markdown syntax or escapes.
  */
 (function () {
     'use strict';
@@ -269,7 +270,14 @@
         });
     }
 
-    window.PsstRichText = { mount: mount, render: render, isSafeUrl: isSafeUrl };
+    function getText(editor) {
+        var doc = editor.state.doc;
+        return doc.textBetween(0, doc.content.size, '\n', function (node) {
+            return node.type.name === 'hardBreak' ? '\n' : '';
+        });
+    }
+
+    window.PsstRichText = { mount: mount, render: render, getText: getText, isSafeUrl: isSafeUrl };
 
     document.querySelectorAll('[data-rich-editor]').forEach(mount);
 })();

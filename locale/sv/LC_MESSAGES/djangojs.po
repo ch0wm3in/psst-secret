@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 20:09+0000\n"
+"POT-Creation-Date: 2026-12-02 20:49+0000\n"
 "PO-Revision-Date: 2026-10-09 07:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
@@ -231,19 +231,19 @@ msgstr "Visa whisper"
 msgid "Edit label"
 msgstr "Redigera etikett"
 
-#: static/js/receive-history.js:638
+#: static/js/receive-history.js:639
 msgid "No saved receive requests in this browser."
 msgstr "Inga sparade mottagningsförfrågningar i den här webbläsaren."
 
-#: static/js/receive-history.js:639
+#: static/js/receive-history.js:640
 msgid "No receive requests match this filter."
 msgstr "Inga mottagningsförfrågningar matchar filtret."
 
-#: static/js/rich-text.js:155
+#: static/js/rich-text.js:156
 msgid "Whisper content"
 msgstr "Whisper-innehåll"
 
-#: static/js/rich-text.js:166
+#: static/js/rich-text.js:167
 #, javascript-format
 msgid "%s character"
 msgid_plural "%s characters"
@@ -267,7 +267,7 @@ msgstr "Minsta antalen blir sammanlagt fler än längden."
 msgid "The word list could not be loaded."
 msgstr "Ordlistan kunde inte läsas in."
 
-#: static/js/secret-generator.js:450
+#: static/js/secret-generator.js:451
 msgid "Estimated strength: ≈ %(bits)s bits"
 msgstr "Uppskattad styrka: ≈ %(bits)s bitar"
 

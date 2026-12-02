@@ -17,7 +17,6 @@ repos:
       - id: check-executables-have-shebangs  # check non-binary executables have a shebang
       - id: check-merge-conflict  # check for files with merge-conflict-stings
       - id: debug-statements  # check for debugger imports etc.
-      - id: detect-private-key  # detects the presence of private keys
       - id: name-tests-test  # verify test-files are named correctly
         args: [ "--django" ]
       - id: trailing-whitespace  # trims trailing whitespace
@@ -74,3 +73,8 @@ repos:
       files: \.(py|html|txt|js|po)$
       exclude: ^(theme/static/|staticfiles/)
       pass_filenames: false
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks

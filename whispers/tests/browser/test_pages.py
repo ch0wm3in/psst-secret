@@ -230,6 +230,7 @@ def test_clipboard_links_and_decrypted_content(
         content = "A private browser-only whisper"
     _reveal(page, view_url)
     expect(page.locator("#decrypted-content")).to_have_text(content)
+    expect(page.get_by_role("button", name="Copy options")).to_have_count(0)
     page.get_by_role("button", name="Copy", exact=True).click()
     assert page.evaluate("navigator.clipboard.readText()") == content
 

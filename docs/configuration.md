@@ -144,8 +144,9 @@ The editor is a locally bundled [Tiptap](https://tiptap.dev/) build, loaded only
 enabled. Its **Plain text** button switches to a raw text box; the browser remembers
 that choice (never the content) in `localStorage`. Markdown is encrypted like any other
 text. When viewing, raw HTML, scripts, and images are dropped and only `http`, `https`, and
-`mailto` links are kept. **Copy** copies the raw Markdown. With the setting off,
-formatted whispers are shown as raw Markdown.
+`mailto` links are kept. **Copy** copies the rendered plain text, with a dropdown option
+to copy the raw Markdown. With the setting off, formatted whispers are shown and copied
+as raw Markdown.
 
 ## Statistics
 
