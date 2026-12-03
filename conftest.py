@@ -37,9 +37,7 @@ def pytest_collection_modifyitems(config, items):
         return
 
     if not run_smoke and not run_complementary:
-        skip = pytest.mark.skip(
-            reason="Enable Playwright tests with --browser-smoke or --browser-tests"
-        )
+        skip = pytest.mark.skip(reason="Enable Playwright tests with --browser-smoke or --browser-tests")
         for item in items:
             if "browser" in item.keywords:
                 item.add_marker(skip)
@@ -47,11 +45,7 @@ def pytest_collection_modifyitems(config, items):
 
     kept, deselected = [], []
     for item in items:
-        target = (
-            kept
-            if _keep_browser_item(item, run_smoke, run_complementary)
-            else deselected
-        )
+        target = kept if _keep_browser_item(item, run_smoke, run_complementary) else deselected
         target.append(item)
     if deselected:
         config.hook.pytest_deselected(items=deselected)

@@ -16,9 +16,7 @@ from whispers.tests.test_whisper import _REVEAL_TOKEN_HASH
 
 pytestmark = [
     pytest.mark.browser,
-    pytest.mark.browser_settings(
-        ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_API_TOKENS=True
-    ),
+    pytest.mark.browser_settings(ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_API_TOKENS=True),
 ]
 
 
@@ -89,9 +87,7 @@ def _start_sign_in(page, app_url, redirect_uri, user=None):
 
 
 @pytest.mark.smoke
-def test_loopback_sign_in_issues_token_that_can_be_revoked(
-    page, app_url, verified_user, loopback
-):
+def test_loopback_sign_in_issues_token_that_can_be_revoked(page, app_url, verified_user, loopback):
     redirect_uri, received, done = loopback
     user = verified_user()
     verifier = _start_sign_in(page, app_url, redirect_uri, user)

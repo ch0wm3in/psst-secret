@@ -22,7 +22,7 @@ Without `DEBUG=True` and a non-default `SECRET_KEY`, settings refuse to start; `
 
 ## When finished
 1. Run the relevant tests, then the full suite.
-2. Always run pre-commit: `uv run --env-file .env pre-commit run --files <changed files>` or `uv run --env-file .env pre-commit run --all-files`. If Black or isort modify files, rerun the hooks. `check-untracked-migrations` requires new migrations to be staged.
+2. Always run prek: `uv run --env-file .env prek run --files <changed files>` or `uv run --env-file .env prek run --all-files`. If ruff modifies files, rerun the hooks. `check-untracked-migrations` requires new migrations to be staged.
 3. Update the docs when adding environment variables, features, API endpoints, or changing security behavior: `docs/configuration.md` for settings, `docs/api.md` for endpoints, `docs/how-it-works.md` for security and storage behavior, `docs/development.md` for tooling, and the README feature list for major features.
 
 ## Translations
@@ -43,7 +43,8 @@ Whenever user-facing strings are added or changed in templates, Python, or JavaS
 - Third-party clients discover what a deployment supports from `GET /api/v1/info` (`ApiInfoView`). When adding or changing an optional feature, a `PSST_FORCE_*` policy, or a limit that affects what clients can send or must do, report it there: update `ApiInfoView` and `ApiInfoSerializer`, regenerate `spec/openapi.yaml`, document it in `docs/api.md#server-info`, and test it in `whispers/tests/test_api_v1.py`. Only add fields (see the compatibility policy in `docs/format.md`), and expose only booleans, limits, and allowed values, never secrets, hostnames, or rate limits.
 
 ## Code and tests
-- Follow Black and isort with the Black profile, plus Flake8 using `setup.cfg` and a 110-character maximum line length.
+
+- There's a 120-character maximum line length enforced by the linter.
 - Read settings through `django.conf.settings`; do not import `psst_secret.settings` directly.
 - Tests use Django `TestCase` in `whispers/tests/`. Use `_patch_redis()` for fakeredis. `pytest.ini` sets `ENABLE_AUTH=True`, so tests without auth must remove `LoginRequiredMiddleware` with `_BASE_MIDDLEWARE` or an override. Clear the cache in tests that call throttled APIs.
 - Templates use the existing dark theme: `bg-gray-950/900/800`, `border-gray-700/800`, `text-gray-*`, and `brand-*`. Do not add CDNs or frontend dependencies.

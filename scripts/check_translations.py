@@ -54,10 +54,7 @@ def main():
                         continue
                     state = "fuzzy" if entry.fuzzy else "untranslated"
                     where = entry.occurrences[0][0] if entry.occurrences else "?"
-                    problems.append(
-                        f"{po_path.relative_to(BASE_DIR)}: {state}: "
-                        f"{entry.msgid[:70]!r} ({where})"
-                    )
+                    problems.append(f"{po_path.relative_to(BASE_DIR)}: {state}: {entry.msgid[:70]!r} ({where})")
     finally:
         for path in LOCALE_DIR.rglob("*.po"):
             if path in backup:

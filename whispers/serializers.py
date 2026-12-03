@@ -45,9 +45,7 @@ class CreateWhisperSerializer(VersionedPayloadSerializer, RevealProtectedSeriali
         max_value=MAX_VIEWS,
         help_text="Reveals before self-destruction. 1 = burn after read; 0 = unlimited.",
     )
-    expiry = serializers.ChoiceField(
-        choices=list(EXPIRY_DELTAS.keys()), default="1d"
-    )  # noqa: E501
+    expiry = serializers.ChoiceField(choices=list(EXPIRY_DELTAS.keys()), default="1d")
     allowed_cidr = CIDRField(default="", allow_blank=True)
     require_auth_view = serializers.BooleanField(default=False)
     notify_email = serializers.EmailField(default="", allow_blank=True)
@@ -67,9 +65,7 @@ class ReceiveAccessSerializer(serializers.Serializer):
     )
 
 
-class CreateRequestSerializer(
-    VersionedPayloadSerializer, ReceiveAccessSerializer, RevealProtectedSerializer
-):
+class CreateRequestSerializer(VersionedPayloadSerializer, ReceiveAccessSerializer, RevealProtectedSerializer):
     public_key = serializers.CharField(
         max_length=2000,
         help_text="X-Wing (ML-KEM-768 + X25519) public key, base64.",
@@ -88,9 +84,7 @@ class CreateRequestSerializer(
         max_value=MAX_VIEWS,
         help_text="Reveals before self-destruction. 1 = burn after read; 0 = unlimited.",
     )
-    expiry = serializers.ChoiceField(
-        choices=list(EXPIRY_DELTAS.keys()), default="1d"
-    )  # noqa: E501
+    expiry = serializers.ChoiceField(choices=list(EXPIRY_DELTAS.keys()), default="1d")
     allowed_cidr = CIDRField(default="", allow_blank=True)
     require_auth_view = serializers.BooleanField(default=False)
     require_auth_submit = serializers.BooleanField(default=False)
@@ -99,9 +93,7 @@ class CreateRequestSerializer(
     def validate(self, attrs):
         fields = (attrs["salt"], attrs["wrapped_key"], attrs["wrapped_key_iv"])
         if any(fields) and not all(fields):
-            raise serializers.ValidationError(
-                "salt, wrapped_key and wrapped_key_iv must be provided together"
-            )
+            raise serializers.ValidationError("salt, wrapped_key and wrapped_key_iv must be provided together")
         return attrs
 
 
@@ -159,27 +151,17 @@ class ApiInfoAuthSerializer(serializers.Serializer):
             "extensions the server allows can sign in."
         )
     )
-    scopes = serializers.ListField(
-        child=serializers.CharField(), help_text="Scopes an API token can be granted."
-    )
+    scopes = serializers.ListField(child=serializers.CharField(), help_text="Scopes an API token can be granted.")
 
 
 class ApiInfoReceiveAccessSerializer(serializers.Serializer):
-    enabled = serializers.BooleanField(
-        help_text="Whether requests accept creator_only and allowed_reader_emails."
-    )
-    default = serializers.BooleanField(
-        help_text="Whether creator_only defaults to true when omitted."
-    )
-    required = serializers.BooleanField(
-        help_text="Whether creator_only is always true and cannot be turned off."
-    )
+    enabled = serializers.BooleanField(help_text="Whether requests accept creator_only and allowed_reader_emails.")
+    default = serializers.BooleanField(help_text="Whether creator_only defaults to true when omitted.")
+    required = serializers.BooleanField(help_text="Whether creator_only is always true and cannot be turned off.")
 
 
 class ApiInfoFeaturesSerializer(serializers.Serializer):
-    email_notifications = serializers.BooleanField(
-        help_text="Whether notify_email is used to send notifications."
-    )
+    email_notifications = serializers.BooleanField(help_text="Whether notify_email is used to send notifications.")
     receive_access = ApiInfoReceiveAccessSerializer()
     receive_history = serializers.BooleanField(
         help_text="Whether the web app offers saved receive requests in the browser."
@@ -203,9 +185,7 @@ class ApiInfoLimitsSerializer(serializers.Serializer):
         help_text="Maximum request body size, including ciphertext and base64 overhead."
     )
     max_views = serializers.IntegerField(help_text="Highest accepted max_views value.")
-    expiry_options = serializers.ListField(
-        child=serializers.CharField(), help_text="Accepted expiry values."
-    )
+    expiry_options = serializers.ListField(child=serializers.CharField(), help_text="Accepted expiry values.")
 
 
 class ApiInfoSerializer(serializers.Serializer):
@@ -222,16 +202,10 @@ class ApiInfoSerializer(serializers.Serializer):
 
 
 class TokenExchangeSerializer(serializers.Serializer):
-    grant_type = serializers.ChoiceField(
-        choices=["authorization_code"], default="authorization_code"
-    )
+    grant_type = serializers.ChoiceField(choices=["authorization_code"], default="authorization_code")
     code = serializers.CharField(max_length=100)
-    code_verifier = serializers.CharField(
-        max_length=128, help_text="PKCE code verifier (RFC 7636)."
-    )
-    redirect_uri = serializers.CharField(
-        max_length=255, help_text="Exactly the redirect_uri sent to /cli/authorize."
-    )
+    code_verifier = serializers.CharField(max_length=128, help_text="PKCE code verifier (RFC 7636).")
+    redirect_uri = serializers.CharField(max_length=255, help_text="Exactly the redirect_uri sent to /cli/authorize.")
 
 
 class TokenResponseSerializer(serializers.Serializer):

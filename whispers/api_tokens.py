@@ -61,15 +61,11 @@ _CLIENT_NAME_MAX = 64
 
 
 def api_tokens_enabled():
-    return getattr(settings, "ENABLE_AUTH", False) and getattr(
-        settings, "PSST_ENABLE_API_TOKENS", False
-    )
+    return getattr(settings, "ENABLE_AUTH", False) and getattr(settings, "PSST_ENABLE_API_TOKENS", False)
 
 
 def manual_code_enabled():
-    return api_tokens_enabled() and getattr(
-        settings, "PSST_ENABLE_API_TOKEN_MANUAL_CODE", False
-    )
+    return api_tokens_enabled() and getattr(settings, "PSST_ENABLE_API_TOKEN_MANUAL_CODE", False)
 
 
 def extension_redirect_uris():
@@ -77,11 +73,7 @@ def extension_redirect_uris():
     uris = getattr(settings, "PSST_API_TOKEN_EXTENSION_REDIRECT_URIS", [])
     max_length = ApiAuthorizationCode._meta.get_field("redirect_uri").max_length
     for uri in uris:
-        if (
-            not isinstance(uri, str)
-            or len(uri) > max_length
-            or not _EXTENSION_REDIRECT_RE.match(uri)
-        ):
+        if not isinstance(uri, str) or len(uri) > max_length or not _EXTENSION_REDIRECT_RE.match(uri):
             raise ImproperlyConfigured(
                 f"PSST_API_TOKEN_EXTENSION_REDIRECT_URIS entry {uri!r} must look like "
                 "https://<extension id>.chromiumapp.org/<path> or "
@@ -118,9 +110,7 @@ def validate_redirect_uri(redirect_uri, allow_manual=False):
     if redirect_uri in extension_redirect_uris():
         return redirect_uri
     max_length = ApiAuthorizationCode._meta.get_field("redirect_uri").max_length
-    match = len(redirect_uri) <= max_length and _LOOPBACK_REDIRECT_RE.match(
-        redirect_uri
-    )
+    match = len(redirect_uri) <= max_length and _LOOPBACK_REDIRECT_RE.match(redirect_uri)
     if not match or int(match["port"]) > 65535:
         raise AuthorizationRequestError(
             _(
@@ -141,13 +131,9 @@ def validate_authorization_request(params):
     response_type = params.get("response_type", "code")
     if response_type != "code":
         raise AuthorizationRequestError(_("Unsupported response type."))
-    redirect_uri = validate_redirect_uri(
-        params.get("redirect_uri", ""), allow_manual=manual_code_enabled()
-    )
+    redirect_uri = validate_redirect_uri(params.get("redirect_uri", ""), allow_manual=manual_code_enabled())
     if params.get("code_challenge_method") != "S256":
-        raise AuthorizationRequestError(
-            _("The client must use the S256 code challenge method.")
-        )
+        raise AuthorizationRequestError(_("The client must use the S256 code challenge method."))
     code_challenge = params.get("code_challenge", "")
     if not _CODE_CHALLENGE_RE.match(code_challenge):
         raise AuthorizationRequestError(_("The code challenge is missing or invalid."))
@@ -204,9 +190,7 @@ def exchange_code(code, code_verifier, redirect_uri):
         raise invalid
     # A malformed verifier must still consume the code (or revoke on replay), so it
     # is only rejected after the transaction.
-    verifier_ok = isinstance(code_verifier, str) and bool(
-        _CODE_VERIFIER_RE.match(code_verifier)
-    )
+    verifier_ok = isinstance(code_verifier, str) and bool(_CODE_VERIFIER_RE.match(code_verifier))
     if not isinstance(redirect_uri, str):
         raise invalid
 
@@ -223,18 +207,14 @@ def exchange_code(code, code_verifier, redirect_uri):
         )
         if auth_code is None:
             pass
-        elif not ApiAuthorizationCode.objects.filter(
-            pk=auth_code.pk, used_at__isnull=True
-        ).update(used_at=now):
+        elif not ApiAuthorizationCode.objects.filter(pk=auth_code.pk, used_at__isnull=True).update(used_at=now):
             if auth_code.token_id is not None:
                 ApiToken.objects.filter(pk=auth_code.token_id).delete()
         elif (
             verifier_ok
             and auth_code.expires_at > now
             and auth_code.user.is_active
-            and hmac.compare_digest(
-                auth_code.redirect_uri.encode(), redirect_uri.encode()
-            )
+            and hmac.compare_digest(auth_code.redirect_uri.encode(), redirect_uri.encode())
             and hmac.compare_digest(
                 s256_challenge(code_verifier).encode(),
                 auth_code.code_challenge.encode(),
@@ -261,23 +241,17 @@ def authenticate_token(raw_token):
     """Return the active, unexpired token for ``raw_token``, or None."""
     if not raw_token.startswith(TOKEN_PREFIX) or len(raw_token) > 100:
         return None
-    token = (
-        ApiToken.objects.select_related("user")
-        .filter(token_hash=hash_secret(raw_token))
-        .first()
-    )
+    token = ApiToken.objects.select_related("user").filter(token_hash=hash_secret(raw_token)).first()
     if token is None or token.is_expired or not token.user.is_active:
         return None
     now = timezone.now()
     stale = now - LAST_USED_RESOLUTION
-    if token.last_used_at is None or token.last_used_at <= stale:
-        # The condition is repeated in the UPDATE so concurrent requests write once.
-        if (
-            ApiToken.objects.filter(pk=token.pk)
-            .filter(Q(last_used_at__isnull=True) | Q(last_used_at__lte=stale))
-            .update(last_used_at=now)
-        ):
-            token.last_used_at = now
+    is_stale = token.last_used_at is None or token.last_used_at <= stale
+    # The condition is repeated in the UPDATE so concurrent requests write once.
+    if is_stale and ApiToken.objects.filter(pk=token.pk).filter(
+        Q(last_used_at__isnull=True) | Q(last_used_at__lte=stale)
+    ).update(last_used_at=now):
+        token.last_used_at = now
     return token
 
 
@@ -286,9 +260,7 @@ def delete_expired():
     now = timezone.now()
     # Deleting a token clears the link on its code, so codes go in the same run.
     count, _deleted = ApiToken.objects.filter(expires_at__lte=now).delete()
-    ApiAuthorizationCode.objects.filter(
-        expires_at__lte=now - USED_CODE_RETENTION, token__isnull=True
-    ).delete()
+    ApiAuthorizationCode.objects.filter(expires_at__lte=now - USED_CODE_RETENTION, token__isnull=True).delete()
     return count
 
 

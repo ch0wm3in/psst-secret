@@ -60,9 +60,7 @@ class _BrandedEmail(EmailMultiAlternatives):
         msg = super().message(**kwargs)
         if self.inline_logo:
             subtype, content, filename = self.inline_logo
-            html = next(
-                part for part in msg.walk() if part.get_content_type() == "text/html"
-            )
+            html = next(part for part in msg.walk() if part.get_content_type() == "text/html")
             html.add_related(
                 content,
                 maintype="image",
@@ -134,9 +132,7 @@ def send_whisper_created_email(notify_email, whisper_url):
             {"whisper_url": whisper_url},
         )
     except Exception:
-        logger.exception(
-            "Failed to send whisper-created notification to %s", notify_email
-        )
+        logger.exception("Failed to send whisper-created notification to %s", notify_email)
 
 
 def send_whisper_submitted_email(notify_email, view_url):
@@ -157,6 +153,4 @@ def send_whisper_submitted_email(notify_email, view_url):
             {"view_url": view_url},
         )
     except Exception:
-        logger.exception(
-            "Failed to send whisper-submitted notification to %s", notify_email
-        )
+        logger.exception("Failed to send whisper-submitted notification to %s", notify_email)

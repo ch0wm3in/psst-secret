@@ -13,9 +13,7 @@ pytestmark = [
 
 
 @pytest.mark.smoke
-@pytest.mark.browser_settings(
-    ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, MIDDLEWARE=django_settings.MIDDLEWARE
-)
+@pytest.mark.browser_settings(ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, MIDDLEWARE=django_settings.MIDDLEWARE)
 def test_login_required_invalid_credentials_and_logout(page, app_url, verified_user):
     user = verified_user()
     page.goto(app_url)
@@ -36,18 +34,14 @@ def test_login_required_invalid_credentials_and_logout(page, app_url, verified_u
     expect(page.locator("#username")).to_be_visible()
 
 
-@pytest.mark.browser_settings(
-    ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=False, SOCIAL_AUTH_PROVIDERS=[]
-)
+@pytest.mark.browser_settings(ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=False, SOCIAL_AUTH_PROVIDERS=[])
 def test_local_login_can_be_disabled(page, app_url):
     page.goto(app_url + "/login/")
     expect(page.locator("#username")).to_have_count(0)
 
 
 @pytest.mark.parametrize("forced", [False, True])
-def test_authentication_required_to_reveal(
-    page, create_whisper, verified_user, sign_in, settings, forced
-):
+def test_authentication_required_to_reveal(page, create_whisper, verified_user, sign_in, settings, forced):
     user = verified_user()
     settings.PSST_FORCE_AUTH_VIEW = forced
     url = create_whisper(**({} if forced else {"require_auth_view": True}))
@@ -61,14 +55,10 @@ def test_authentication_required_to_reveal(
 
 
 @pytest.mark.parametrize("forced", [False, True])
-def test_authentication_required_to_submit(
-    page, create_whisper, verified_user, sign_in, settings, forced
-):
+def test_authentication_required_to_submit(page, create_whisper, verified_user, sign_in, settings, forced):
     user = verified_user()
     settings.PSST_FORCE_AUTH_SUBMIT = forced
-    submit_url, view_url = create_whisper(
-        kind="receive", **({} if forced else {"require_auth_submit": True})
-    )
+    submit_url, view_url = create_whisper(kind="receive", **({} if forced else {"require_auth_submit": True}))
     page.context.clear_cookies()
     page.goto(submit_url)
     expect(page.locator("#username")).to_be_visible()
@@ -82,9 +72,7 @@ def test_authentication_required_to_submit(
 
 
 @pytest.mark.smoke
-@pytest.mark.browser_settings(
-    ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_RECEIVE_ACCESS=True
-)
+@pytest.mark.browser_settings(ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_RECEIVE_ACCESS=True)
 def test_approved_readers_and_revocation(page, create_whisper, verified_user, sign_in):
     creator = verified_user("creator")
     reader = verified_user("approved-reader")
@@ -132,9 +120,7 @@ def test_approved_readers_and_revocation(page, create_whisper, verified_user, si
     PSST_ENABLE_RECEIVE_ACCESS=True,
     PSST_RECEIVE_ACCESS_DEFAULT=True,
 )
-def test_manage_pending_access_validation_and_disable(
-    page, create_whisper, verified_user, sign_in
-):
+def test_manage_pending_access_validation_and_disable(page, create_whisper, verified_user, sign_in):
     creator = verified_user("creator")
     reader = verified_user("reader")
     sign_in(creator)
@@ -168,9 +154,7 @@ def test_manage_pending_access_validation_and_disable(
     PSST_ENABLE_RECEIVE_ACCESS=True,
     PSST_FORCE_RECEIVE_ACCESS=True,
 )
-def test_mandatory_reader_restriction_controls(
-    page, create_whisper, verified_user, sign_in
-):
+def test_mandatory_reader_restriction_controls(page, create_whisper, verified_user, sign_in):
     sign_in(verified_user())
     _, view_url = create_whisper(kind="receive")
     assert Whisper.objects.get().creator_only
@@ -179,12 +163,8 @@ def test_mandatory_reader_restriction_controls(
     expect(page.locator("#access-creator-only")).to_be_disabled()
 
 
-@pytest.mark.browser_settings(
-    ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_RECEIVE_ACCESS=True
-)
-def test_access_network_failure_preserves_edits(
-    page, create_whisper, verified_user, sign_in
-):
+@pytest.mark.browser_settings(ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_RECEIVE_ACCESS=True)
+def test_access_network_failure_preserves_edits(page, create_whisper, verified_user, sign_in):
     sign_in(verified_user())
     reader = verified_user("reader")
     _, view_url = create_whisper(kind="receive", creator_only=True)
@@ -205,8 +185,6 @@ def test_access_network_failure_preserves_edits(
 
 def test_session_cookie_is_http_only(page, verified_user, sign_in):
     sign_in(verified_user())
-    session = next(
-        cookie for cookie in page.context.cookies() if cookie["name"] == "sessionid"
-    )
+    session = next(cookie for cookie in page.context.cookies() if cookie["name"] == "sessionid")
     assert session["httpOnly"]
     assert "sessionid" not in page.evaluate("document.cookie")

@@ -20,9 +20,7 @@ from whispers.tests.test_whisper import (
     _patch_redis,
 )
 
-_TEST_MAILERS = {
-    "default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}
-}
+_TEST_MAILERS = {"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}
 
 _PNG_BYTES = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR-test-logo"
 
@@ -70,8 +68,7 @@ class SendModeEmailTests(TestCase):
         for line in msg.body.splitlines():
             if f"/whisper/{wid}" in line:
                 self.assertFalse(
-                    line.strip().endswith("#")
-                    or "#" in line.split(f"/whisper/{wid}")[1],
+                    line.strip().endswith("#") or "#" in line.split(f"/whisper/{wid}")[1],
                     f"URL line contains a fragment: {line}",
                 )
 
@@ -179,8 +176,7 @@ class ReceiveModeEmailTests(TestCase):
         for line in msg.body.splitlines():
             if f"/whisper/{w.id}" in line:
                 self.assertFalse(
-                    line.strip().endswith("#")
-                    or "#" in line.split(f"/whisper/{w.id}")[1],
+                    line.strip().endswith("#") or "#" in line.split(f"/whisper/{w.id}")[1],
                     f"URL line contains a fragment: {line}",
                 )
 
@@ -231,19 +227,12 @@ class EmailBrandingTests(TestCase):
         self.assertIn("Sent by Acme", html)
 
     def _logo_parts(self, msg):
-        parsed = email.message_from_bytes(
-            msg.message().as_bytes(), policy=email.policy.default
-        )
-        return parsed, [
-            part
-            for part in parsed.walk()
-            if part.get("Content-ID") == "<brand-logo@psst-secret>"
-        ]
+        parsed = email.message_from_bytes(msg.message().as_bytes(), policy=email.policy.default)
+        return parsed, [part for part in parsed.walk() if part.get("Content-ID") == "<brand-logo@psst-secret>"]
 
     @override_settings(
         PSST_BRAND_NAME="Acme",
-        PSST_BRAND_LOGO_URL="data:image/png;base64,"
-        + base64.b64encode(_PNG_BYTES).decode(),
+        PSST_BRAND_LOGO_URL="data:image/png;base64," + base64.b64encode(_PNG_BYTES).decode(),
     )
     def test_data_logo_attached_inline_with_cid(self):
         send_whisper_created_email("r@example.com", "https://x.example/whisper/1")
@@ -270,9 +259,7 @@ class EmailBrandingTests(TestCase):
             self.assertEqual(logos[0].get_filename(), "logo.png")
             self.assertEqual(logos[0].get_content(), _PNG_BYTES)
 
-    @override_settings(
-        PSST_BRAND_LOGO_URL="data:image/svg+xml,%3Csvg%20xmlns%3D%22x%22%2F%3E"
-    )
+    @override_settings(PSST_BRAND_LOGO_URL="data:image/svg+xml,%3Csvg%20xmlns%3D%22x%22%2F%3E")
     def test_percent_encoded_data_logo(self):
         send_whisper_created_email("r@example.com", "https://x.example/whisper/1")
         _, (logo,) = self._logo_parts(mail.outbox[0])
@@ -280,9 +267,7 @@ class EmailBrandingTests(TestCase):
         self.assertEqual(logo.get_filename(), "logo.svg")
         self.assertEqual(logo.get_content(), b'<svg xmlns="x"/>')
 
-    @override_settings(
-        PSST_BRAND_NAME="Acme", PSST_BRAND_LOGO_URL="data:image/png;base64,***"
-    )
+    @override_settings(PSST_BRAND_NAME="Acme", PSST_BRAND_LOGO_URL="data:image/png;base64,***")
     def test_invalid_data_logo_omitted(self):
         send_whisper_created_email("r@example.com", "https://x.example/whisper/1")
         msg = mail.outbox[0]
@@ -291,13 +276,10 @@ class EmailBrandingTests(TestCase):
 
 
 @override_settings(
-    MAILERS={
-        "default": {"BACKEND": "django_better_azure_communication_email.EmailBackend"}
-    },
+    MAILERS={"default": {"BACKEND": "django_better_azure_communication_email.EmailBackend"}},
     PSST_ENABLE_EMAIL=True,
     DEFAULT_FROM_EMAIL="test@example.com",
-    PSST_BRAND_LOGO_URL="data:image/png;base64,"
-    + base64.b64encode(_PNG_BYTES).decode(),
+    PSST_BRAND_LOGO_URL="data:image/png;base64," + base64.b64encode(_PNG_BYTES).decode(),
 )
 class AzureEmailLogoTests(TestCase):
     """The Azure backend needs legacy MIME parts and a bare contentId."""

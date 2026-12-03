@@ -1,0 +1,43 @@
+title = "psst-secret betterleaks config"
+
+[extend]
+useDefault = true
+
+# API tokens issued by psst-secret (whispers/api_tokens.py): "psst_" plus 40 ASCII letters and digits.
+[[rules]]
+id = "psst-secret-api-token"
+description = "Detected a psst-secret API token, which can create and read whispers as its owner."
+regex = '''\b(psst_[A-Za-z0-9]{40})\b'''
+keywords = ["psst_"]
+confidence = "high"
+specificity = 30
+
+[[rules.tests]]
+name = "bearer header"
+input = "Authorization: Bearer psst_EXAMPLEexample0123456789EXAMPLEexample00"  # betterleaks:allow
+expect = [{ secret = "psst_EXAMPLEexample0123456789EXAMPLEexample00" }]  # betterleaks:allow
+
+[[rules.tests]]
+name = "json response"
+input = '{"access_token": "psst_EXAMPLEexample0123456789EXAMPLEexample00", "token_type": "Bearer"}'  # betterleaks:allow
+expect = [{ secret = "psst_EXAMPLEexample0123456789EXAMPLEexample00" }]  # betterleaks:allow
+
+[[rules.tests]]
+name = "too short"
+input = "psst_EXAMPLEexample0123456789EXAMPLEexample0"
+expect = []
+
+[[rules.tests]]
+name = "too long"
+input = "psst_EXAMPLEexample0123456789EXAMPLEexample00x"
+expect = []
+
+[[rules.tests]]
+name = "authorization code prefix"
+input = "psstc_EXAMPLEexample0123456789EXAMPLEexample00"
+expect = []
+
+[[rules.tests]]
+name = "placeholder"
+input = "Authorization: Bearer psst_..."
+expect = []

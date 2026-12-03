@@ -29,9 +29,7 @@ urlpatterns = [
     path("jsi18n/", JavaScriptCatalog.as_view(), name="javascript-catalog"),
     path(
         "api/schema/",
-        SpectacularAPIView.as_view(
-            custom_settings={"TITLE": f"{settings.PSST_BRAND_NAME} API"}
-        ),
+        SpectacularAPIView.as_view(custom_settings={"TITLE": f"{settings.PSST_BRAND_NAME} API"}),
         name="schema",
     ),
     path(

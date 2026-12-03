@@ -155,11 +155,7 @@ def test_new_links_and_payloads_are_versioned(page, create_whisper, kind):
     bodies = []
     page.on(
         "request",
-        lambda request: (
-            bodies.append(json.loads(request.post_data))
-            if "/api/v1/" in request.url
-            else None
-        ),
+        lambda request: bodies.append(json.loads(request.post_data)) if "/api/v1/" in request.url else None,
     )
     result = create_whisper(kind=kind)
     if kind == "receive":
@@ -217,9 +213,7 @@ def test_submit_link_versions(page, create_whisper, legacy):
     if legacy:
         expect(page.locator("#submit-success")).to_be_visible()
         _reveal(page, url)
-        expect(page.locator("#decrypted-content")).to_have_text(
-            "Submitted through another link version"
-        )
+        expect(page.locator("#decrypted-content")).to_have_text("Submitted through another link version")
     else:
         expect(page.locator("#error")).to_contain_text("unsupported format version")
         assert not redis_store.get_crypto(Whisper.objects.get().id)["ciphertext"]

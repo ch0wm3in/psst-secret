@@ -136,7 +136,21 @@ pytest --browser-tests -n 4                  # Django and all browser tests
 ```
 
 Adjust `-n` to your machine, or use `-n 0` to run sequentially. Before committing, run
-`pre-commit run --all-files`.
+`prek run --all-files`.
+
+### Secret scanning
+
+See [Betterleaks installation](https://github.com/betterleaks/betterleaks)
+
+```bash
+betterleaks -c betterleaks.toml .
+```
+
+[`betterleaks.toml`](../betterleaks.toml) extends the default rules with `psst-secret-api-token`, which detects
+`psst_` API tokens; `betterleaks config check betterleaks.toml` runs its rule tests. Known false positives, such as
+the test vectors and fixture passwords, are listed by fingerprint in [`.betterleaksignore`](../.betterleaksignore),
+which betterleaks loads from the scanned directory. Add one with
+`printf '%s' '<value>' | betterleaks fingerprint`, or put `betterleaks:allow` in a comment on the line.
 
 ### Browser tests
 

@@ -1,6 +1,5 @@
 import logging
-from datetime import timedelta
-from datetime import timezone as datetime_timezone
+from datetime import UTC, timedelta
 
 from django.conf import settings
 from django.db import transaction
@@ -17,20 +16,14 @@ RANGES = (("1d", 1), ("1w", 7), ("1m", 30), ("3m", 90), ("6m", 180), ("1y", 365)
 
 
 def prune_stats(now=None):
-    return HourlyWhisperStats.objects.filter(
-        bucket_start__lt=(now or timezone.now()) - RETENTION
-    ).delete()[0]
+    return HourlyWhisperStats.objects.filter(bucket_start__lt=(now or timezone.now()) - RETENTION).delete()[0]
 
 
 def record_stats(event, *, mode=None, max_views=None, expiry=None):
     if not settings.PSST_ENABLE_STATS:
         return
     increments = {}
-    if (
-        event == "submission"
-        and mode in ("send", "receive")
-        and expiry in EXPIRY_DELTAS
-    ):
+    if event == "submission" and mode in ("send", "receive") and expiry in EXPIRY_DELTAS:
         increments["sends" if mode == "send" else "receives"] = 1
         increments["burn_after_read"] = int(max_views == 1)
         increments[f"expiry_{expiry}"] = 1
@@ -38,23 +31,19 @@ def record_stats(event, *, mode=None, max_views=None, expiry=None):
         increments["reveals"] = 1
     else:
         raise ValueError("Unknown statistics event")
-    bucket = (
-        timezone.now()
-        .astimezone(datetime_timezone.utc)
-        .replace(minute=0, second=0, microsecond=0)
-    )
+    bucket = timezone.now().astimezone(UTC).replace(minute=0, second=0, microsecond=0)
     try:
         with transaction.atomic():
             HourlyWhisperStats.objects.get_or_create(bucket_start=bucket)
             HourlyWhisperStats.objects.filter(bucket_start=bucket).update(
                 **{field: F(field) + count for field, count in increments.items()}
             )
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.warning("Anonymous statistics update failed")
 
 
 def stats_report(preset="1w", now=None):
-    now = (now or timezone.now()).astimezone(datetime_timezone.utc)
+    now = (now or timezone.now()).astimezone(UTC)
     days = dict(RANGES).get(preset)
     if days is None:
         preset, days = "1w", 7
@@ -64,17 +53,11 @@ def stats_report(preset="1w", now=None):
     )
     prune_stats(now)
     rows = list(
-        HourlyWhisperStats.objects.filter(
-            bucket_start__gte=start, bucket_start__lte=now
-        )
+        HourlyWhisperStats.objects.filter(bucket_start__gte=start, bucket_start__lte=now)
         .order_by("bucket_start")
         .values()
     )
-    fields = [
-        field.name
-        for field in HourlyWhisperStats._meta.fields
-        if field.name != "bucket_start"
-    ]
+    fields = [field.name for field in HourlyWhisperStats._meta.fields if field.name != "bucket_start"]
     totals = {field: sum(row[field] for row in rows) for field in fields}
     total = totals["sends"] + totals["receives"]
     daily = {}
@@ -131,9 +114,7 @@ def stats_report(preset="1w", now=None):
         "burn_share": totals["burn_after_read"] / total * 100 if total else 0,
         "busiest_days": [day for day, count in daily.items() if peak and count == peak],
         "busiest_weekdays": [
-            weekday_names[index]
-            for index, count in enumerate(weekdays)
-            if weekday_peak and count == weekday_peak
+            weekday_names[index] for index, count in enumerate(weekdays) if weekday_peak and count == weekday_peak
         ],
         "trend": trend,
         "weekly_trend": group_size == 7,

@@ -35,24 +35,16 @@ repos:
       - id: bandit
         args: ['-iii', '-ll']  # Only report issues with high confidence and medium+ severity
 
-  # Black - Python Code Formatter
-  - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.10.1
-    hooks:
-      - id: black
 
-  # isort - Auto sorting of imports for consistency
-  - repo: https://github.com/pycqa/isort
-    rev: 10.0.0b3
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+  # Ruff version.
+    rev: v0.17.6
     hooks:
-      - id: isort
-        args: ["--profile", "black"]
-
-  # flake8 - style guide enforcement
-  - repo: https://github.com/pycqa/flake8
-    rev: 7.5.0
-    hooks:
-      - id: flake8
+      # Run the linter.
+      - id: ruff-check
+        args: [ --fix ]
+      # Run the formatter.
+      - id: ruff-format
 
   - repo: https://github.com/ecugol/pre-commit-hooks-django
     rev: v0.4.0  # Use the ref you want to point at
@@ -74,7 +66,7 @@ repos:
       exclude: ^(theme/static/|staticfiles/)
       pass_filenames: false
 
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.24.2
+  - repo: https://github.com/betterleaks/betterleaks
+    rev: v2.0.0-rc.16
     hooks:
-      - id: gitleaks
+      - id: betterleaks

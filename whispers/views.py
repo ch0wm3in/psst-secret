@@ -70,11 +70,7 @@ def _storage_unavailable(exc, whisper_id=None):
         except redis.RedisError:
             pass
     return Response(
-        {
-            "error": _(
-                "Whisper storage is temporarily unavailable. Please try again later."
-            )
-        },
+        {"error": _("Whisper storage is temporarily unavailable. Please try again later.")},
         status=status.HTTP_503_SERVICE_UNAVAILABLE,
     )
 
@@ -169,9 +165,7 @@ def _requires_auth_submit(whisper):
 
 
 def _receive_access_enabled():
-    return getattr(settings, "ENABLE_AUTH", False) and getattr(
-        settings, "PSST_ENABLE_RECEIVE_ACCESS", False
-    )
+    return getattr(settings, "ENABLE_AUTH", False) and getattr(settings, "PSST_ENABLE_RECEIVE_ACCESS", False)
 
 
 def _receive_reader_allowed(user, whisper):
@@ -179,10 +173,7 @@ def _receive_reader_allowed(user, whisper):
         return True
     if not user.is_authenticated or not user.is_active:
         return False
-    return (
-        whisper.creator_id == user.pk
-        or whisper.allowed_readers.filter(pk=user.pk).exists()
-    )
+    return whisper.creator_id == user.pk or whisper.allowed_readers.filter(pk=user.pk).exists()
 
 
 def _resolve_receive_readers(emails):
@@ -202,9 +193,7 @@ def _resolve_receive_readers(emails):
             .distinct()[:2]
         )
         if len(accounts) != 1:
-            raise ValueError(
-                _("Enter the verified primary email of each additional reader.")
-            )
+            raise ValueError(_("Enter the verified primary email of each additional reader."))
         readers.add(accounts[0])
     return readers
 
@@ -212,9 +201,7 @@ def _resolve_receive_readers(emails):
 def _receive_access_data(whisper):
     return {
         "creator_only": whisper.creator_only,
-        "allowed_reader_emails": list(
-            whisper.allowed_readers.order_by("email").values_list("email", flat=True)
-        ),
+        "allowed_reader_emails": list(whisper.allowed_readers.order_by("email").values_list("email", flat=True)),
     }
 
 
@@ -227,9 +214,7 @@ def _receive_access_context(request, whisper):
     ):
         return {
             "manage_receive_access": True,
-            "force_receive_access": getattr(
-                settings, "PSST_FORCE_RECEIVE_ACCESS", False
-            ),
+            "force_receive_access": getattr(settings, "PSST_FORCE_RECEIVE_ACCESS", False),
             "receive_access": _receive_access_data(whisper),
             "whisper": whisper,
         }
@@ -250,9 +235,7 @@ def _first_error(errors):
     """Extract the first human-readable error string from DRF validation errors."""
     for field, msgs in errors.items():
         if isinstance(msgs, list) and msgs:
-            return (
-                f"{msgs[0]}" if field == "non_field_errors" else f"{field}: {msgs[0]}"
-            )
+            return f"{msgs[0]}" if field == "non_field_errors" else f"{field}: {msgs[0]}"
         if isinstance(msgs, str):
             return msgs
     return "Validation error"
@@ -298,15 +281,10 @@ def create(request):
             "force_auth_view": getattr(settings, "PSST_FORCE_AUTH_VIEW", False),
             "force_auth_submit": getattr(settings, "PSST_FORCE_AUTH_SUBMIT", False),
             "enable_email": getattr(settings, "PSST_ENABLE_EMAIL", False),
-            "enable_receive_access": _receive_access_enabled()
-            and request.user.is_authenticated,
-            "default_receive_access": getattr(
-                settings, "PSST_RECEIVE_ACCESS_DEFAULT", False
-            )
+            "enable_receive_access": _receive_access_enabled() and request.user.is_authenticated,
+            "default_receive_access": getattr(settings, "PSST_RECEIVE_ACCESS_DEFAULT", False)
             or getattr(settings, "PSST_FORCE_RECEIVE_ACCESS", False),
-            "force_receive_access": getattr(
-                settings, "PSST_FORCE_RECEIVE_ACCESS", False
-            ),
+            "force_receive_access": getattr(settings, "PSST_FORCE_RECEIVE_ACCESS", False),
         },
     )
 
@@ -329,9 +307,7 @@ def about(request):
 def stats(request):
     if not settings.PSST_ENABLE_STATS:
         raise Http404
-    return render(
-        request, "whispers/stats.html", stats_report(request.GET.get("range", "1w"))
-    )
+    return render(request, "whispers/stats.html", stats_report(request.GET.get("range", "1w")))
 
 
 @require_GET
@@ -350,9 +326,7 @@ class ApiInfoView(APIView):
     @extend_schema(responses={200: ApiInfoSerializer})
     def get(self, request):
         receive_access = _receive_access_enabled()
-        force_access = receive_access and getattr(
-            settings, "PSST_FORCE_RECEIVE_ACCESS", False
-        )
+        force_access = receive_access and getattr(settings, "PSST_FORCE_RECEIVE_ACCESS", False)
         return Response(
             {
                 "server_version": settings.APP_VERSION,
@@ -363,34 +337,23 @@ class ApiInfoView(APIView):
                     "loopback_pkce": api_tokens.api_tokens_enabled(),
                     "manual_code": api_tokens.manual_code_enabled(),
                     "extension_redirect": api_tokens.extension_redirect_enabled(),
-                    "scopes": (
-                        list(api_tokens.SCOPES)
-                        if api_tokens.api_tokens_enabled()
-                        else []
-                    ),
+                    "scopes": (list(api_tokens.SCOPES) if api_tokens.api_tokens_enabled() else []),
                 },
                 "features": {
                     "email_notifications": bool(_email_enabled()),
                     "receive_access": {
                         "enabled": receive_access,
                         "default": force_access
-                        or (
-                            receive_access
-                            and getattr(settings, "PSST_RECEIVE_ACCESS_DEFAULT", False)
-                        ),
+                        or (receive_access and getattr(settings, "PSST_RECEIVE_ACCESS_DEFAULT", False)),
                         "required": force_access,
                     },
                     "receive_history": _receive_history_enabled(),
                     "rich_text": getattr(settings, "PSST_ENABLE_RICH_TEXT", False),
                 },
                 "policies": {
-                    "view_requires_auth": getattr(
-                        settings, "PSST_FORCE_AUTH_VIEW", False
-                    )
+                    "view_requires_auth": getattr(settings, "PSST_FORCE_AUTH_VIEW", False)
                     or _login_required_for(f"api/v1/whisper/{_SAMPLE_ID}/reveal"),
-                    "submit_requires_auth": getattr(
-                        settings, "PSST_FORCE_AUTH_SUBMIT", False
-                    )
+                    "submit_requires_auth": getattr(settings, "PSST_FORCE_AUTH_SUBMIT", False)
                     or _login_required_for(f"api/v1/whisper/submit/{_SAMPLE_ID}"),
                 },
                 "limits": {
@@ -433,9 +396,7 @@ class CreateWhisperView(APIView):
         delta = EXPIRY_DELTAS[d["expiry"]]
         expires_at = timezone.now() + delta
 
-        require_auth_view = (
-            getattr(settings, "PSST_FORCE_AUTH_VIEW", False) or d["require_auth_view"]
-        )
+        require_auth_view = getattr(settings, "PSST_FORCE_AUTH_VIEW", False) or d["require_auth_view"]
 
         whisper_id = uuid.uuid4()
         try:
@@ -609,9 +570,7 @@ class RevealWhisperView(APIView):
                 request,
                 should_render,
                 template="whispers/forbidden.html",
-                error=_(
-                    "The reveal authorization is missing or invalid. Use the complete view link."
-                ),
+                error=_("The reveal authorization is missing or invalid. Use the complete view link."),
                 api_status=status.HTTP_403_FORBIDDEN,
                 render_status=403,
                 context={"reveal_authorization_denied": True},
@@ -668,11 +627,7 @@ class RevealWhisperView(APIView):
                     "burn_after_read": whisper.burn_after_read,
                     "paste_data": paste_data,
                     "legacy_reveal": not crypto.get("reveal_token_hash"),
-                    **(
-                        _receive_access_context(request, whisper)
-                        if not exhausted
-                        else {}
-                    ),
+                    **(_receive_access_context(request, whisper) if not exhausted else {}),
                 },
             )
 
@@ -826,30 +781,19 @@ class CreateRequestView(APIView):
         delta = EXPIRY_DELTAS[d["expiry"]]
         expires_at = timezone.now() + delta
 
-        require_auth_view = (
-            getattr(settings, "PSST_FORCE_AUTH_VIEW", False) or d["require_auth_view"]
-        )
-        require_auth_submit = (
-            getattr(settings, "PSST_FORCE_AUTH_SUBMIT", False)
-            or d["require_auth_submit"]
-        )
+        require_auth_view = getattr(settings, "PSST_FORCE_AUTH_VIEW", False) or d["require_auth_view"]
+        require_auth_submit = getattr(settings, "PSST_FORCE_AUTH_SUBMIT", False) or d["require_auth_submit"]
 
         access_enabled = _receive_access_enabled()
         creator_only = access_enabled and (
             getattr(settings, "PSST_FORCE_RECEIVE_ACCESS", False)
-            or d.get(
-                "creator_only", getattr(settings, "PSST_RECEIVE_ACCESS_DEFAULT", False)
-            )
+            or d.get("creator_only", getattr(settings, "PSST_RECEIVE_ACCESS_DEFAULT", False))
         )
         emails = d.get("allowed_reader_emails", [])
         if not access_enabled and (d.get("creator_only") or emails):
-            return Response(
-                {"error": _("Receive reader restrictions are not enabled.")}, status=400
-            )
+            return Response({"error": _("Receive reader restrictions are not enabled.")}, status=400)
         if (creator_only or emails) and not request.user.is_authenticated:
-            return Response(
-                {"error": _("Sign in to manage reader access.")}, status=403
-            )
+            return Response({"error": _("Sign in to manage reader access.")}, status=403)
         if emails and not creator_only:
             return Response(
                 {"error": _("Enable restricted access before adding readers.")},
@@ -859,11 +803,7 @@ class CreateRequestView(APIView):
             readers = _resolve_receive_readers(emails) if emails else set()
         except ValueError:
             return Response(
-                {
-                    "error": _(
-                        "Enter the verified primary email of each additional reader."
-                    )
-                },
+                {"error": _("Enter the verified primary email of each additional reader.")},
                 status=400,
             )
 
@@ -881,11 +821,7 @@ class CreateRequestView(APIView):
                     expiry_option=d["expiry"],
                     expires_at=expires_at,
                     notify_email=d["notify_email"],
-                    creator=(
-                        request.user
-                        if access_enabled and request.user.is_authenticated
-                        else None
-                    ),
+                    creator=(request.user if access_enabled and request.user.is_authenticated else None),
                     creator_only=creator_only,
                 )
                 whisper.allowed_readers.set(readers)
@@ -905,9 +841,7 @@ class CreateRequestView(APIView):
         return Response(
             {
                 "id": str(whisper.id),
-                "submit_url": request.build_absolute_uri(
-                    f"/submit/{whisper.submit_token}"
-                ),
+                "submit_url": request.build_absolute_uri(f"/submit/{whisper.submit_token}"),
                 "view_url": request.build_absolute_uri(f"/whisper/{whisper.id}"),
                 "expires_at": whisper.expires_at,
             }
@@ -927,9 +861,7 @@ class ReceiveAccessView(APIView):
     def _get_whisper(self, request, whisper_id):
         if not _receive_access_enabled() or not request.user.is_authenticated:
             raise Http404
-        whisper = get_object_or_404(
-            Whisper, id=whisper_id, mode="receive", creator_id=request.user.pk
-        )
+        whisper = get_object_or_404(Whisper, id=whisper_id, mode="receive", creator_id=request.user.pk)
         if whisper.is_expired or redis_store.get_crypto(whisper.id) is None:
             raise Http404
         return whisper
@@ -939,9 +871,7 @@ class ReceiveAccessView(APIView):
         whisper = self._get_whisper(request, whisper_id)
         return Response(_receive_access_data(whisper))
 
-    @extend_schema(
-        request=ReceiveAccessSerializer, responses={200: ReceiveAccessSerializer}
-    )
+    @extend_schema(request=ReceiveAccessSerializer, responses={200: ReceiveAccessSerializer})
     def patch(self, request, whisper_id):
         whisper = self._get_whisper(request, whisper_id)
         serializer = ReceiveAccessSerializer(data=request.data)
@@ -950,9 +880,7 @@ class ReceiveAccessView(APIView):
         data = serializer.validated_data
         forced = getattr(settings, "PSST_FORCE_RECEIVE_ACCESS", False)
         if forced and data.get("creator_only") is False:
-            return Response(
-                {"error": _("Restricted receive access is required.")}, status=400
-            )
+            return Response({"error": _("Restricted receive access is required.")}, status=400)
         creator_only = forced or data.get("creator_only", whisper.creator_only)
         emails = data.get("allowed_reader_emails")
         if emails and not creator_only:
@@ -964,11 +892,7 @@ class ReceiveAccessView(APIView):
             readers = _resolve_receive_readers(emails) if emails is not None else None
         except ValueError:
             return Response(
-                {
-                    "error": _(
-                        "Enter the verified primary email of each additional reader."
-                    )
-                },
+                {"error": _("Enter the verified primary email of each additional reader.")},
                 status=400,
             )
         with transaction.atomic():
@@ -1003,9 +927,7 @@ class SubmitWhisperView(APIView):
             return (
                 None,
                 None,
-                Response(
-                    {"error": "This request has expired"}, status=status.HTTP_410_GONE
-                ),
+                Response({"error": "This request has expired"}, status=status.HTTP_410_GONE),
             )
 
         # Authentication check for submitting
@@ -1035,18 +957,14 @@ class SubmitWhisperView(APIView):
             return (
                 None,
                 None,
-                Response(
-                    {"error": "This request has expired"}, status=status.HTTP_410_GONE
-                ),
+                Response({"error": "This request has expired"}, status=status.HTTP_410_GONE),
             )
 
         if crypto.get("ciphertext"):
             return (
                 None,
                 None,
-                Response(
-                    {"error": "Already submitted"}, status=status.HTTP_409_CONFLICT
-                ),
+                Response({"error": "Already submitted"}, status=status.HTTP_409_CONFLICT),
             )
         return whisper, crypto, None
 
@@ -1058,9 +976,7 @@ class SubmitWhisperView(APIView):
         _whisper, crypto, error = self._open_request(request, submit_token)
         if error:
             return error
-        return Response(
-            {"public_key": crypto.get("public_key", ""), "v": crypto.get("v", 0)}
-        )
+        return Response({"public_key": crypto.get("public_key", ""), "v": crypto.get("v", 0)})
 
     @extend_schema(
         request=SubmitWhisperSerializer,
@@ -1090,14 +1006,10 @@ class SubmitWhisperView(APIView):
         )
 
         if result == "submitted":
-            return Response(
-                {"error": "Already submitted"}, status=status.HTTP_409_CONFLICT
-            )
+            return Response({"error": "Already submitted"}, status=status.HTTP_409_CONFLICT)
         if result == "missing":
             whisper.delete()
-            return Response(
-                {"error": "This request has expired"}, status=status.HTTP_410_GONE
-            )
+            return Response({"error": "This request has expired"}, status=status.HTTP_410_GONE)
 
         record_stats(
             "submission",

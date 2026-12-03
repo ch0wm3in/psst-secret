@@ -85,10 +85,7 @@ def _auth_features():
             _("Sign-in"),
             _("Partly required"),
             "neutral",
-            _(
-                "You must sign in to create whispers, but you can create receive "
-                "requests without signing in."
-            ),
+            _("You must sign in to create whispers, but you can create receive requests without signing in."),
             _sign_in_methods(),
         )
     elif request_required:
@@ -98,10 +95,7 @@ def _auth_features():
             _("Sign-in"),
             _("Partly required"),
             "neutral",
-            _(
-                "You can create whispers without signing in, but you must sign in "
-                "to create receive requests."
-            ),
+            _("You can create whispers without signing in, but you must sign in to create receive requests."),
             _sign_in_methods(),
         )
     else:
@@ -115,9 +109,7 @@ def _auth_features():
             _sign_in_methods(),
         )
 
-    if getattr(settings, "PSST_FORCE_AUTH_VIEW", False) or _login_required_for(
-        f"whisper/{_SAMPLE_ID}"
-    ):
+    if getattr(settings, "PSST_FORCE_AUTH_VIEW", False) or _login_required_for(f"whisper/{_SAMPLE_ID}"):
         view = _feature(
             "view_auth",
             "outline/eye",
@@ -139,9 +131,7 @@ def _auth_features():
             ),
         )
 
-    if getattr(settings, "PSST_FORCE_AUTH_SUBMIT", False) or _login_required_for(
-        f"submit/{_SAMPLE_ID}"
-    ):
+    if getattr(settings, "PSST_FORCE_AUTH_SUBMIT", False) or _login_required_for(f"submit/{_SAMPLE_ID}"):
         submit = _feature(
             "submit_auth",
             "outline/inbox-arrow-down",
@@ -206,10 +196,7 @@ def _auth_features():
             title,
             _("Optional"),
             "neutral",
-            _(
-                "Creators can limit receive requests to themselves and the accounts "
-                "they approve."
-            ),
+            _("Creators can limit receive requests to themselves and the accounts they approve."),
         )
 
     if getattr(settings, "PSST_ENABLE_API_TOKENS", False):
@@ -345,10 +332,7 @@ def deployment_features():
                 _("Saved receive requests"),
                 _("Off"),
                 "off",
-                _(
-                    "Receive requests are not saved in your browser. Keep the view "
-                    "link somewhere safe yourself."
-                ),
+                _("Receive requests are not saved in your browser. Keep the view link somewhere safe yourself."),
             )
         )
 
@@ -385,10 +369,7 @@ def deployment_features():
                 _("Encrypted storage"),
                 _("Memory only"),
                 "neutral",
-                _(
-                    "Encrypted whispers live only in memory and are lost if the "
-                    "server restarts."
-                ),
+                _("Encrypted whispers live only in memory and are lost if the server restarts."),
             )
         )
 

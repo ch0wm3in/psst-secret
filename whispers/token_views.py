@@ -78,11 +78,7 @@ def _login_redirect(data):
 
 
 def _error_page(request, message, status_code=400):
-    return _no_referrer(
-        render(
-            request, "whispers/cli_error.html", {"error": message}, status=status_code
-        )
-    )
+    return _no_referrer(render(request, "whispers/cli_error.html", {"error": message}, status=status_code))
 
 
 @require_http_methods(["GET", "POST"])
@@ -96,11 +92,7 @@ def cli_authorize(request):
     params = request.POST if request.method == "POST" else request.GET
     try:
         data = validate_authorization_request(
-            {
-                field: params.get(field, "")
-                for field in _AUTHORIZE_FIELDS
-                if field in params
-            }
+            {field: params.get(field, "") for field in _AUTHORIZE_FIELDS if field in params}
         )
     except AuthorizationRequestError as exc:
         return _error_page(request, str(exc))
@@ -116,9 +108,7 @@ def cli_authorize(request):
                 "request_data": data,
                 "client_name": data["client_name"],
                 "scopes": [(scope, SCOPES[scope]) for scope in data["scopes"]],
-                "redirect_host": (
-                    None if data["manual"] else data["redirect_uri"].split("/")[2]
-                ),
+                "redirect_host": (None if data["manual"] else data["redirect_uri"].split("/")[2]),
                 "redirect_extension": data["redirect_uri"].startswith("https://"),
             },
         )
@@ -142,9 +132,7 @@ def cli_authorize(request):
     else:
         query = {"error": "access_denied"}
     query["state"] = data["state"]
-    return _no_referrer(
-        HttpResponseRedirect(f"{data['redirect_uri']}?{urlencode(query)}")
-    )
+    return _no_referrer(HttpResponseRedirect(f"{data['redirect_uri']}?{urlencode(query)}"))
 
 
 @require_GET
@@ -158,9 +146,7 @@ def api_token_list(request):
         request,
         "whispers/api_tokens.html",
         {
-            "tokens": [
-                {"token": token, "scopes": token.scope_list} for token in tokens
-            ],
+            "tokens": [{"token": token, "scopes": token.scope_list} for token in tokens],
         },
     )
 
@@ -183,9 +169,7 @@ class TokenExchangeView(APIView):
     parser_classes = [JSONParser, FormParser]
     throttle_classes = [TokenExchangeThrottle]
 
-    @extend_schema(
-        request=TokenExchangeSerializer, responses={200: TokenResponseSerializer}
-    )
+    @extend_schema(request=TokenExchangeSerializer, responses={200: TokenResponseSerializer})
     def post(self, request):
         _require_enabled()
         serializer = TokenExchangeSerializer(data=request.data)
@@ -196,9 +180,7 @@ class TokenExchangeView(APIView):
             )
         d = serializer.validated_data
         try:
-            token, raw_token = exchange_code(
-                d["code"], d["code_verifier"], d["redirect_uri"]
-            )
+            token, raw_token = exchange_code(d["code"], d["code_verifier"], d["redirect_uri"])
         except TokenExchangeError as exc:
             return Response({"error": exc.message}, status=status.HTTP_400_BAD_REQUEST)
         return Response(
@@ -223,11 +205,7 @@ class RevokeTokenView(APIView):
         _require_enabled()
         if not isinstance(request.auth, ApiToken):
             return Response(
-                {
-                    "error": _(
-                        "Send the API token to revoke in the Authorization header."
-                    )
-                },
+                {"error": _("Send the API token to revoke in the Authorization header.")},
                 status=status.HTTP_401_UNAUTHORIZED,
             )
         request.auth.delete()
