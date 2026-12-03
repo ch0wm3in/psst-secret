@@ -185,9 +185,7 @@ def get_and_delete_crypto(whisper_id):
 
 def delete_crypto(whisper_id):
     """Remove the crypto blob from Redis (burn-after-read / manual cleanup)."""
-    get_client().delete(
-        _key(whisper_id), _views_key(whisper_id), _submitted_key(whisper_id)
-    )
+    get_client().delete(_key(whisper_id), _views_key(whisper_id), _submitted_key(whisper_id))
 
 
 def get_view_count(whisper_id):
@@ -231,10 +229,7 @@ def increment_and_reveal(whisper_id, max_views, reveal_token):
                 data = json.loads(raw)
                 expected_hash = data.get("reveal_token_hash", "")
                 # Only pre-token payloads may reveal without authorization.
-                if expected_hash and (
-                    token_hash is None
-                    or not hmac.compare_digest(expected_hash, token_hash)
-                ):
+                if expected_hash and (token_hash is None or not hmac.compare_digest(expected_hash, token_hash)):
                     raise RevealAuthorizationError
                 if not data.get("ciphertext"):
                     raise RevealPendingError

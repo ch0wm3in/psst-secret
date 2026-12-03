@@ -98,9 +98,7 @@ class ApiTokenMiddleware:
         ):
             token = authenticate_token(credentials.strip())
             if token is None:
-                return _unauthorized(
-                    _("The API token is invalid, expired or revoked."), "invalid_token"
-                )
+                return _unauthorized(_("The API token is invalid, expired or revoked."), "invalid_token")
             request.user = token.user
             request.api_token = token
         return self.get_response(request)
@@ -114,9 +112,7 @@ class NoCacheMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        response["Cache-Control"] = (
-            "no-cache, no-store, must-revalidate, private"  # noqa: E501
-        )
+        response["Cache-Control"] = "no-cache, no-store, must-revalidate, private"
         response["Pragma"] = "no-cache"
         response["Expires"] = "0"
         return response

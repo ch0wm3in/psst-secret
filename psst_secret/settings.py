@@ -29,7 +29,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = env.str(
     "SECRET_KEY",
-    default="django-insecure-5j3-4@f*z6mi=mu$5@64yde9ossc!-pwj9e@q&k)=xapd_b($6",  # noqa: E501
+    default="django-insecure-5j3-4@f*z6mi=mu$5@64yde9ossc!-pwj9e@q&k)=xapd_b($6",
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -39,9 +39,7 @@ DEBUG = env.bool("DEBUG", default=False)
 if not DEBUG and SECRET_KEY.startswith("django-insecure"):
     from django.core.exceptions import ImproperlyConfigured
 
-    raise ImproperlyConfigured(
-        "You must set a proper SECRET_KEY environment variable for production."
-    )
+    raise ImproperlyConfigured("You must set a proper SECRET_KEY environment variable for production.")
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 
@@ -104,9 +102,7 @@ WSGI_APPLICATION = "psst_secret.wsgi.application"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    "default": env.db_url(
-        "DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
-    ),
+    "default": env.db_url("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
 }
 
 
@@ -115,16 +111,16 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",  # noqa: E501
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",  # noqa: E501
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
     },
     {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",  # noqa: E501
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",  # noqa: E501
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
 
@@ -163,9 +159,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # Content-hashed filenames so browsers never run stale JS after a deploy.
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-    "staticfiles": {
-        "BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
-    },
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"},
 }
 
 # Default primary key field type
@@ -217,14 +211,10 @@ PSST_FORCE_RECEIVE_ACCESS = env.bool("PSST_FORCE_RECEIVE_ACCESS", default=False)
 # Requires ENABLE_AUTH. See docs/api.md#api-tokens.
 PSST_ENABLE_API_TOKENS = env.bool("PSST_ENABLE_API_TOKENS", default=False)
 PSST_API_TOKEN_TTL = env.int("PSST_API_TOKEN_TTL", default=172800)  # 2 days
-PSST_ENABLE_API_TOKEN_MANUAL_CODE = env.bool(
-    "PSST_ENABLE_API_TOKEN_MANUAL_CODE", default=False
-)
+PSST_ENABLE_API_TOKEN_MANUAL_CODE = env.bool("PSST_ENABLE_API_TOKEN_MANUAL_CODE", default=False)
 # Exact chromiumapp.org / extensions.allizom.org redirect URIs of allowed browser extensions.
 PSST_API_TOKEN_EXTENSION_REDIRECT_URIS = [
-    uri.strip()
-    for uri in env.list("PSST_API_TOKEN_EXTENSION_REDIRECT_URIS", default=[])
-    if uri.strip()
+    uri.strip() for uri in env.list("PSST_API_TOKEN_EXTENSION_REDIRECT_URIS", default=[]) if uri.strip()
 ]
 
 # Lets users opt in to keeping their receive requests in their own browser's localStorage.
@@ -237,9 +227,7 @@ PSST_ENABLE_RICH_TEXT = env.bool("PSST_ENABLE_RICH_TEXT", default=True)
 PSST_ENABLE_THEMES = env.bool("PSST_ENABLE_THEMES", default=False)
 
 # About page — toggle persistence-aware language
-ABOUT_PAGE_PERSISTENCE_ENABLED = env.bool(
-    "ABOUT_PAGE_PERSISTENCE_ENABLED", default=False
-)
+ABOUT_PAGE_PERSISTENCE_ENABLED = env.bool("ABOUT_PAGE_PERSISTENCE_ENABLED", default=False)
 
 # Brand colors — Tailwind color palette (shade: hex)
 # Override via BRAND_COLORS env var as JSON, e.g.:
@@ -258,15 +246,11 @@ _DEFAULT_BRAND_COLORS = {
     "900": "#134e4a",
     "950": "#042f2e",
 }
-BRAND_COLORS = _json.loads(
-    env.str("BRAND_COLORS", default=_json.dumps(_DEFAULT_BRAND_COLORS))
-)
+BRAND_COLORS = _json.loads(env.str("BRAND_COLORS", default=_json.dumps(_DEFAULT_BRAND_COLORS)))
 
 # White-labeling — replace the name, logo, favicon and footer content.
 # Logo/favicon accept an absolute http(s) URL, a root-relative path or a data:image/ URI.
-PSST_BRAND_NAME = (
-    env.str("PSST_BRAND_NAME", default="psst-secret").strip() or "psst-secret"
-)
+PSST_BRAND_NAME = env.str("PSST_BRAND_NAME", default="psst-secret").strip() or "psst-secret"
 PSST_BRAND_LOGO_URL = env.str("PSST_BRAND_LOGO_URL", default="").strip()
 PSST_BRAND_FAVICON_URL = env.str("PSST_BRAND_FAVICON_URL", default="").strip()
 PSST_HIDE_SOCIAL_LINKS = env.bool("PSST_HIDE_SOCIAL_LINKS", default=False)
@@ -301,12 +285,8 @@ REST_FRAMEWORK = {
         "whisper_create": env.str("API_THROTTLE_RATE_CREATE", default="20/minute"),
         "whisper_view": env.str("THROTTLE_RATE_VIEW", default="30/minute"),
         "whisper_status": env.str("API_THROTTLE_RATE_STATUS", default="120/minute"),
-        "receive_access": env.str(
-            "API_THROTTLE_RATE_RECEIVE_ACCESS", default="10/minute"
-        ),
-        "api_token_exchange": env.str(
-            "API_THROTTLE_RATE_TOKEN_EXCHANGE", default="10/minute"
-        ),
+        "receive_access": env.str("API_THROTTLE_RATE_RECEIVE_ACCESS", default="10/minute"),
+        "api_token_exchange": env.str("API_THROTTLE_RATE_TOKEN_EXCHANGE", default="10/minute"),
         "api_token_user": env.str("API_THROTTLE_RATE_TOKEN_USER", default="120/minute"),
     },
 }
@@ -315,7 +295,7 @@ REST_FRAMEWORK = {
 # the served schema uses the brand name as its title (see psst_secret/urls.py).
 SPECTACULAR_SETTINGS = {
     "TITLE": "psst-secret API",
-    "DESCRIPTION": "End-to-end encrypted secret sharing. The server never sees your plaintext.",  # noqa: E501
+    "DESCRIPTION": "End-to-end encrypted secret sharing. The server never sees your plaintext.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "PREPROCESSING_HOOKS": ["whispers.schema.versioned_endpoints_only"],
@@ -339,13 +319,7 @@ CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 
 
 # ── Email ─────────────────────────────────────────────────────────────────
-MAILERS = {
-    "default": {
-        "BACKEND": env.str(
-            "EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend"
-        )
-    }
-}
+MAILERS = {"default": {"BACKEND": env.str("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")}}
 DEFAULT_FROM_EMAIL = env.str("DEFAULT_FROM_EMAIL", default="noreply@localhost")
 
 # Enable email notifications (send-to / notify features).
@@ -353,26 +327,23 @@ PSST_ENABLE_EMAIL = env.bool("PSST_ENABLE_EMAIL", default=False)
 
 if PSST_ENABLE_EMAIL:
     # If using Azure Communication Services for email, the connection string must be provided in the environment.
-    AZURE_COMMUNICATION_CONNECTION_STRING = env.str(
-        "AZURE_COMMUNICATION_CONNECTION_STRING", default=""
-    )
+    AZURE_COMMUNICATION_CONNECTION_STRING = env.str("AZURE_COMMUNICATION_CONNECTION_STRING", default="")
 
 # Authentication with django-allauth (can be disabled if not needed) SSO
 PSST_ENABLE_STATS = env.bool("PSST_ENABLE_STATS", default=False)
 
 ENABLE_AUTH = env.bool("ENABLE_AUTH", default=False)
 if ENABLE_AUTH:
-
-    ACCOUNT_DEFAULT_HTTP_PROTOCOL = env.str(
-        "ACCOUNT_DEFAULT_HTTP_PROTOCOL", default="https" if not DEBUG else "http"
-    )
+    ACCOUNT_DEFAULT_HTTP_PROTOCOL = env.str("ACCOUNT_DEFAULT_HTTP_PROTOCOL", default="https" if not DEBUG else "http")
 
     ACCOUNT_EMAIL_VERIFICATION = env.str(
         "ACCOUNT_EMAIL_VERIFICATION", default="none"
     )  # "mandatory", "optional", or "none"
     ENABLE_LOCAL_LOGIN = env.bool("ENABLE_LOCAL_LOGIN", default=False)
     SOCIALACCOUNT_ONLY = not ENABLE_LOCAL_LOGIN
-    SOCIALACCOUNT_LOGIN_ON_GET = True  # For social auth, skip intermediate "authorize app" page and go straight to provider on GET /login/
+    SOCIALACCOUNT_LOGIN_ON_GET = (
+        True  # For social auth, skip intermediate "authorize app" page and go straight to provider on GET /login/
+    )
 
     INSTALLED_APPS.extend(
         [
@@ -386,9 +357,7 @@ if ENABLE_AUTH:
         # `allauth` specific authentication methods, such as login by email
         "allauth.account.auth_backends.AuthenticationBackend",
     ]
-    TEMPLATES[0]["OPTIONS"]["context_processors"].append(
-        "django.template.context_processors.request"
-    )
+    TEMPLATES[0]["OPTIONS"]["context_processors"].append("django.template.context_processors.request")
     MIDDLEWARE.append("allauth.account.middleware.AccountMiddleware")
     # Must run before LoginRequiredMiddleware so it sees the token user.
     MIDDLEWARE.append("whispers.middleware.ApiTokenMiddleware")
@@ -409,14 +378,10 @@ if ENABLE_AUTH:
         ],
     )
     if not PSST_FORCE_AUTH_SUBMIT:
-        LOGIN_REQUIRED_EXEMPT_URLS.append(
-            r"submit/.*"
-        )  # allow unauthenticated submits if not forcing auth
+        LOGIN_REQUIRED_EXEMPT_URLS.append(r"submit/.*")  # allow unauthenticated submits if not forcing auth
         LOGIN_REQUIRED_EXEMPT_URLS.append(r"api/whisper/submit/.*")
     if not PSST_FORCE_AUTH_VIEW:
-        LOGIN_REQUIRED_EXEMPT_URLS.append(
-            r"whisper/.*"
-        )  # allow unauthenticated views if not forcing auth
+        LOGIN_REQUIRED_EXEMPT_URLS.append(r"whisper/.*")  # allow unauthenticated views if not forcing auth
     # social account providers can be added as needed
     SOCIAL_AUTH_PROVIDERS = env.list("SOCIAL_AUTH_PROVIDERS", default=[])
     if SOCIAL_AUTH_PROVIDERS:
@@ -424,6 +389,4 @@ if ENABLE_AUTH:
         SOCIALACCOUNT_PROVIDERS = {}
         for provider in SOCIAL_AUTH_PROVIDERS:
             INSTALLED_APPS.append(f"allauth.socialaccount.providers.{provider}")
-            SOCIALACCOUNT_PROVIDERS[provider] = env.json(
-                f"{provider.upper()}_SOCIAL_AUTH_CONFIG", default={}
-            )
+            SOCIALACCOUNT_PROVIDERS[provider] = env.json(f"{provider.upper()}_SOCIAL_AUTH_CONFIG", default={})

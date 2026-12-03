@@ -20,7 +20,7 @@ class WhisperAdmin(admin.ModelAdmin):
         "max_views",
         "mode",
         "allowed_cidr",
-    )  # noqa: E501
+    )
     search_fields = ("id",)
 
 

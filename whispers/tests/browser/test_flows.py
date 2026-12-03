@@ -35,9 +35,7 @@ def _submit(page, url, content="A reply encrypted in the sender's browser", file
 @pytest.mark.parametrize("kind", ["send", "receive"])
 @pytest.mark.parametrize("password", ["", PASSWORD])
 @pytest.mark.parametrize("max_views", [1, 3, 0])
-def test_legacy_view_links_survive_upgrade(
-    page, create_whisper, kind, password, max_views
-):
+def test_legacy_view_links_survive_upgrade(page, create_whisper, kind, password, max_views):
     result = create_whisper(kind=kind, password=password, max_views=max_views)
     if kind == "receive":
         submit_url, url = result
@@ -46,9 +44,7 @@ def test_legacy_view_links_survive_upgrade(
     whisper = Whisper.objects.get()
     crypto = redis_store.get_crypto(whisper.id)
     del crypto["reveal_token_hash"]
-    redis_store.get_client().set(
-        redis_store._key(whisper.id), json.dumps(crypto), keepttl=True
-    )
+    redis_store.get_client().set(redis_store._key(whisper.id), json.dumps(crypto), keepttl=True)
     if kind == "receive":
         page.goto(url)
         expect(page.locator("h1")).to_contain_text("Waiting")
@@ -61,9 +57,7 @@ def test_legacy_view_links_survive_upgrade(
             page.locator("#view-password").fill(password)
             page.get_by_role("button", name="Decrypt", exact=True).click()
         expect(page.locator("#decrypted-content")).to_have_text(
-            "A reply encrypted in the sender's browser"
-            if kind == "receive"
-            else "A private browser-only whisper"
+            "A reply encrypted in the sender's browser" if kind == "receive" else "A private browser-only whisper"
         )
         expect(page.locator("#view-count-banner-text")).to_contain_text(str(count))
     assert Whisper.objects.exists() == (max_views == 0)
@@ -119,9 +113,7 @@ def test_text_round_trip_and_burn(page, app_url):
     assert "#" in url
     page.goto(url)
     page.locator("#reveal-btn").click()
-    expect(page.locator("#decrypted-content")).to_have_text(
-        "A private browser-only whisper"
-    )
+    expect(page.locator("#decrypted-content")).to_have_text("A private browser-only whisper")
     page.goto(url)
     expect(page.locator("#reveal-btn")).to_have_count(0)
     expect(page.locator("h1")).to_contain_text("burned")
@@ -129,18 +121,14 @@ def test_text_round_trip_and_burn(page, app_url):
 
 @pytest.mark.parametrize("language", ["en", "da", "cs", "sv", "fil"])
 @pytest.mark.parametrize("kind", ["send", "receive"])
-def test_localized_reveal_validates_fragment_and_submits_token(
-    page, app_url, create_whisper, language, kind
-):
+def test_localized_reveal_validates_fragment_and_submits_token(page, app_url, create_whisper, language, kind):
     result = create_whisper(kind=kind)
     if kind == "receive":
         submit_url, url = result
         _submit(page, submit_url)
     else:
         url = result
-    page.context.add_cookies(
-        [{"name": "django_language", "value": language, "url": app_url}]
-    )
+    page.context.add_cookies([{"name": "django_language", "value": language, "url": app_url}])
     errors = []
     posts = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -168,9 +156,7 @@ def test_localized_reveal_validates_fragment_and_submits_token(
         assert redis_store.get_view_count(Whisper.objects.get().id) == 0
     _reveal(page, url)
     expect(page.locator("#decrypted-content")).to_have_text(
-        "A reply encrypted in the sender's browser"
-        if kind == "receive"
-        else "A private browser-only whisper"
+        "A reply encrypted in the sender's browser" if kind == "receive" else "A private browser-only whisper"
     )
     assert len(posts) == 1
     assert parse_qs(posts[0].post_data)["reveal_token"] == fragment["reveal"]
@@ -197,9 +183,7 @@ def test_reveal_handler_failure_does_not_submit_form(page, create_whisper):
 
 @pytest.mark.parametrize("kind", ["send", "receive"])
 @pytest.mark.parametrize("rich_text", [False, True])
-def test_whitespace_round_trip(
-    page, app_url, create_whisper, settings, kind, rich_text
-):
+def test_whitespace_round_trip(page, app_url, create_whisper, settings, kind, rich_text):
     settings.PSST_ENABLE_RICH_TEXT = rich_text
     content = " \t\n  password with spaces  \t\n\n"
     if kind == "receive":
@@ -233,9 +217,7 @@ def test_empty_whisper_is_not_submitted(page, app_url, create_whisper, kind, con
     submissions = []
     page.on(
         "request",
-        lambda request: (
-            submissions.append(request) if request.method == "POST" else None
-        ),
+        lambda request: submissions.append(request) if request.method == "POST" else None,
     )
     button = page.locator("#submit-btn" if kind == "receive" else "#encrypt-btn")
     page.locator("#whisper").fill(content)
@@ -308,19 +290,8 @@ def test_expiry_choices(create_whisper, browser_app):
     whisper = Whisper.objects.get()
     assert whisper.expiry_option == expiry
     assert whisper.expires_at is not None
-    assert (
-        abs(
-            (
-                whisper.expires_at - timezone.now() - EXPIRY_DELTAS[expiry]
-            ).total_seconds()
-        )
-        < 10
-    )
-    assert (
-        0
-        < browser_app.ttl(redis_store._key(whisper.id))
-        <= EXPIRY_DELTAS[expiry].total_seconds()
-    )
+    assert abs((whisper.expires_at - timezone.now() - EXPIRY_DELTAS[expiry]).total_seconds()) < 10
+    assert 0 < browser_app.ttl(redis_store._key(whisper.id)) <= EXPIRY_DELTAS[expiry].total_seconds()
 
 
 @pytest.mark.smoke
@@ -350,10 +321,7 @@ def test_password_round_trip_and_wrong_password(page, create_whisper, kind):
 @pytest.mark.smoke
 def test_receive_pending_submission_and_duplicate(page, create_whisper):
     submit_url, view_url = create_whisper(kind="receive")
-    assert (
-        urlsplit(submit_url).path.split("/")[-1]
-        != urlsplit(view_url).path.split("/")[-1]
-    )
+    assert urlsplit(submit_url).path.split("/")[-1] != urlsplit(view_url).path.split("/")[-1]
     page.goto(view_url)
     expect(page.locator("h1")).to_contain_text("Waiting")
     assert redis_store.get_view_count(Whisper.objects.get().id) == 0
@@ -363,9 +331,7 @@ def test_receive_pending_submission_and_duplicate(page, create_whisper):
     expect(page.locator("#submit-btn")).to_have_count(0)
     expect(page.locator("h1")).to_contain_text("submitted")
     _reveal(page, view_url)
-    expect(page.locator("#decrypted-content")).to_have_text(
-        "A reply encrypted in the sender's browser"
-    )
+    expect(page.locator("#decrypted-content")).to_have_text("A reply encrypted in the sender's browser")
 
 
 @pytest.mark.smoke
@@ -392,25 +358,17 @@ def test_multiple_files_download_exact_bytes(page, create_whisper, kind):
     expect(page.locator("#download-all-btn")).to_be_visible()
     for index, uploaded in enumerate(files):
         with page.expect_download() as download_info:
-            page.locator("#decrypted-file-list li").nth(index).get_by_role(
-                "button"
-            ).click()
+            page.locator("#decrypted-file-list li").nth(index).get_by_role("button").click()
         download = download_info.value
         assert download.suggested_filename == uploaded["name"]
         assert Path(download.path()).read_bytes() == uploaded["buffer"]
     downloads = []
     page.on("download", lambda download: downloads.append(download))
-    with page.expect_download(
-        predicate=lambda download: download.suggested_filename == "binary.bin"
-    ):
+    with page.expect_download(predicate=lambda download: download.suggested_filename == "binary.bin"):
         page.locator("#download-all-btn").click()
-    assert {download.suggested_filename for download in downloads} == {
-        file["name"] for file in files
-    }
+    assert {download.suggested_filename for download in downloads} == {file["name"] for file in files}
     for download in downloads:
-        uploaded = next(
-            file for file in files if file["name"] == download.suggested_filename
-        )
+        uploaded = next(file for file in files if file["name"] == download.suggested_filename)
         assert Path(download.path()).read_bytes() == uploaded["buffer"]
 
 
@@ -480,9 +438,9 @@ def test_missing_or_corrupt_decryption_key(page, create_whisper, bad_fragment):
             }
         ),
     )
-    expect(
-        page.locator("#error-message" if bad_fragment else "#reveal-error")
-    ).to_contain_text("Decryption failed" if bad_fragment else "No decryption key")
+    expect(page.locator("#error-message" if bad_fragment else "#reveal-error")).to_contain_text(
+        "Decryption failed" if bad_fragment else "No decryption key"
+    )
     assert redis_store.get_view_count(Whisper.objects.get().id) == bool(bad_fragment)
     assert len(requests) == bool(bad_fragment)
 
@@ -559,14 +517,10 @@ def test_fragment_authorization_is_required(page, create_whisper, kind, authoriz
     page.locator("#reveal-btn").click()
     if len(authorization) == 64:
         expect(page.locator("h1")).to_have_text("Access denied")
-        expect(page.locator("main")).to_contain_text(
-            "reveal authorization is missing or invalid"
-        )
+        expect(page.locator("main")).to_contain_text("reveal authorization is missing or invalid")
         assert len(requests) == 1
     else:
-        expect(page.locator("#reveal-error")).to_contain_text(
-            "reveal authorization is missing or invalid"
-        )
+        expect(page.locator("#reveal-error")).to_contain_text("reveal authorization is missing or invalid")
         assert not requests
     whisper = Whisper.objects.get()
     assert redis_store.get_view_count(whisper.id) == 0
@@ -589,18 +543,14 @@ def test_submit_fingerprint_required_and_checked(page, create_whisper, bad_fragm
 @pytest.mark.smoke
 @pytest.mark.parametrize("kind", ["send", "receive"])
 @pytest.mark.parametrize("password", ["", PASSWORD])
-def test_plaintext_and_secret_keys_never_leave_browser(
-    page, create_whisper, kind, password
-):
+def test_plaintext_and_secret_keys_never_leave_browser(page, create_whisper, kind, password):
     requests = []
     page.on(
         "request",
         lambda request: requests.append((request.url, request.post_data or "")),
     )
     plaintext = "NETWORK-PRIVACY-CANARY-61793"
-    result = create_whisper(
-        kind=kind, content=plaintext, max_views=0, password=password
-    )
+    result = create_whisper(kind=kind, content=plaintext, max_views=0, password=password)
     if kind == "receive":
         submit_url, url = result
         _submit(page, submit_url, content=plaintext)
@@ -637,9 +587,7 @@ def test_plaintext_and_secret_keys_never_leave_browser(
 
 
 @pytest.mark.parametrize("kind", ["send", "receive"])
-@pytest.mark.parametrize(
-    "cidr,allowed", [("127.0.0.0/8", True), ("192.0.2.0/24", False)]
-)
+@pytest.mark.parametrize("cidr,allowed", [("127.0.0.0/8", True), ("192.0.2.0/24", False)])
 def test_ip_restrictions(page, create_whisper, kind, cidr, allowed):
     result = create_whisper(kind=kind, allowed_cidr=cidr)
     url = result[0] if kind == "receive" else result
@@ -702,9 +650,7 @@ def test_ciphertext_tampering_is_detected(page, create_whisper):
     assert stored is not None
     ciphertext = bytearray(base64.b64decode(stored["ciphertext"]))
     ciphertext[0] ^= 1
-    redis_store.update_crypto(
-        whisper.id, ciphertext=base64.b64encode(ciphertext).decode()
-    )
+    redis_store.update_crypto(whisper.id, ciphertext=base64.b64encode(ciphertext).decode())
     _reveal(page, url)
     expect(page.locator("#error-message")).to_contain_text("Decryption failed")
     expect(page.locator("#decrypted-container")).to_be_hidden()
@@ -726,9 +672,7 @@ def test_network_failure_restores_creation_controls(page, app_url, kind):
     assert not Whisper.objects.exists()
 
 
-def test_real_rate_limit_is_shown_in_browser(
-    page, create_whisper, app_url, monkeypatch
-):
+def test_real_rate_limit_is_shown_in_browser(page, create_whisper, app_url, monkeypatch):
     from whispers.views import WhisperCreateThrottle
 
     monkeypatch.setattr(

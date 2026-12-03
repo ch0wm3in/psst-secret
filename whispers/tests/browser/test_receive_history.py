@@ -61,9 +61,7 @@ def _card(page):
 
 def _wait_for_reveal_record(page):
     """recordReveal() writes asynchronously under a Web Lock."""
-    page.wait_for_function(
-        f"(localStorage.getItem({json.dumps(STORAGE_KEY)}) || '').includes('\"revealed\"')"
-    )
+    page.wait_for_function(f"(localStorage.getItem({json.dumps(STORAGE_KEY)}) || '').includes('\"revealed\"')")
 
 
 @pytest.mark.browser_settings(PSST_ENABLE_RECEIVE_HISTORY=False)
@@ -210,7 +208,7 @@ def test_multi_view_reveal_marks_entry_viewed(page, app_url):
 
 def test_password_protected_entry_keeps_no_key(page, app_url):
     password = "A-strong-browser-password-42!"
-    submit_url, view_url = _create_saved(page, app_url, password=password)
+    submit_url, _view_url = _create_saved(page, app_url, password=password)
     [entry] = _stored(page)["entries"]
     assert entry["passwordProtected"] is True
     assert "key=" not in urlsplit(entry["viewUrl"]).fragment
@@ -234,9 +232,7 @@ def test_edit_and_clear_label(page, app_url):
     expect(field).to_be_focused()
     field.fill("Database password from Alice")
     page.keyboard.press("Enter")
-    expect(page.locator("[data-entry-label]")).to_have_text(
-        "Database password from Alice"
-    )
+    expect(page.locator("[data-entry-label]")).to_have_text("Database password from Alice")
     assert _stored(page)["entries"][0]["label"] == "Database password from Alice"
     page.get_by_role("button", name="Edit label").click()
     page.locator("[data-label-input]").fill("")
@@ -302,8 +298,7 @@ def test_remove_and_clear_all(page, app_url):
 def _wait_for_enabled(page, enabled):
     """Toggle changes are saved asynchronously under a Web Lock."""
     page.wait_for_function(
-        f"(JSON.parse(localStorage.getItem({json.dumps(STORAGE_KEY)})) || {{}})"
-        f".enabled === {json.dumps(enabled)}"
+        f"(JSON.parse(localStorage.getItem({json.dumps(STORAGE_KEY)})) || {{}}).enabled === {json.dumps(enabled)}"
     )
 
 
@@ -347,9 +342,7 @@ def test_expired_entries_are_removed_without_asking_the_server(page, app_url):
     status_requests = []
     page.on(
         "request",
-        lambda request: (
-            status_requests.append(request.url) if "/status" in request.url else None
-        ),
+        lambda request: status_requests.append(request.url) if "/status" in request.url else None,
     )
     page.goto(app_url + "/receives")
     expect(page.locator("#receive-history-empty")).to_be_visible()
@@ -532,17 +525,13 @@ def test_disabled_instance_still_deletes_expired_saved_links(page, app_url):
     }}))"""
     )
     page.reload()
-    page.wait_for_function(
-        f"!localStorage.getItem({json.dumps(STORAGE_KEY)}).includes('expired')"
-    )
+    page.wait_for_function(f"!localStorage.getItem({json.dumps(STORAGE_KEY)}).includes('expired')")
     assert [e["id"] for e in _stored(page)["entries"]] == ["current"]
     expect(page.locator("#receive-drawer")).to_have_count(0)
 
 
 @pytest.mark.browser_settings(PSST_ENABLE_RECEIVE_HISTORY=False)
-def test_disabled_instance_deletes_saved_link_after_final_reveal(
-    page, app_url, create_whisper
-):
+def test_disabled_instance_deletes_saved_link_after_final_reveal(page, app_url, create_whisper):
     submit_url, view_url = create_whisper(kind="receive")
     whisper_id = str(Whisper.objects.get().id)
     page.evaluate(
@@ -560,9 +549,7 @@ def test_disabled_instance_deletes_saved_link_after_final_reveal(
     page.goto(view_url)
     page.locator("#reveal-btn").click()
     expect(page.locator("#decrypted-content")).to_have_text("Saved receive reply")
-    page.wait_for_function(
-        f"!localStorage.getItem({json.dumps(STORAGE_KEY)}).includes({json.dumps(whisper_id)})"
-    )
+    page.wait_for_function(f"!localStorage.getItem({json.dumps(STORAGE_KEY)}).includes({json.dumps(whisper_id)})")
     assert [e["id"] for e in _stored(page)["entries"]] == ["other"]
 
 
@@ -614,9 +601,7 @@ def test_only_gone_status_removes_entry(page, app_url, status, body, kept):
 @pytest.mark.parametrize("language", ["da", "cs", "sv", "fil"])
 def test_history_is_translated(page, app_url, language):
     _create_saved(page, app_url)
-    page.context.add_cookies(
-        [{"name": "django_language", "value": language, "url": app_url}]
-    )
+    page.context.add_cookies([{"name": "django_language", "value": language, "url": app_url}])
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(app_url + "/receives")

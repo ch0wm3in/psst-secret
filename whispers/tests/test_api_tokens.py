@@ -39,9 +39,7 @@ _MIDDLEWARE = [m for m in _BASE_MIDDLEWARE if m != _TOKEN_MIDDLEWARE] + [
 ]
 _REDIRECT_URI = "http://127.0.0.1:53682/callback"
 _CHROME_REDIRECT_URI = "https://" + "abcdefghijklmnop" * 2 + ".chromiumapp.org/callback"
-_FIREFOX_REDIRECT_URI = (
-    "https://" + "0123456789abcdef0123" * 2 + ".extensions.allizom.org/"
-)
+_FIREFOX_REDIRECT_URI = "https://" + "0123456789abcdef0123" * 2 + ".extensions.allizom.org/"
 _PASSWORD = "Local-login-password-42!"
 
 
@@ -104,9 +102,7 @@ class ApiTokenTestCase(TestCase):
     def _exchange(self, code, verifier, redirect_uri=_REDIRECT_URI, client=None):
         return (client or Client()).post(
             "/api/v1/cli/token",
-            data=json.dumps(
-                {"code": code, "code_verifier": verifier, "redirect_uri": redirect_uri}
-            ),
+            data=json.dumps({"code": code, "code_verifier": verifier, "redirect_uri": redirect_uri}),
             content_type="application/json",
         )
 
@@ -175,9 +171,7 @@ class AuthorizeEndpointTests(ApiTokenTestCase):
         page = self.client.get(response.url)
         self.assertEqual(page.status_code, 200)
         response, verifier = self._authorize()
-        self.assertEqual(
-            self._exchange(self._code(response), verifier).status_code, 200
-        )
+        self.assertEqual(self._exchange(self._code(response), verifier).status_code, 200)
 
     def test_social_login_user_can_approve(self):
         # Social accounts sign in through allauth and have no usable password; the
@@ -194,9 +188,7 @@ class AuthorizeEndpointTests(ApiTokenTestCase):
         _verifier, challenge = _pkce()
         response = self.client.get(
             "/cli/authorize",
-            self._params(
-                challenge, client_name="<b>Evil</b> CLI", scope="whisper:read"
-            ),
+            self._params(challenge, client_name="<b>Evil</b> CLI", scope="whisper:read"),
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "&lt;b&gt;Evil&lt;/b&gt; CLI")
@@ -219,9 +211,7 @@ class AuthorizeEndpointTests(ApiTokenTestCase):
                 self.assertEqual(response.status_code, 302)
                 exchange = self._exchange(self._code(response), verifier)
                 self.assertEqual(exchange.status_code, 200)
-        self.assertEqual(
-            set(ApiToken.objects.values_list("client_name", flat=True)), {""}
-        )
+        self.assertEqual(set(ApiToken.objects.values_list("client_name", flat=True)), {""})
 
     def test_invalid_requests_show_an_error_page_and_never_redirect(self):
         self.client.force_login(self.user)
@@ -255,9 +245,7 @@ class AuthorizeEndpointTests(ApiTokenTestCase):
             with self.subTest(overrides=overrides):
                 params = self._params(challenge, **overrides)
                 for method in ("get", "post"):
-                    response = getattr(self.client, method)(
-                        "/cli/authorize", {**params, "action": "approve"}
-                    )
+                    response = getattr(self.client, method)("/cli/authorize", {**params, "action": "approve"})
                     self.assertEqual(response.status_code, 400)
                     self.assertNotIn("Location", response)
                     self.assertEqual(response["Referrer-Policy"], "no-referrer")
@@ -285,17 +273,13 @@ class AuthorizeEndpointTests(ApiTokenTestCase):
         self.assertEqual(response["Referrer-Policy"], "no-referrer")
         self.assertIn("no-store", response["Cache-Control"])
         location = urlsplit(response["Location"])
-        self.assertEqual(
-            f"{location.scheme}://{location.netloc}{location.path}", _REDIRECT_URI
-        )
+        self.assertEqual(f"{location.scheme}://{location.netloc}{location.path}", _REDIRECT_URI)
         query = parse_qs(location.query)
         self.assertEqual(query["state"], ["state-123"])
         code = query["code"][0]
         stored = ApiAuthorizationCode.objects.get()
         self.assertEqual(stored.code_hash, hash_secret(code))
-        self.assertNotIn(
-            code, json.dumps(list(ApiAuthorizationCode.objects.values()), default=str)
-        )
+        self.assertNotIn(code, json.dumps(list(ApiAuthorizationCode.objects.values()), default=str))
         self.assertEqual(stored.user, self.user)
         self.assertEqual(stored.redirect_uri, _REDIRECT_URI)
         self.assertEqual(stored.scopes, "whisper:create whisper:read request:manage")
@@ -345,9 +329,7 @@ class ExtensionRedirectTests(ApiTokenTestCase):
     def test_approval_page_names_the_extension_host(self):
         self.client.force_login(self.user)
         _verifier, challenge = _pkce()
-        response = self.client.get(
-            "/cli/authorize", self._params(challenge, redirect_uri=_CHROME_REDIRECT_URI)
-        )
+        response = self.client.get("/cli/authorize", self._params(challenge, redirect_uri=_CHROME_REDIRECT_URI))
         self.assertContains(response, urlsplit(_CHROME_REDIRECT_URI).netloc)
         self.assertContains(response, "(a browser extension)")
         self.assertNotContains(response, "(a program on this device)")
@@ -402,12 +384,10 @@ class ExtensionRedirectTests(ApiTokenTestCase):
         ):
             with (
                 self.subTest(entry=entry),
-                self.settings(
-                    PSST_API_TOKEN_EXTENSION_REDIRECT_URIS=[_CHROME_REDIRECT_URI, entry]
-                ),
+                self.settings(PSST_API_TOKEN_EXTENSION_REDIRECT_URIS=[_CHROME_REDIRECT_URI, entry]),
+                self.assertRaises(ImproperlyConfigured),
             ):
-                with self.assertRaises(ImproperlyConfigured):
-                    extension_redirect_uris()
+                extension_redirect_uris()
 
     def test_info_advertises_extension_redirect(self):
         info = Client().get("/api/v1/info").json()["auth"]
@@ -440,9 +420,7 @@ class TokenEndpointTests(ApiTokenTestCase):
         stored = ApiToken.objects.get()
         self.assertEqual(stored.token_hash, hash_secret(token))
         self.assertEqual(stored.client_name, "psst CLI")
-        self.assertNotIn(
-            token, json.dumps(list(ApiToken.objects.values()), default=str)
-        )
+        self.assertNotIn(token, json.dumps(list(ApiToken.objects.values()), default=str))
 
     def test_form_encoded_exchange_is_accepted(self):
         response, verifier = self._authorize()
@@ -509,9 +487,7 @@ class TokenEndpointTests(ApiTokenTestCase):
     def test_expired_code_is_rejected(self):
         response, verifier = self._authorize()
         ApiAuthorizationCode.objects.update(expires_at=timezone.now())
-        self.assertEqual(
-            self._exchange(self._code(response), verifier).status_code, 400
-        )
+        self.assertEqual(self._exchange(self._code(response), verifier).status_code, 400)
         self.assertFalse(ApiToken.objects.exists())
 
     def test_unknown_code_is_rejected(self):
@@ -522,9 +498,7 @@ class TokenEndpointTests(ApiTokenTestCase):
     def test_inactive_user_cannot_exchange(self):
         response, verifier = self._authorize()
         User.objects.filter(pk=self.user.pk).update(is_active=False)
-        self.assertEqual(
-            self._exchange(self._code(response), verifier).status_code, 400
-        )
+        self.assertEqual(self._exchange(self._code(response), verifier).status_code, 400)
 
     @override_settings(
         REST_FRAMEWORK={
@@ -558,9 +532,7 @@ class TokenAuthenticationTests(ApiTokenTestCase):
             ApiToken.objects.update(last_used_at=concurrent)
             return False
 
-        with mock.patch.object(
-            ApiToken, "is_expired", new_callable=mock.PropertyMock
-        ) as is_expired:
+        with mock.patch.object(ApiToken, "is_expired", new_callable=mock.PropertyMock) as is_expired:
             is_expired.side_effect = write_concurrently
             token = authenticate_token(raw_token)
         self.assertEqual(token.last_used_at, stale)
@@ -583,9 +555,7 @@ class TokenAuthenticationTests(ApiTokenTestCase):
         self.assertEqual(response.status_code, 403)
 
     def test_missing_auth_returns_json_401_instead_of_login_redirect(self):
-        response = Client().post(
-            "/api/v1/whisper", data="{}", content_type="application/json"
-        )
+        response = Client().post("/api/v1/whisper", data="{}", content_type="application/json")
         self.assertEqual(response.status_code, 401)
         self.assertEqual(response["WWW-Authenticate"], AUTH_SCHEME)
         self.assertIn("error", response.json())
@@ -619,9 +589,7 @@ class TokenAuthenticationTests(ApiTokenTestCase):
         token = self._token()
         with self.settings(PSST_ENABLE_API_TOKENS=False):
             self.assertEqual(self._create_whisper(token).status_code, 401)
-            self.assertFalse(
-                self._api("get", "/api/v1/info", token).json()["auth"]["loopback_pkce"]
-            )
+            self.assertFalse(self._api("get", "/api/v1/info", token).json()["auth"]["loopback_pkce"])
 
     def test_scopes_limit_endpoints(self):
         token = self._token(scope="whisper:read")
@@ -668,9 +636,7 @@ class TokenAuthenticationTests(ApiTokenTestCase):
             content_type="application/json",
         )
         self.assertEqual(response.status_code, 401)
-        response = self._api(
-            "post", reveal_path, token, {"reveal_token": _REVEAL_TOKEN}
-        )
+        response = self._api("post", reveal_path, token, {"reveal_token": _REVEAL_TOKEN})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["ciphertext"], "ct")
         response = self._api("get", f"/api/v1/whisper/submit/{uuid.uuid4()}", token)
@@ -717,9 +683,7 @@ class TokenRevocationTests(ApiTokenTestCase):
         self.assertEqual(response.status_code, 204)
         self.assertEqual(self._create_whisper(token).status_code, 401)
         self.assertEqual(self._create_whisper(other).status_code, 200)
-        self.assertEqual(
-            self._api("post", "/api/v1/cli/revoke", token).status_code, 401
-        )
+        self.assertEqual(self._api("post", "/api/v1/cli/revoke", token).status_code, 401)
 
     def test_logout_endpoint_without_token_is_rejected(self):
         self.assertEqual(Client().post("/api/v1/cli/revoke").status_code, 401)
@@ -770,12 +734,8 @@ class TokenRevocationTests(ApiTokenTestCase):
     def test_cleanup_deletes_expired_tokens_and_stale_codes(self):
         self._token()
         self._token()
-        ApiToken.objects.filter(pk=ApiToken.objects.first().pk).update(
-            expires_at=timezone.now()
-        )
-        ApiAuthorizationCode.objects.update(
-            expires_at=timezone.now() - timedelta(hours=2)
-        )
+        ApiToken.objects.filter(pk=ApiToken.objects.first().pk).update(expires_at=timezone.now())
+        ApiAuthorizationCode.objects.update(expires_at=timezone.now() - timedelta(hours=2))
         self.assertEqual(delete_expired(), 1)
         self.assertEqual(ApiToken.objects.count(), 1)
         remaining = ApiAuthorizationCode.objects.get()
@@ -786,9 +746,7 @@ class TokenRevocationTests(ApiTokenTestCase):
         response, verifier = self._authorize()
         code = self._code(response)
         token = self._exchange(code, verifier).json()["access_token"]
-        ApiAuthorizationCode.objects.update(
-            expires_at=timezone.now() - timedelta(days=1)
-        )
+        ApiAuthorizationCode.objects.update(expires_at=timezone.now() - timedelta(days=1))
         self.assertEqual(delete_expired(), 0)
         self.assertEqual(self._exchange(code, verifier).status_code, 400)
         self.assertFalse(ApiToken.objects.exists())

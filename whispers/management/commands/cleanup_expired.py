@@ -20,12 +20,6 @@ class Command(BaseCommand):
         count, _ = expired.delete()
         stats_count = prune_stats()
         token_count = delete_expired()
-        self.stdout.write(
-            self.style.SUCCESS(f"Deleted {token_count} expired API token(s).")
-        )
-        self.stdout.write(
-            self.style.SUCCESS(f"Deleted {stats_count} expired statistics bucket(s).")
-        )
-        self.stdout.write(
-            self.style.SUCCESS(f"Deleted {count} expired whisper(s).")
-        )  # noqa: E501
+        self.stdout.write(self.style.SUCCESS(f"Deleted {token_count} expired API token(s)."))
+        self.stdout.write(self.style.SUCCESS(f"Deleted {stats_count} expired statistics bucket(s)."))
+        self.stdout.write(self.style.SUCCESS(f"Deleted {count} expired whisper(s)."))

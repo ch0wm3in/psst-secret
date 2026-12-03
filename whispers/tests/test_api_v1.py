@@ -50,9 +50,7 @@ class ApiV1Tests(TestCase):
         redis_store._client = None
 
     def _post(self, path, payload):
-        return self.client.post(
-            path, data=json.dumps(payload), content_type="application/json"
-        )
+        return self.client.post(path, data=json.dumps(payload), content_type="application/json")
 
     def _create(self, path="/api/v1/whisper", **payload):
         return self._post(
@@ -74,9 +72,7 @@ class ApiV1Tests(TestCase):
         return Whisper.objects.get(id=response.json()["id"])
 
     def _reveal(self, whisper_id):
-        return self._post(
-            f"/api/v1/whisper/{whisper_id}/reveal", {"reveal_token": _REVEAL_TOKEN}
-        )
+        return self._post(f"/api/v1/whisper/{whisper_id}/reveal", {"reveal_token": _REVEAL_TOKEN})
 
     @override_settings(
         APP_VERSION="v9.8.7",
@@ -218,9 +214,7 @@ class ApiV1Tests(TestCase):
 
     def test_reveal_endpoint_is_json_only(self):
         whisper_id = self._create().json()["id"]
-        self.assertEqual(
-            self.client.get(f"/api/v1/whisper/{whisper_id}/reveal").status_code, 405
-        )
+        self.assertEqual(self.client.get(f"/api/v1/whisper/{whisper_id}/reveal").status_code, 405)
         response = self._post(
             f"/api/v1/whisper/{whisper_id}/reveal?render=1",
             {"reveal_token": _REVEAL_TOKEN},
@@ -242,25 +236,19 @@ class ApiV1Tests(TestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {"public_key": "pk", "v": 1})
-        response = self._post(
-            url, {"ciphertext": "ct", "iv": "iv", "encapsulated_key": "ek", "v": 1}
-        )
+        response = self._post(url, {"ciphertext": "ct", "iv": "iv", "encapsulated_key": "ek", "v": 1})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(self.client.get(url).status_code, 409)
         data = self._reveal(whisper.id).json()
         self.assertEqual((data["v"], data["encapsulated_key"]), (1, "ek"))
 
     def test_submit_key_lookup_checks_request(self):
-        self.assertEqual(
-            self.client.get(f"/api/v1/whisper/submit/{uuid.uuid4()}").status_code, 404
-        )
+        self.assertEqual(self.client.get(f"/api/v1/whisper/submit/{uuid.uuid4()}").status_code, 404)
         whisper = self._create_request(allowed_cidr="192.0.2.0/24")
         response = self.client.get(f"/api/v1/whisper/submit/{whisper.submit_token}")
         self.assertEqual(response.status_code, 403)
         self.assertNotIn("public_key", response.json())
-        Whisper.objects.filter(pk=whisper.pk).update(
-            expires_at=timezone.now() - timedelta(seconds=1)
-        )
+        Whisper.objects.filter(pk=whisper.pk).update(expires_at=timezone.now() - timedelta(seconds=1))
         response = self.client.get(f"/api/v1/whisper/submit/{whisper.submit_token}")
         self.assertEqual(response.status_code, 410)
         self.assertIsNone(redis_store.get_crypto(whisper.id))
@@ -305,9 +293,7 @@ class ApiV1LoginRequiredTests(TestCase):
 
     @override_settings(
         PSST_FORCE_AUTH_VIEW=True,
-        LOGIN_REQUIRED_EXEMPT_URLS=[
-            p for p in _DEFAULT_EXEMPT_URLS if p != r"whisper/.*"
-        ],
+        LOGIN_REQUIRED_EXEMPT_URLS=[p for p in _DEFAULT_EXEMPT_URLS if p != r"whisper/.*"],
     )
     def test_status_follows_the_view_exemption(self):
         response = self.client.get(f"/api/v1/whisper/{uuid.uuid4()}/status")
@@ -331,9 +317,7 @@ class WhisperStatusTests(TestCase):
         redis_store._client = None
 
     def _post(self, path, payload):
-        return self.client.post(
-            path, data=json.dumps(payload), content_type="application/json"
-        )
+        return self.client.post(path, data=json.dumps(payload), content_type="application/json")
 
     def _request(self, **payload):
         response = self._post(
@@ -354,9 +338,7 @@ class WhisperStatusTests(TestCase):
         return (client or self.client).get(f"/api/v1/whisper/{whisper_id}/status")
 
     def _reveal(self, whisper_id):
-        return self._post(
-            f"/api/v1/whisper/{whisper_id}/reveal", {"reveal_token": _REVEAL_TOKEN}
-        )
+        return self._post(f"/api/v1/whisper/{whisper_id}/reveal", {"reveal_token": _REVEAL_TOKEN})
 
     def test_request_response_includes_expiry(self):
         response = self._post(
@@ -414,9 +396,7 @@ class WhisperStatusTests(TestCase):
         self._submit(whisper)
         self._reveal(whisper.id)
         data = self._status(whisper.id).json()
-        self.assertEqual(
-            (data["view_count"], data["remaining_views"], data["max_views"]), (1, 1, 2)
-        )
+        self.assertEqual((data["view_count"], data["remaining_views"], data["max_views"]), (1, 1, 2))
         self._reveal(whisper.id)
         response = self._status(whisper.id)
         self.assertEqual(response.status_code, 404)
@@ -460,15 +440,11 @@ class WhisperStatusTests(TestCase):
         redis_store.delete_crypto(deleted.id)
         for whisper in (burned, deleted):
             with self.subTest(whisper=whisper.pk):
-                self.assertFalse(
-                    self.redis.exists(redis_store._submitted_key(whisper.id))
-                )
+                self.assertFalse(self.redis.exists(redis_store._submitted_key(whisper.id)))
 
     def test_expired_and_evicted_requests_are_gone_and_cleaned_up(self):
         expired = self._request()
-        Whisper.objects.filter(pk=expired.pk).update(
-            expires_at=timezone.now() - timedelta(seconds=1)
-        )
+        Whisper.objects.filter(pk=expired.pk).update(expires_at=timezone.now() - timedelta(seconds=1))
         evicted = self._request()
         redis_store.delete_crypto(evicted.id)
         for whisper in (expired, evicted):
@@ -527,9 +503,7 @@ class WhisperStatusTests(TestCase):
         whisper = self._request()
         for method in ("post", "put", "patch", "delete"):
             with self.subTest(method=method):
-                response = getattr(self.client, method)(
-                    f"/api/v1/whisper/{whisper.id}/status"
-                )
+                response = getattr(self.client, method)(f"/api/v1/whisper/{whisper.id}/status")
                 self.assertEqual(response.status_code, 405)
 
     @override_settings(
@@ -546,9 +520,7 @@ class WhisperStatusTests(TestCase):
 
         whisper = self._request()
         original = WhisperStatusThrottle.THROTTLE_RATES
-        WhisperStatusThrottle.THROTTLE_RATES = settings.REST_FRAMEWORK[
-            "DEFAULT_THROTTLE_RATES"
-        ]
+        WhisperStatusThrottle.THROTTLE_RATES = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
         self.addCleanup(setattr, WhisperStatusThrottle, "THROTTLE_RATES", original)
 
         for authenticated in (False, True):

@@ -3,6 +3,7 @@
 ## Requirements
 
 - Python 3.14 and [uv](https://docs.astral.sh/uv/)
+- [prek](https://prek.j178.dev/) for the Git hooks, installed as a uv tool rather than into the project venv
 - Node.js 20+ and npm (frontend builds)
 - Redis 7+ with persistence disabled
 - PostgreSQL 16+, or SQLite for development
@@ -12,6 +13,8 @@
 ```bash
 git clone https://github.com/ch0wm3in/psst-secret.git && cd psst-secret
 uv sync
+uv tool install prek
+prek install
 source .venv/bin/activate
 # Create .env (at least DEBUG=True and a SECRET_KEY) and load it into your shell
 python manage.py tailwind install
@@ -136,7 +139,22 @@ pytest --browser-tests -n 4                  # Django and all browser tests
 ```
 
 Adjust `-n` to your machine, or use `-n 0` to run sequentially. Before committing, run
-`pre-commit run --all-files`.
+`prek run --all-files` from the activated venv, since some hooks run `python manage.py`.
+
+### Secret scanning
+
+See [Betterleaks installation](https://github.com/betterleaks/betterleaks)
+
+```bash
+betterleaks -c betterleaks.toml .
+```
+
+[`betterleaks.toml`](../betterleaks.toml) extends the default rules with `psst-secret-api-token`, which detects
+`psst_` API tokens; `betterleaks config check betterleaks.toml` runs its rule tests. Known false positives, such as
+the test vectors and fixture passwords, are listed by fingerprint in [`.betterleaksignore`](../.betterleaksignore),
+which betterleaks loads from the scanned directory. Add one with
+`printf '%s' '<value>' | betterleaks fingerprint`, or put `betterleaks:allow` in a comment on the line. The
+`betterleaks` prek hook scans staged changes with the same config and ignore file.
 
 ### Browser tests
 

@@ -14,6 +14,4 @@ class BearerTokenScheme(OpenApiAuthenticationExtension):
     name = "apiToken"
 
     def get_security_definition(self, auto_schema):
-        return build_bearer_security_scheme_object(
-            header_name="AUTHORIZATION", token_prefix=AUTH_SCHEME
-        )
+        return build_bearer_security_scheme_object(header_name="AUTHORIZATION", token_prefix=AUTH_SCHEME)

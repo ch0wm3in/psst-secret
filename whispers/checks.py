@@ -11,8 +11,7 @@ def check_branding_urls(app_configs, **kwargs):
         if not is_valid_asset_url(getattr(settings, name, "")):
             errors.append(
                 Error(
-                    f"{name} must be an absolute http(s) URL, a path starting with '/', "
-                    "or a data:image/ URI.",
+                    f"{name} must be an absolute http(s) URL, a path starting with '/', or a data:image/ URI.",
                     id="whispers.E001",
                 )
             )

@@ -47,7 +47,7 @@ class Whisper(models.Model):
         max_length=43,
         blank=True,
         default="",
-        help_text="IP or CIDR restricting who can view (send) or submit (receive)",  # noqa: E501
+        help_text="IP or CIDR restricting who can view (send) or submit (receive)",
     )
     require_auth_view = models.BooleanField(
         default=False,
@@ -118,18 +118,17 @@ class HourlyWhisperStats(models.Model):
     expiry_1w = models.PositiveBigIntegerField(default=0)
     expiry_1M = models.PositiveBigIntegerField(default=0)
 
+    def __str__(self):
+        return f"Hourly whisper stats {self.bucket_start}"
+
 
 class ApiToken(models.Model):
     """API token for the CLI and browser extension. Only a SHA-256 hash of the token is stored."""
 
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="api_tokens"
-    )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="api_tokens")
     token_hash = models.CharField(max_length=64, unique=True, editable=False)
     client_name = models.CharField(max_length=64)
-    scopes = models.CharField(
-        max_length=200, help_text="Space-separated scopes granted to this token"
-    )
+    scopes = models.CharField(max_length=200, help_text="Space-separated scopes granted to this token")
     created_at = models.DateTimeField(auto_now_add=True)
     last_used_at = models.DateTimeField(null=True, blank=True)
     expires_at = models.DateTimeField()
@@ -175,3 +174,6 @@ class ApiAuthorizationCode(models.Model):
         on_delete=models.SET_NULL,
         related_name="authorization_codes",
     )
+
+    def __str__(self):
+        return f"API authorization code {self.pk} ({self.client_name})"

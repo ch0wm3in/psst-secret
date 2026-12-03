@@ -23,9 +23,7 @@ def _build_providers():
         providers.append(
             {
                 "id": provider_id,
-                "name": PROVIDER_DISPLAY.get(
-                    provider_id, provider_id.replace("_", " ").title()
-                ),
+                "name": PROVIDER_DISPLAY.get(provider_id, provider_id.replace("_", " ").title()),
             }
         )
     return providers

@@ -26,9 +26,7 @@ def _contrast_ratio(colors):
 
 
 @pytest.mark.smoke
-@pytest.mark.browser_settings(
-    PSST_ENABLE_STATS=True, PSST_ENABLE_RICH_TEXT=True, PSST_ENABLE_THEMES=True
-)
+@pytest.mark.browser_settings(PSST_ENABLE_STATS=True, PSST_ENABLE_RICH_TEXT=True, PSST_ENABLE_THEMES=True)
 def test_selectable_themes(page, app_url):
     page.goto(app_url)
     html = page.locator("html")
@@ -66,9 +64,7 @@ def test_selectable_themes(page, app_url):
         assert _contrast_ratio(element.evaluate(colors)) >= 7
 
 
-@pytest.mark.browser_settings(
-    ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_THEMES=True
-)
+@pytest.mark.browser_settings(ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True, PSST_ENABLE_THEMES=True)
 def test_theme_on_sign_in_and_invalid_preference(page, app_url):
     page.goto(app_url + "/login/")
     page.evaluate("localStorage.setItem('psst-theme', 'invalid')")
@@ -81,9 +77,7 @@ def test_theme_on_sign_in_and_invalid_preference(page, app_url):
     expect(page.locator("body")).to_have_css("background-color", "rgb(255, 255, 255)")
 
 
-@pytest.mark.browser_settings(
-    PSST_ENABLE_THEMES=False, ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True
-)
+@pytest.mark.browser_settings(PSST_ENABLE_THEMES=False, ENABLE_AUTH=True, ENABLE_LOCAL_LOGIN=True)
 def test_themes_can_be_disabled(page, app_url):
     page.goto(app_url)
     page.evaluate("localStorage.setItem('psst-theme', 'light')")
@@ -170,13 +164,9 @@ def test_statistics_live_totals_and_all_ranges(page, app_url, create_whisper):
     MAILERS={"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}},
 )
 @pytest.mark.parametrize("kind", ["send", "receive"])
-def test_email_notifications_exclude_keys_and_plaintext(
-    page, create_whisper, mailoutbox, kind
-):
+def test_email_notifications_exclude_keys_and_plaintext(page, create_whisper, mailoutbox, kind):
     plaintext = "EMAIL-PRIVACY-CANARY-32918"
-    result = create_whisper(
-        kind=kind, content=plaintext, notify_email="notification@example.com"
-    )
+    result = create_whisper(kind=kind, content=plaintext, notify_email="notification@example.com")
     if kind == "receive":
         assert not mailoutbox
         submit_url, view_url = result
@@ -186,9 +176,7 @@ def test_email_notifications_exclude_keys_and_plaintext(
     assert len(mailoutbox) == 1
     message = mailoutbox[0]
     assert message.to == ["notification@example.com"]
-    body = message.body + "".join(
-        alternative.content for alternative in message.alternatives
-    )
+    body = message.body + "".join(alternative.content for alternative in message.alternatives)
     assert view_url.split("#")[0] in body
     assert urlsplit(view_url).fragment not in body
     assert plaintext not in body
@@ -203,9 +191,7 @@ def test_create_another_whisper(page, create_whisper, app_url):
 
 
 @pytest.mark.parametrize("kind", ["send", "receive"])
-def test_clipboard_links_and_decrypted_content(
-    page, create_whisper, browser_name, kind
-):
+def test_clipboard_links_and_decrypted_content(page, create_whisper, browser_name, kind):
     if browser_name == "chromium":
         page.context.grant_permissions(["clipboard-read", "clipboard-write"])
     if browser_name == "webkit":
@@ -285,7 +271,5 @@ def test_encrypted_html_is_rendered_as_text(page, create_whisper):
     url = create_whisper(content=content)
     _reveal(page, url)
     expect(page.locator("#decrypted-content")).to_have_text(content)
-    expect(
-        page.locator("#decrypted-content img, #decrypted-content script")
-    ).to_have_count(0)
+    expect(page.locator("#decrypted-content img, #decrypted-content script")).to_have_count(0)
     assert page.evaluate("window.whisperXss === undefined")

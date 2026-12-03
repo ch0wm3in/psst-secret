@@ -92,9 +92,7 @@ def test_dialog_password_options(page, app_url):
     page.locator("#sg-avoid-ambiguous").uncheck()
     page.locator("#sg-uppercase").uncheck()
     page.locator("#sg-lowercase").uncheck()
-    expect(page.locator("#sg-error")).to_have_text(
-        "Select at least one character type."
-    )
+    expect(page.locator("#sg-error")).to_have_text("Select at least one character type.")
     expect(page.locator("#sg-use")).to_be_disabled()
     expect(preview).to_be_empty()
 
@@ -146,14 +144,10 @@ def test_dialog_passphrase_options_and_cancel(page, app_url):
     page.locator("#sg-include-number").check()
     page.locator("#sg-symbol-count").fill("2")
     secret = preview.text_content()
-    assert re.fullmatch(
-        r"([A-Z][a-z-]*\d?\.){3}[A-Z][a-z-]*\d?" + SYMBOL_CLASS + "{2}", secret
-    )
+    assert re.fullmatch(r"([A-Z][a-z-]*\d?\.){3}[A-Z][a-z-]*\d?" + SYMBOL_CLASS + "{2}", secret)
     assert len(re.findall(r"\d", secret)) == 1
     words = [re.sub(r"\d", "", word).lower() for word in secret[:-2].split(".")]
-    assert page.evaluate(
-        "words => words.every(word => window.PsstWordlistEN.includes(word))", words
-    )
+    assert page.evaluate("words => words.every(word => window.PsstWordlistEN.includes(word))", words)
 
     page.locator("#sg-separator").select_option("")
     page.locator("#sg-include-number").uncheck()
@@ -230,12 +224,8 @@ def test_password_field_generator(page, app_url, kind):
     expect(password).to_have_attribute("type", "text")
     value = password.input_value()
     _assert_default_password(value, length=24)
-    expect(page.locator("#password-strength-status")).to_contain_text(
-        "all requirements met"
-    )
-    assert page.evaluate(
-        "value => window.PsstPasswordStrength.evaluate(value).allOk", value
-    )
+    expect(page.locator("#password-strength-status")).to_contain_text("all requirements met")
+    assert page.evaluate("value => window.PsstPasswordStrength.evaluate(value).allOk", value)
 
     toggle = page.locator("#password-visibility-btn")
     expect(toggle).to_have_attribute("aria-label", "Hide password")

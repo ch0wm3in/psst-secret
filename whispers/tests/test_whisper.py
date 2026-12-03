@@ -3,7 +3,7 @@ import json
 import re
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from datetime import timedelta
+from datetime import UTC, timedelta
 from pathlib import Path
 from threading import Barrier
 from unittest.mock import Mock, patch
@@ -64,14 +64,10 @@ class AnonymousStatsTests(TestCase):
                 expires_at=timezone.now() + timedelta(days=1),
             )
             redis_store.store_crypto(whisper.id, 60)
-            with patch(
-                "whispers.redis_store.submit_crypto_once", return_value="missing"
-            ):
+            with patch("whispers.redis_store.submit_crypto_once", return_value="missing"):
                 response = self.client.post(
                     f"/api/whisper/submit/{whisper.submit_token}",
-                    data=json.dumps(
-                        {"ciphertext": "ct", "iv": "iv", "encapsulated_key": "epk"}
-                    ),
+                    data=json.dumps({"ciphertext": "ct", "iv": "iv", "encapsulated_key": "epk"}),
                     content_type="application/json",
                 )
             self.assertEqual(response.status_code, 410)
@@ -79,18 +75,15 @@ class AnonymousStatsTests(TestCase):
 
     def test_utc_boundaries_ties_and_average(self):
         from datetime import datetime
-        from datetime import timezone as datetime_timezone
 
-        now = datetime(2026, 10, 8, 0, 30, tzinfo=datetime_timezone.utc)
+        now = datetime(2026, 10, 8, 0, 30, tzinfo=UTC)
         HourlyWhisperStats.objects.create(
             bucket_start=now.replace(hour=0, minute=0) - timedelta(days=1),
             sends=2,
             burn_after_read=1,
             expiry_1d=2,
         )
-        HourlyWhisperStats.objects.create(
-            bucket_start=now.replace(hour=0, minute=0), receives=2, expiry_5m=2
-        )
+        HourlyWhisperStats.objects.create(bucket_start=now.replace(hour=0, minute=0), receives=2, expiry_5m=2)
         report = stats_report("1d", now)
         self.assertEqual(report["total"], 4)
         self.assertEqual(len(report["busiest_days"]), 2)
@@ -103,9 +96,7 @@ class AnonymousStatsTests(TestCase):
     def test_all_range_boundaries_and_retention(self):
         now = timezone.now().replace(minute=30, second=0, microsecond=0)
         oldest = now - timedelta(days=365)
-        HourlyWhisperStats.objects.create(
-            bucket_start=oldest - timedelta(seconds=1), sends=999
-        )
+        HourlyWhisperStats.objects.create(bucket_start=oldest - timedelta(seconds=1), sends=999)
         for preset, days in (
             ("1d", 1),
             ("1w", 7),
@@ -178,20 +169,14 @@ class AnonymousStatsTests(TestCase):
             )
             redis_store.store_crypto(whisper.id, 300)
             self.assertEqual(HourlyWhisperStats.objects.get().receives, 0)
-            payload = json.dumps(
-                {"ciphertext": "ct", "iv": "iv", "encapsulated_key": "epk"}
-            )
+            payload = json.dumps({"ciphertext": "ct", "iv": "iv", "encapsulated_key": "epk"})
             url = f"/api/whisper/submit/{whisper.submit_token}"
             self.assertEqual(
-                self.client.post(
-                    url, data=payload, content_type="application/json"
-                ).status_code,
+                self.client.post(url, data=payload, content_type="application/json").status_code,
                 200,
             )
             self.assertEqual(
-                self.client.post(
-                    url, data=payload, content_type="application/json"
-                ).status_code,
+                self.client.post(url, data=payload, content_type="application/json").status_code,
                 409,
             )
             row = HourlyWhisperStats.objects.get()
@@ -238,9 +223,7 @@ class AnonymousStatsTests(TestCase):
         record_stats("submission", mode="receive", max_views=0, expiry="5m")
         record_stats("reveal")
         row = HourlyWhisperStats.objects.get()
-        self.assertEqual(
-            (row.sends, row.receives, row.reveals, row.burn_after_read), (1, 1, 1, 1)
-        )
+        self.assertEqual((row.sends, row.receives, row.reveals, row.burn_after_read), (1, 1, 1, 1))
         self.assertEqual((row.expiry_1d, row.expiry_5m), (1, 1))
         self.assertEqual(row.bucket_start.minute, 0)
         self.assertFalse(any(field.is_relation for field in row._meta.fields))
@@ -248,9 +231,7 @@ class AnonymousStatsTests(TestCase):
     @override_settings(PSST_ENABLE_STATS=False)
     def test_retention_also_applies_when_disabled(self):
         now = timezone.now()
-        HourlyWhisperStats.objects.create(
-            bucket_start=now - timedelta(days=365, seconds=1)
-        )
+        HourlyWhisperStats.objects.create(bucket_start=now - timedelta(days=365, seconds=1))
         HourlyWhisperStats.objects.create(bucket_start=now - timedelta(days=365))
         self.assertEqual(prune_stats(now), 1)
         self.assertEqual(HourlyWhisperStats.objects.count(), 1)
@@ -258,9 +239,7 @@ class AnonymousStatsTests(TestCase):
     def test_report_ranges_and_empty_state(self):
         now = timezone.now().replace(minute=0, second=0, microsecond=0)
         HourlyWhisperStats.objects.create(bucket_start=now - timedelta(days=2), sends=3)
-        HourlyWhisperStats.objects.create(
-            bucket_start=now - timedelta(hours=1), receives=2
-        )
+        HourlyWhisperStats.objects.create(bucket_start=now - timedelta(hours=1), receives=2)
         self.assertEqual(stats_report("1d", now)["total"], 2)
         self.assertEqual(stats_report("invalid", now)["total"], 5)
         HourlyWhisperStats.objects.all().delete()
@@ -276,9 +255,7 @@ class AnonymousStatsTests(TestCase):
 
 # Base MIDDLEWARE without LoginRequiredMiddleware so tests run regardless of
 # the ENABLE_AUTH env var in the developer's .env file.
-_BASE_MIDDLEWARE = [
-    m for m in settings.MIDDLEWARE if m != "whispers.middleware.LoginRequiredMiddleware"
-]
+_BASE_MIDDLEWARE = [m for m in settings.MIDDLEWARE if m != "whispers.middleware.LoginRequiredMiddleware"]
 
 # Disable effective DRF throttling in tests so rapid-fire requests don't
 # get 429s.  We keep the rate keys (required by the per-view throttle
@@ -342,14 +319,9 @@ def _patch_redis():
 
 
 class WhisperModelTests(TestCase):
-
     def test_is_expired(self):
-        self.assertFalse(
-            Whisper(expires_at=timezone.now() + timedelta(hours=1)).is_expired
-        )
-        self.assertTrue(
-            Whisper(expires_at=timezone.now() - timedelta(seconds=1)).is_expired
-        )
+        self.assertFalse(Whisper(expires_at=timezone.now() + timedelta(hours=1)).is_expired)
+        self.assertTrue(Whisper(expires_at=timezone.now() - timedelta(seconds=1)).is_expired)
         self.assertFalse(Whisper(expires_at=None).is_expired)
 
 
@@ -400,9 +372,7 @@ class RedisStoreTests(TestCase):
         wid = uuid.uuid4()
         redis_store.store_crypto(wid, 300, ciphertext="", iv="", salt="s1")
         ttl_before = self.redis.ttl(redis_store._key(wid))
-        self.assertTrue(
-            redis_store.update_crypto(wid, ciphertext="new_ct", iv="new_iv")
-        )
+        self.assertTrue(redis_store.update_crypto(wid, ciphertext="new_ct", iv="new_iv"))
         data = redis_store.get_crypto(wid)
         self.assertEqual(data["ciphertext"], "new_ct")
         self.assertEqual(data["iv"], "new_iv")
@@ -422,9 +392,7 @@ class RedisStoreTests(TestCase):
 
     def test_reveal_authorization_does_not_change_data_or_counter_on_failure(self):
         wid = uuid.uuid4()
-        redis_store.store_crypto(
-            wid, 60, ciphertext="ct", reveal_token_hash=_REVEAL_TOKEN_HASH
-        )
+        redis_store.store_crypto(wid, 60, ciphertext="ct", reveal_token_hash=_REVEAL_TOKEN_HASH)
         redis_store.increment_and_reveal(wid, 3, _REVEAL_TOKEN)
         original = self.redis.get(redis_store._key(wid))
         ttl = self.redis.pttl(redis_store._key(wid))
@@ -445,9 +413,7 @@ class RedisStoreTests(TestCase):
                 if missing_hash:
                     data = redis_store.get_crypto(wid)
                     del data["reveal_token_hash"]
-                    self.redis.set(
-                        redis_store._key(wid), json.dumps(data), keepttl=True
-                    )
+                    self.redis.set(redis_store._key(wid), json.dumps(data), keepttl=True)
                 crypto, count, exhausted = redis_store.increment_and_reveal(wid, 1, "")
                 self.assertEqual(crypto["ciphertext"], "ct")
                 self.assertEqual(count, 1)
@@ -457,9 +423,7 @@ class RedisStoreTests(TestCase):
 
     def test_reveal_missing_or_pending_data_does_not_create_counter(self):
         wid = uuid.uuid4()
-        self.assertEqual(
-            redis_store.increment_and_reveal(wid, 1, _REVEAL_TOKEN), (None, 0, False)
-        )
+        self.assertEqual(redis_store.increment_and_reveal(wid, 1, _REVEAL_TOKEN), (None, 0, False))
         redis_store.store_crypto(wid, 60, reveal_token_hash=_REVEAL_TOKEN_HASH)
         with self.assertRaises(redis_store.RevealPendingError):
             redis_store.increment_and_reveal(wid, 1, _REVEAL_TOKEN)
@@ -476,16 +440,12 @@ class RedisStoreTests(TestCase):
         ):
             with self.subTest(max_views=max_views, token_hash=token_hash):
                 wid = uuid.uuid4()
-                redis_store.store_crypto(
-                    wid, 60, ciphertext="ct", reveal_token_hash=token_hash
-                )
+                redis_store.store_crypto(wid, 60, ciphertext="ct", reveal_token_hash=token_hash)
                 barrier = Barrier(8)
 
                 def reveal(_):
                     barrier.wait(timeout=5)
-                    return redis_store.increment_and_reveal(
-                        wid, max_views, _REVEAL_TOKEN if token_hash else ""
-                    )
+                    return redis_store.increment_and_reveal(wid, max_views, _REVEAL_TOKEN if token_hash else "")
 
                 with ThreadPoolExecutor(max_workers=8) as executor:
                     results = list(executor.map(reveal, range(8)))
@@ -515,7 +475,6 @@ class RedisStoreTests(TestCase):
 
 @override_settings(MIDDLEWARE=_BASE_MIDDLEWARE, REST_FRAMEWORK=_TEST_REST_FRAMEWORK)
 class ApiCreateWhisperTests(TestCase):
-
     def setUp(self):
         cache.clear()
         self.addCleanup(cache.clear)
@@ -558,9 +517,7 @@ class ApiCreateWhisperTests(TestCase):
                     data = {**payload}
                     if value is not None:
                         data["reveal_token_hash"] = value
-                    response = self.client.post(
-                        endpoint, data=json.dumps(data), content_type="application/json"
-                    )
+                    response = self.client.post(endpoint, data=json.dumps(data), content_type="application/json")
                     self.assertEqual(response.status_code, 400)
         self.assertFalse(Whisper.objects.exists())
 
@@ -581,15 +538,11 @@ class ApiCreateWhisperTests(TestCase):
 
     def test_redis_failure_does_not_record_stats_or_send_email(self):
         with (
-            patch.object(
-                self.redis, "set", side_effect=redis.exceptions.OutOfMemoryError()
-            ),
+            patch.object(self.redis, "set", side_effect=redis.exceptions.OutOfMemoryError()),
             patch("whispers.views.record_stats") as stats,
             patch("whispers.views.send_whisper_created_email") as email,
         ):
-            resp = self._post(
-                {"ciphertext": "ct", "iv": "iv", "notify_email": "a@example.com"}
-            )
+            resp = self._post({"ciphertext": "ct", "iv": "iv", "notify_email": "a@example.com"})
         self.assertEqual(resp.status_code, 503)
         stats.assert_not_called()
         email.assert_not_called()
@@ -606,9 +559,7 @@ class ApiCreateWhisperTests(TestCase):
                 with self.subTest(endpoint=endpoint):
                     resp = self.client.post(
                         endpoint,
-                        data=json.dumps(
-                            {"reveal_token_hash": _REVEAL_TOKEN_HASH, **payload}
-                        ),
+                        data=json.dumps({"reveal_token_hash": _REVEAL_TOKEN_HASH, **payload}),
                         content_type="application/json",
                     )
                     self.assertEqual(resp.status_code, 503)
@@ -619,9 +570,7 @@ class ApiCreateWhisperTests(TestCase):
     def test_max_views_values(self):
         for max_views, is_burn in ((1, True), (5, False), (0, False)):
             with self.subTest(max_views=max_views):
-                resp = self._post(
-                    {"ciphertext": "ct", "iv": "iv", "max_views": max_views}
-                )
+                resp = self._post({"ciphertext": "ct", "iv": "iv", "max_views": max_views})
                 w = Whisper.objects.get(id=resp.json()["id"])
                 self.assertEqual(w.max_views, max_views)
                 self.assertEqual(w.burn_after_read, is_burn)
@@ -645,9 +594,7 @@ class ApiCreateWhisperTests(TestCase):
                 self.assertEqual(resp.status_code, 200)
                 w = Whisper.objects.get(id=resp.json()["id"])
                 self.assertEqual(w.expiry_option, opt)
-                self.assertLess(
-                    abs((w.expires_at - timezone.now() - delta).total_seconds()), 10
-                )
+                self.assertLess(abs((w.expires_at - timezone.now() - delta).total_seconds()), 10)
                 ttl = self.redis.ttl(redis_store._key(w.id))
                 expected_seconds = delta.total_seconds()
                 self.assertGreater(ttl, expected_seconds - 10)
@@ -683,7 +630,6 @@ class ApiCreateWhisperTests(TestCase):
 
 @override_settings(MIDDLEWARE=_BASE_MIDDLEWARE, REST_FRAMEWORK=_TEST_REST_FRAMEWORK)
 class ViewWhisperTests(TestCase):
-
     def setUp(self):
         cache.clear()
         self.addCleanup(cache.clear)
@@ -741,9 +687,7 @@ class ViewWhisperTests(TestCase):
                     w = self._create_whisper(mode=mode, max_views=1)
                     crypto = redis_store.get_crypto(w.id)
                     del crypto["reveal_token_hash"]
-                    self.redis.set(
-                        redis_store._key(w.id), json.dumps(crypto), keepttl=True
-                    )
+                    self.redis.set(redis_store._key(w.id), json.dumps(crypto), keepttl=True)
                     confirmation = self.client.get(f"/whisper/{w.id}")
                     self.assertTrue(confirmation.context["legacy_reveal"])
                     response = self.client.post(
@@ -754,9 +698,7 @@ class ViewWhisperTests(TestCase):
                     self.assertEqual(response.status_code, 200)
                     if suffix:
                         self.assertTrue(response.context["legacy_reveal"])
-                        self.assertEqual(
-                            response.context["paste_data"]["view_count"], 1
-                        )
+                        self.assertEqual(response.context["paste_data"]["view_count"], 1)
                     else:
                         self.assertEqual(response.json()["view_count"], 1)
                     self.assertFalse(Whisper.objects.filter(pk=w.pk).exists())
@@ -840,9 +782,7 @@ class ViewWhisperTests(TestCase):
             for render_html in (False, True):
                 with self.subTest(reason=reason, render_html=render_html):
                     if reason == "expired":
-                        w = self._create_whisper(
-                            expires_at=timezone.now() - timedelta(seconds=1)
-                        )
+                        w = self._create_whisper(expires_at=timezone.now() - timedelta(seconds=1))
                     else:
                         w = self._create_whisper()
                         redis_store.delete_crypto(w.id)
@@ -856,9 +796,7 @@ class ViewWhisperTests(TestCase):
                     if render_html:
                         self.assertTemplateUsed(resp, "whispers/expired.html")
                     else:
-                        self.assertEqual(
-                            resp.json()["error"], "This whisper has expired"
-                        )
+                        self.assertEqual(resp.json()["error"], "This whisper has expired")
                     self.assertFalse(Whisper.objects.filter(id=w.id).exists())
                     self.assertIsNone(redis_store.get_crypto(w.id))
 
@@ -950,9 +888,7 @@ class ViewWhisperTests(TestCase):
         for cidr, status_code in (("192.168.1.0/24", 403), ("127.0.0.1/32", 200)):
             with self.subTest(cidr=cidr):
                 w = self._create_whisper(allowed_cidr=cidr)
-                self.assertEqual(
-                    self.client.get(f"/whisper/{w.id}").status_code, status_code
-                )
+                self.assertEqual(self.client.get(f"/whisper/{w.id}").status_code, status_code)
 
 
 # ---------------------------------------------------------------------------
@@ -962,7 +898,6 @@ class ViewWhisperTests(TestCase):
 
 @override_settings(MIDDLEWARE=_BASE_MIDDLEWARE, REST_FRAMEWORK=_TEST_REST_FRAMEWORK)
 class ApiCreateRequestTests(TestCase):
-
     def setUp(self):
         cache.clear()
         self.addCleanup(cache.clear)
@@ -976,9 +911,7 @@ class ApiCreateRequestTests(TestCase):
     def _post(self, payload):
         return self.client.post(
             "/api/whisper/request",
-            data=json.dumps(
-                {"public_key": "pk", "reveal_token_hash": _REVEAL_TOKEN_HASH, **payload}
-            ),
+            data=json.dumps({"public_key": "pk", "reveal_token_hash": _REVEAL_TOKEN_HASH, **payload}),
             content_type="application/json",
         )
 
@@ -1007,9 +940,7 @@ class ApiCreateRequestTests(TestCase):
 
     def test_invalid_request_payloads_rejected(self):
         self.assertEqual(
-            self.client.post(
-                "/api/whisper/request", data="{}", content_type="application/json"
-            ).status_code,
+            self.client.post("/api/whisper/request", data="{}", content_type="application/json").status_code,
             400,
         )
         for payload in ({"expiry": "bad"}, {"allowed_cidr": "nope"}):
@@ -1017,9 +948,7 @@ class ApiCreateRequestTests(TestCase):
                 self.assertEqual(self._post(payload).status_code, 400)
 
     def test_redis_failure_rolls_back_request_and_returns_503(self):
-        with patch.object(
-            self.redis, "set", side_effect=redis.exceptions.OutOfMemoryError()
-        ):
+        with patch.object(self.redis, "set", side_effect=redis.exceptions.OutOfMemoryError()):
             resp = self._post({})
         self.assertEqual(resp.status_code, 503)
         self.assertFalse(Whisper.objects.exists())
@@ -1028,7 +957,6 @@ class ApiCreateRequestTests(TestCase):
 
 @override_settings(MIDDLEWARE=_BASE_MIDDLEWARE, REST_FRAMEWORK=_TEST_REST_FRAMEWORK)
 class SubmitWhisperFlowTests(TestCase):
-
     def setUp(self):
         cache.clear()
         self.addCleanup(cache.clear)
@@ -1086,16 +1014,12 @@ class SubmitWhisperFlowTests(TestCase):
         redis_store.delete_crypto(evicted.id)
         for w in (expired, evicted):
             with self.subTest(whisper=w.id):
-                self.assertEqual(
-                    self.client.get(f"/submit/{w.submit_token}").status_code, 410
-                )
+                self.assertEqual(self.client.get(f"/submit/{w.submit_token}").status_code, 410)
                 self.assertFalse(Whisper.objects.filter(id=w.id).exists())
                 self.assertIsNone(redis_store.get_crypto(w.id))
 
         blocked = self._create_request(allowed_cidr="192.168.1.0/24")
-        self.assertEqual(
-            self.client.get(f"/submit/{blocked.submit_token}").status_code, 403
-        )
+        self.assertEqual(self.client.get(f"/submit/{blocked.submit_token}").status_code, 403)
 
         submitted = self._create_request()
         redis_store.update_crypto(submitted.id, ciphertext="ct", iv="iv")
@@ -1120,9 +1044,7 @@ class SubmitWhisperFlowTests(TestCase):
         self.assertEqual(
             self.client.post(
                 f"/api/whisper/submit/{w.id}",
-                data=json.dumps(
-                    {"ciphertext": "ct", "iv": "iv", "encapsulated_key": "e"}
-                ),
+                data=json.dumps({"ciphertext": "ct", "iv": "iv", "encapsulated_key": "e"}),
                 content_type="application/json",
             ).status_code,
             404,
@@ -1141,14 +1063,10 @@ class SubmitWhisperFlowTests(TestCase):
 
     def test_api_submit_rejections(self):
         w = self._create_request()
-        self.assertEqual(
-            self._submit(w, {"ciphertext": "ct", "iv": "iv"}).status_code, 400
-        )
+        self.assertEqual(self._submit(w, {"ciphertext": "ct", "iv": "iv"}).status_code, 400)
 
         redis_store.update_crypto(w.id, ciphertext="ct", iv="iv")
-        dup = self._submit(
-            w, {"ciphertext": "ct2", "iv": "iv2", "encapsulated_key": "e2"}
-        )
+        dup = self._submit(w, {"ciphertext": "ct2", "iv": "iv2", "encapsulated_key": "e2"})
         self.assertEqual(dup.status_code, 409)
         self.assertEqual(redis_store.get_crypto(w.id)["ciphertext"], "ct")
 
@@ -1238,9 +1156,7 @@ class ReceiveAccessTests(TestCase):
         self.creator = User.objects.create_user("creator", email="creator@example.com")
         self.reader = User.objects.create_user("reader", email="reader@example.com")
         self.other = User.objects.create_user("other", email="other@example.com")
-        EmailAddress.objects.create(
-            user=self.reader, email=self.reader.email, verified=True, primary=True
-        )
+        EmailAddress.objects.create(user=self.reader, email=self.reader.email, verified=True, primary=True)
         self.client.force_login(self.creator)
 
     def _create(self, **options):
@@ -1280,29 +1196,19 @@ class ReceiveAccessTests(TestCase):
 
     @override_settings(REST_FRAMEWORK=_TEST_RECEIVE_ACCESS_THROTTLING)
     def test_authenticated_creation_limits_email_lookups(self):
-        with patch(
-            "whispers.views._resolve_receive_readers", side_effect=ValueError
-        ) as resolve:
+        with patch("whispers.views._resolve_receive_readers", side_effect=ValueError) as resolve:
             for _attempt in range(2):
-                response = self._create(
-                    creator_only=True, allowed_reader_emails=["missing@example.com"]
-                )
+                response = self._create(creator_only=True, allowed_reader_emails=["missing@example.com"])
                 self.assertEqual(response.status_code, 400)
-            response = self._create(
-                creator_only=True, allowed_reader_emails=["missing@example.com"]
-            )
+            response = self._create(creator_only=True, allowed_reader_emails=["missing@example.com"])
             self.assertEqual(response.status_code, 429)
             self.assertEqual(resolve.call_count, 2)
 
     @override_settings(REST_FRAMEWORK=_TEST_RECEIVE_ACCESS_THROTTLING)
     def test_access_updates_share_creation_limit_across_client_ips(self):
         whisper = self._restricted()
-        with patch(
-            "whispers.views._resolve_receive_readers", side_effect=ValueError
-        ) as resolve:
-            response = self._update(
-                whisper, allowed_reader_emails=["missing@example.com"]
-            )
+        with patch("whispers.views._resolve_receive_readers", side_effect=ValueError) as resolve:
+            response = self._update(whisper, allowed_reader_emails=["missing@example.com"])
             self.assertEqual(response.status_code, 400)
             response = self.client.patch(
                 f"/api/whisper/{whisper.id}/access",
@@ -1330,9 +1236,7 @@ class ReceiveAccessTests(TestCase):
 
     @override_settings(PSST_RECEIVE_ACCESS_DEFAULT=True)
     def test_default_can_be_disabled(self):
-        self.assertTrue(
-            Whisper.objects.get(pk=self._create().json()["id"]).creator_only
-        )
+        self.assertTrue(Whisper.objects.get(pk=self._create().json()["id"]).creator_only)
         response = self._create(creator_only=False)
         self.assertFalse(Whisper.objects.get(pk=response.json()["id"]).creator_only)
 
@@ -1406,13 +1310,9 @@ class ReceiveAccessTests(TestCase):
             200,
         )
         self.assertEqual(self._update(whisper, creator_only=False).status_code, 404)
-        self.assertEqual(
-            self.client.get(f"/api/whisper/{whisper.id}/access").status_code, 404
-        )
+        self.assertEqual(self.client.get(f"/api/whisper/{whisper.id}/access").status_code, 404)
         self.client.force_login(self.creator)
-        self.assertEqual(
-            self._update(whisper, allowed_reader_emails=[]).status_code, 200
-        )
+        self.assertEqual(self._update(whisper, allowed_reader_emails=[]).status_code, 200)
         self.client.force_login(self.reader)
         self.assertEqual(
             self.client.post(
@@ -1426,14 +1326,10 @@ class ReceiveAccessTests(TestCase):
     def test_emails_validated_before_state_changes(self):
         whisper = self._restricted()
         for email in ("missing@example.com", self.other.email, "not-an-email"):
-            self.assertEqual(
-                self._update(whisper, allowed_reader_emails=[email]).status_code, 400
-            )
+            self.assertEqual(self._update(whisper, allowed_reader_emails=[email]).status_code, 400)
         self.assertEqual(whisper.allowed_readers.count(), 0)
         self.assertEqual(
-            self._create(
-                creator_only=True, allowed_reader_emails=[self.reader.email]
-            ).status_code,
+            self._create(creator_only=True, allowed_reader_emails=[self.reader.email]).status_code,
             200,
         )
 
@@ -1445,18 +1341,14 @@ class ReceiveAccessTests(TestCase):
             side_effect=ValueError(private_details),
         ):
             responses = [
-                self._create(
-                    creator_only=True, allowed_reader_emails=[self.reader.email]
-                ),
+                self._create(creator_only=True, allowed_reader_emails=[self.reader.email]),
                 self._update(whisper, allowed_reader_emails=[self.reader.email]),
             ]
         for response in responses:
             self.assertEqual(response.status_code, 400)
             self.assertEqual(
                 response.json(),
-                {
-                    "error": "Enter the verified primary email of each additional reader."
-                },
+                {"error": "Enter the verified primary email of each additional reader."},
             )
             self.assertNotIn(private_details, response.content.decode())
         self.assertEqual(Whisper.objects.count(), 1)
@@ -1484,9 +1376,7 @@ class ReceiveAccessTests(TestCase):
         response = self._create(creator_only=True)
         whisper = Whisper.objects.get(pk=response.json()["id"])
         self.assertEqual(
-            self._update(
-                whisper, allowed_reader_emails=[self.reader.email]
-            ).status_code,
+            self._update(whisper, allowed_reader_emails=[self.reader.email]).status_code,
             200,
         )
 
@@ -1518,9 +1408,7 @@ class ReceiveAccessTests(TestCase):
 
     @override_settings(PSST_ENABLE_RECEIVE_ACCESS=False)
     def test_existing_restriction_survives_feature_disabled(self):
-        whisper = Whisper.objects.create(
-            mode="receive", creator=self.creator, creator_only=True
-        )
+        whisper = Whisper.objects.create(mode="receive", creator=self.creator, creator_only=True)
         self.client.force_login(self.other)
         self.assertEqual(
             self.client.post(
@@ -1534,13 +1422,9 @@ class ReceiveAccessTests(TestCase):
     def test_multiple_reader_emails_render_with_real_newlines(self):
         from allauth.account.models import EmailAddress
 
-        EmailAddress.objects.create(
-            user=self.other, email=self.other.email, verified=True, primary=True
-        )
+        EmailAddress.objects.create(user=self.other, email=self.other.email, verified=True, primary=True)
         whisper = self._restricted()
-        self._update(
-            whisper, allowed_reader_emails=[self.reader.email, self.other.email]
-        )
+        self._update(whisper, allowed_reader_emails=[self.reader.email, self.other.email])
         response = self.client.get(f"/whisper/{whisper.id}")
         self.assertContains(response, "other@example.com\nreader@example.com")
 
@@ -1548,16 +1432,13 @@ class ReceiveAccessTests(TestCase):
         response = self._create(creator_only=False)
         whisper = Whisper.objects.get(pk=response.json()["id"])
         with override_settings(PSST_FORCE_RECEIVE_ACCESS=True):
-            self.assertEqual(
-                self._update(whisper, allowed_reader_emails=[]).status_code, 200
-            )
+            self.assertEqual(self._update(whisper, allowed_reader_emails=[]).status_code, 200)
         whisper.refresh_from_db()
         self.assertTrue(whisper.creator_only)
 
 
 @override_settings(MIDDLEWARE=_BASE_MIDDLEWARE, REST_FRAMEWORK=_TEST_REST_FRAMEWORK)
 class PageRenderTests(TestCase):
-
     def test_receive_history_route_requires_feature_flag(self):
         self.assertEqual(self.client.get("/receives").status_code, 404)
         with override_settings(PSST_ENABLE_RECEIVE_HISTORY=True):
@@ -1603,7 +1484,6 @@ _DEFAULT_EXEMPT_URLS = [
     DATA_UPLOAD_MAX_MEMORY_SIZE=10_000_000,
 )
 class DeploymentFeaturesTests(TestCase):
-
     def _features(self):
         from django.utils import translation
 
@@ -1646,9 +1526,7 @@ class DeploymentFeaturesTests(TestCase):
         ):
             with self.subTest(overrides=overrides), override_settings(**overrides):
                 self.assertEqual(self._status("view_auth"), ("Sign-in required", "on"))
-                self.assertEqual(
-                    self._status("submit_auth"), ("Sign-in required", "on")
-                )
+                self.assertEqual(self._status("submit_auth"), ("Sign-in required", "on"))
 
     def test_sign_in_summary_matches_anonymous_creation(self):
         from django.core.cache import cache
@@ -1680,9 +1558,7 @@ class DeploymentFeaturesTests(TestCase):
                 ),
             ]
         for extra, expected, send_open, request_open in cases:
-            with override_settings(
-                LOGIN_REQUIRED_EXEMPT_URLS=[*_DEFAULT_EXEMPT_URLS, *extra]
-            ):
+            with override_settings(LOGIN_REQUIRED_EXEMPT_URLS=[*_DEFAULT_EXEMPT_URLS, *extra]):
                 self.assertEqual(self._status("sign_in"), expected, extra)
                 cache.clear()
                 client = Client()
@@ -1694,9 +1570,7 @@ class DeploymentFeaturesTests(TestCase):
                     ("/api/v1/whisper/request", request_open),
                 ):
                     response = client.post(path, {}, content_type="application/json")
-                    self.assertEqual(
-                        response.status_code not in (302, 401), is_open, (extra, path)
-                    )
+                    self.assertEqual(response.status_code not in (302, 401), is_open, (extra, path))
 
     def test_receive_access_states(self):
         cases = [
@@ -1716,9 +1590,7 @@ class DeploymentFeaturesTests(TestCase):
 
     def test_sign_in_methods(self):
         self.assertEqual(self._features()["sign_in"]["detail"], "")
-        with override_settings(
-            SOCIAL_AUTH_PROVIDERS=["google"], ENABLE_LOCAL_LOGIN=True
-        ):
+        with override_settings(SOCIAL_AUTH_PROVIDERS=["google"], ENABLE_LOCAL_LOGIN=True):
             self.assertEqual(
                 self._features()["sign_in"]["detail"],
                 "Sign-in options: Google, username and password",
@@ -1759,7 +1631,6 @@ class DeploymentFeaturesTests(TestCase):
 
 @override_settings(MIDDLEWARE=_BASE_MIDDLEWARE, REST_FRAMEWORK=_TEST_REST_FRAMEWORK)
 class BrandingTests(TestCase):
-
     def test_default_favicon_follows_brand_color(self):
         with override_settings(BRAND_COLORS={"400": "#ff0000"}):
             self.assertContains(self.client.get("/"), "fill%3D%22%23ff0000%22")
@@ -1780,9 +1651,7 @@ class BrandingTests(TestCase):
             self.assertIn("<title>Acme &lt;Vault&gt; — ", content)
             self.assertIn('<link rel="icon" href="/media/favicon.ico">', content)
             self.assertIn('src="https://cdn.example.com/logo.svg"', content)
-            self.assertNotIn(
-                "psst-secret", content.replace("github.com/ch0wm3in/psst-secret", "")
-            )
+            self.assertNotIn("psst-secret", content.replace("github.com/ch0wm3in/psst-secret", ""))
 
     @override_settings(PSST_BRAND_NAME="Acme Vault", LANGUAGE_CODE="da")
     def test_custom_name_in_translated_about_page(self):
@@ -1841,12 +1710,9 @@ class BrandingTests(TestCase):
 
 @override_settings(MIDDLEWARE=_BASE_MIDDLEWARE, REST_FRAMEWORK=_TEST_REST_FRAMEWORK)
 class NoCacheMiddlewareTests(TestCase):
-
     def test_no_cache_headers_present(self):
         resp = self.client.get("/")
-        self.assertEqual(
-            resp["Cache-Control"], "no-cache, no-store, must-revalidate, private"
-        )
+        self.assertEqual(resp["Cache-Control"], "no-cache, no-store, must-revalidate, private")
         self.assertEqual(resp["Pragma"], "no-cache")
         self.assertEqual(resp["Expires"], "0")
 
@@ -1857,7 +1723,6 @@ class NoCacheMiddlewareTests(TestCase):
 
 
 class CleanupExpiredCommandTests(TestCase):
-
     def setUp(self):
         self.patcher, self.redis = _patch_redis()
         self.patcher.start()
@@ -1922,11 +1787,7 @@ class LoginRequiredMiddlewareTests(TestCase):
             ("get", f"/api/whisper/submit/{uuid.uuid4()}", True),
         ):
             with self.subTest(method=method, path=path):
-                kwargs = (
-                    {"data": "{}", "content_type": "application/json"}
-                    if method == "post"
-                    else {}
-                )
+                kwargs = {"data": "{}", "content_type": "application/json"} if method == "post" else {}
                 resp = getattr(self.client, method)(path, **kwargs)
                 if exempt:
                     self.assertEqual(resp.status_code, 404)
@@ -1961,11 +1822,7 @@ class LoginRequiredMiddlewareTests(TestCase):
                 ("post", f"/api/whisper/submit/{uuid.uuid4()}"),
             ):
                 with self.subTest(method=method, path=path):
-                    kwargs = (
-                        {"data": "{}", "content_type": "application/json"}
-                        if method == "post"
-                        else {}
-                    )
+                    kwargs = {"data": "{}", "content_type": "application/json"} if method == "post" else {}
                     resp = getattr(self.client, method)(path, **kwargs)
                     self.assertEqual(resp.status_code, 302)
                     self.assertIn("/login/", resp.url)

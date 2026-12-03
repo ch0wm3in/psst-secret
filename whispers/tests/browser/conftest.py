@@ -15,17 +15,12 @@ class BrowserRequestHandler(QuietWSGIRequestHandler):
 @pytest.fixture(scope="session")
 def base_url(pytestconfig):
     # Overrides pytest-playwright's _BaseUrlFallback.base_url instance method (PytestRemovedIn10Warning).
-    return (
-        pytestconfig.getoption("--base-url") or pytestconfig.getini("base_url") or None
-    )
+    return pytestconfig.getoption("--base-url") or pytestconfig.getini("base_url") or None
 
 
 @pytest.fixture(scope="session", autouse=True)
 def browser_environment(pytestconfig):
-    if any(
-        pytestconfig.getoption(flag)
-        for flag in ("--browser-tests", "--browser-smoke", "--browser-complementary")
-    ):
+    if any(pytestconfig.getoption(flag) for flag in ("--browser-tests", "--browser-smoke", "--browser-complementary")):
         with pytest.MonkeyPatch.context() as environment:
             environment.setenv("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
             yield
@@ -37,9 +32,7 @@ def browser_environment(pytestconfig):
 def browser_app(settings, transactional_db, request):
     settings.ENABLE_AUTH = False
     settings.MIDDLEWARE = [
-        middleware
-        for middleware in settings.MIDDLEWARE
-        if middleware != "whispers.middleware.LoginRequiredMiddleware"
+        middleware for middleware in settings.MIDDLEWARE if middleware != "whispers.middleware.LoginRequiredMiddleware"
     ]
     settings.PSST_ENABLE_EMAIL = False
     settings.PSST_ENABLE_STATS = False
@@ -126,9 +119,7 @@ def page(page):
 
 @pytest.fixture
 def create_whisper(page, app_url):
-    def create(
-        kind="send", content="A private browser-only whisper", files=None, **fields
-    ):
+    def create(kind="send", content="A private browser-only whisper", files=None, **fields):
         page.goto(app_url)
         if kind == "receive":
             page.locator("#tab-receive").click()
@@ -139,9 +130,7 @@ def create_whisper(page, app_url):
             page.locator("#whisper").fill(content)
         for name, value in fields.items():
             if name not in ("expiry", "max_views", "max_views_custom"):
-                page.locator("#advanced-options").evaluate(
-                    "element => element.open = true"
-                )
+                page.locator("#advanced-options").evaluate("element => element.open = true")
             field = page.locator("#" + name.replace("_", "-"))
             if isinstance(value, bool):
                 field.set_checked(value)
@@ -173,9 +162,7 @@ def verified_user(browser_app, django_user_model):
             email=f"{username}@example.com",
             password="Browser-login-password-42!",
         )
-        EmailAddress.objects.create(
-            user=user, email=user.email, verified=True, primary=True
-        )
+        EmailAddress.objects.create(user=user, email=user.email, verified=True, primary=True)
         return user
 
     return create
