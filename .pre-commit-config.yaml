@@ -70,3 +70,7 @@ repos:
     rev: v2.0.0-rc.16
     hooks:
       - id: betterleaks
+        # Upstream entry plus --config, which v2 does not discover and hook args cannot reach.
+        entry: >-
+          bash -o pipefail -c 'git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/
+          | betterleaks stdin --git-diff --redact --config betterleaks.toml'
