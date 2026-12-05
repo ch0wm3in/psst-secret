@@ -52,3 +52,6 @@ extend-select = [
 "**/tests/test_*.py" = ["S101", "B023"]
 "**" = ["RUF012", "TRY401"]
 "**/__init__.py" = ["N999"]
+
+[tool.ruff.format]
+exclude = ["**/migrations/*.py"]
