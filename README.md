@@ -1,4 +1,9 @@
-# psst-secret
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/psst-secret-wordmark-dark.svg">
+    <img alt="psst-secret" src="docs/images/psst-secret-wordmark-light.svg" width="420">
+  </picture>
+</h1>
 
 A zero-knowledge app for sharing secrets, which we call **whispers**. Whispers are
 encrypted and decrypted in the browser, so the server never sees plaintext or keys. By
