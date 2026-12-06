@@ -18,6 +18,8 @@
         <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
         <script src="{% url 'javascript-catalog' %}"></script>
         <script defer src="{% static 'js/alpine.min.js' %}"></script>
+        <script defer src="{% static 'js/gsap.min.js' %}"></script>
+        <script defer src="{% static 'js/motion.min.js' %}"></script>
         {% settings_value "BRAND_COLORS" as brand_colors %}
         <style>
             :root {
@@ -28,7 +30,7 @@
         </style>
         {% block extra_head %}{% endblock %}
     </head>
-    <body class="h-full bg-gray-950 text-gray-100">
+    <body class="h-full bg-gray-950 text-gray-100 antialiased">
         {% block layout %}{% endblock %}
     </body>
 </html>

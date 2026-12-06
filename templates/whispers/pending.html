@@ -1,24 +1,36 @@
 {% extends "base/layout.html" %}
-{% load i18n %}
+{% load i18n whispers_extras %}
 
 {% block title %}{{ brand_name }} — {% trans "Waiting for Whisper" %}{% endblock %}
 
 {% block content %}
-<div class="text-center py-16 space-y-4">
-    <div class="inline-block h-10 w-10 animate-spin rounded-full border-4 border-brand-400 border-r-transparent"></div>
-    <h1 class="text-2xl font-bold text-white">{% trans "Waiting for whisper…" %}</h1>
-    <p class="text-gray-400 max-w-md mx-auto">{% trans "The whisper hasn't been submitted yet. This page will automatically refresh." %}</p>
-    {% if whisper.expires_at %}
-    <p class="text-xs text-gray-500">{% blocktrans with expires_at=whisper.expires_at|date:"N j, Y g:i A e" %}This request expires at {{ expires_at }}.{% endblocktrans %}</p>
-    {% endif %}
-    <a href="{% url 'whispers:create' %}" class="inline-block mt-4 text-sm text-brand-400 hover:text-brand-300 underline transition">
-        {% trans "← Back to home" %}
-    </a>
+<div class="psst-state">
+    <div class="psst-envelope overflow-hidden">
+
+        <div class="psst-envelope-pad">
+            <div class="psst-state-mark">{% icon "envelope" %}</div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-white">{% trans "Waiting for whisper…" %}</h1>
+            <p class="mt-3 text-gray-400 leading-relaxed">{% trans "The whisper hasn't been submitted yet. This page will automatically refresh." %}</p>
+            {% if whisper.expires_at %}
+            <p class="mt-3 text-xs text-gray-400">{% blocktrans with expires_at=whisper.expires_at|date:"N j, Y g:i A e" %}This request expires at {{ expires_at }}.{% endblocktrans %}</p>
+            {% endif %}
+            <p class="mt-2 text-xs text-gray-400" data-last-checked="{% trans 'Last checked %s' %}" aria-live="off"></p>
+        </div>
+        <div class="psst-strip psst-strip-waiting mx-4 mb-4 sm:mx-7" aria-hidden="true"></div>
+        <div class="psst-envelope-pad !pt-0">
+            <a href="{% url 'whispers:create' %}" class="psst-link inline-block">
+                {% trans "← Back to home" %}
+            </a>
+        </div>
+    </div>
 </div>
 
 {% include "whispers/receive_access.html" %}
 
 <script>
+    document.querySelectorAll('[data-last-checked]').forEach(el => {
+        el.textContent = el.dataset.lastChecked.replace('%s', new Date().toLocaleTimeString());
+    });
     setInterval(() => {
         const form = document.getElementById('receive-access-form');
         if (!form || (!form.matches(':focus-within') && form.dataset.dirty !== 'true' && form.dataset.saving !== 'true')) {

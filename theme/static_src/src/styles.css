@@ -5,13 +5,639 @@
 @source "../../../static/js";
 @source not "../../../static/js/wordlist-en.js";
 
+/* Schibsted Grotesk (OFL-1.1), self-hosted by build-fonts.mjs; headings only. */
+@font-face {
+	font-family: "Schibsted Grotesk";
+	font-style: normal;
+	font-weight: 400 900;
+	font-display: swap;
+	src: url("../../fonts/schibsted-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Schibsted Grotesk";
+	font-style: normal;
+	font-weight: 400 900;
+	font-display: swap;
+	src: url("../../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @media (width < 40rem) {
 	body:has(#receive-drawer:not(.hidden)) footer {
 		padding-bottom: 4rem;
 	}
 }
 
+@layer base {
+	html {
+		font-variant-numeric: tabular-nums;
+		-webkit-font-smoothing: antialiased;
+		accent-color: var(--color-brand-500);
+		scrollbar-color: var(--color-gray-700) transparent;
+	}
+	::selection {
+		background: color-mix(in oklab, var(--seal) 40%, transparent);
+		color: var(--color-white);
+	}
+	input,
+	textarea,
+	[contenteditable] {
+		caret-color: var(--seal);
+	}
+	a {
+		text-underline-offset: 3px;
+	}
+	[x-cloak] {
+		display: none !important;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-brand-400);
+		outline-offset: 2px;
+	}
+	h1,
+	h2 {
+		text-wrap: balance;
+		font-family: var(--font-display);
+		letter-spacing: -0.015em;
+	}
+	p,
+	li {
+		text-wrap: pretty;
+	}
+}
+
 @layer components {
+	/* A sealed security envelope: solid panel, fine two-way security tint lining. */
+	.psst-envelope {
+		@apply relative isolate rounded-2xl border border-gray-700 bg-gray-900;
+		box-shadow:
+			0 1px 0 color-mix(in oklab, var(--color-white) 6%, transparent) inset,
+			0 18px 40px -24px rgb(0 0 0 / 0.55);
+	}
+	.psst-envelope::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		pointer-events: none;
+		background-color: color-mix(in oklab, var(--tint) 30%, transparent);
+		/* Guilloché security tint: interlocking waves, as printed inside PIN mailers. */
+		--psst-guilloche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cg fill='none' stroke='%23000' stroke-width='0.7'%3E%3Cpath d='M0 7 Q7 0 14 7 T28 7'/%3E%3Cpath d='M0 7 Q7 14 14 7 T28 7'/%3E%3Cpath d='M0 0 Q7 7 14 0 T28 0' opacity='.5'/%3E%3Cpath d='M0 14 Q7 7 14 14 T28 14' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+		/* Like security printing, the tint runs full strength in the margins and thins out
+		   behind the content: the wave pattern is intersected with a frame (two edge ramps added). */
+		--psst-margin: 1rem;
+		--psst-inner: rgb(0 0 0 / 0.18);
+		--psst-frame-x: linear-gradient(
+			to right,
+			#000 var(--psst-margin),
+			var(--psst-inner) calc(var(--psst-margin) * 2.5),
+			var(--psst-inner) calc(100% - var(--psst-margin) * 2.5),
+			#000 calc(100% - var(--psst-margin))
+		);
+		--psst-frame-y: linear-gradient(
+			to bottom,
+			#000 var(--psst-margin),
+			var(--psst-inner) calc(var(--psst-margin) * 2.5),
+			var(--psst-inner) calc(100% - var(--psst-margin) * 2.5),
+			#000 calc(100% - var(--psst-margin))
+		);
+		mask-image: var(--psst-guilloche), var(--psst-frame-x), var(--psst-frame-y);
+		mask-size: 28px 14px, 100% 100%, 100% 100%;
+		mask-repeat: repeat, no-repeat, no-repeat;
+		mask-composite: intersect, add, add;
+		-webkit-mask-image: var(--psst-guilloche), var(--psst-frame-x), var(--psst-frame-y);
+		-webkit-mask-size: 28px 14px, 100% 100%, 100% 100%;
+		-webkit-mask-repeat: repeat, no-repeat, no-repeat;
+		-webkit-mask-composite: source-in, source-over, source-over;
+	}
+	@media (width >= 40rem) {
+		.psst-envelope::before {
+			--psst-margin: 1.75rem;
+		}
+	}
+	.psst-envelope-open::before {
+		display: none;
+	}
+	.psst-envelope-pad {
+		@apply p-4 sm:p-7;
+	}
+
+	/* The tear strip: a gold perforated band that opens once. */
+	.psst-strip {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: 2.25rem;
+	}
+	.psst-strip::before {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		top: 50%;
+		height: 14px;
+		translate: 0 -50%;
+		/* Two rows of punched perforations along the band's edges. */
+		background:
+			radial-gradient(circle, var(--color-gray-900) 0.9px, #0000 1.4px) left top 1px / 6px 4px repeat-x,
+			radial-gradient(circle, var(--color-gray-900) 0.9px, #0000 1.4px) left bottom 1px / 6px 4px repeat-x,
+			var(--seal);
+		/* --psst-tear (0% to 100%) pulls the band off from the left; motion.js tweens it. */
+		clip-path: polygon(
+			var(--psst-tear, 0%) 0,
+			100% 0,
+			calc(100% - 5px) 50%,
+			100% 100%,
+			var(--psst-tear, 0%) 100%,
+			calc(var(--psst-tear, 0%) + 5px) 50%
+		);
+		box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.4);
+	}
+	.psst-strip > * {
+		position: relative;
+	}
+	.psst-seal-tab {
+		@apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em];
+		background: var(--seal);
+		color: var(--seal-ink);
+		box-shadow: 0 0 0 3px var(--color-gray-900);
+	}
+	/* The seal line: where the strip will go, punched but not yet printed. Sealing sets
+	   data-sealing and motion.js tweens --psst-print (0% to 100%) to print the band across. */
+	.psst-strip-unsealed::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		top: 50%;
+		z-index: -1;
+		height: 14px;
+		translate: 0 -50%;
+		border-radius: 2px;
+		background:
+			radial-gradient(circle, var(--color-gray-600) 0.9px, #0000 1.4px) left top 1px / 6px 4px repeat-x,
+			radial-gradient(circle, var(--color-gray-600) 0.9px, #0000 1.4px) left bottom 1px / 6px 4px repeat-x,
+			color-mix(in oklab, var(--color-gray-700) 45%, transparent);
+	}
+	.psst-strip-unsealed::before {
+		clip-path: polygon(
+			0 0,
+			var(--psst-print, 0%) 0,
+			calc(var(--psst-print, 0%) - 5px) 50%,
+			var(--psst-print, 0%) 100%,
+			0 100%,
+			5px 50%
+		);
+	}
+	.psst-strip-unsealed:not([data-sealing])::before {
+		visibility: hidden;
+	}
+
+	/* The confirm page's window: where the whisper will show once the strip is torn. */
+	.psst-sealed-window {
+		@apply relative isolate flex min-h-24 items-center justify-center overflow-hidden rounded-xl border border-gray-600 bg-gray-950 px-4 py-5 text-center;
+		box-shadow: 0 2px 8px -4px rgb(0 0 0 / 0.6) inset;
+	}
+	.psst-sealed-window::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		/* A denser two-way security hatch than the envelope lining: nothing shows through. */
+		background:
+			repeating-linear-gradient(45deg, color-mix(in oklab, var(--tint) 20%, transparent) 0 1px, transparent 1px 6px),
+			repeating-linear-gradient(-45deg, color-mix(in oklab, var(--tint) 20%, transparent) 0 1px, transparent 1px 6px);
+	}
+	.psst-sealed-window::before {
+		transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	/* Opened: the hatch lifts and the window becomes the whisper's reading surface. */
+	.psst-sealed-window[data-open] {
+		@apply block overflow-visible p-0 text-left;
+	}
+	.psst-sealed-window[data-open]::before {
+		opacity: 0;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.psst-sealed-window::before {
+			transition: none;
+		}
+	}
+	/* A gone whisper's window: no hatch, nothing inside, a dashed outline and a muted mark. */
+	.psst-empty-window {
+		@apply flex min-h-24 items-center justify-center rounded-xl border border-dashed border-gray-600 bg-gray-950/50 text-gray-500;
+	}
+	.psst-empty-window .icon {
+		@apply size-7;
+	}
+	/* A ground-colored panel on the hatch for prompts and errors before the window opens. */
+	.psst-window-panel {
+		@apply w-full max-w-md space-y-3 rounded-lg bg-gray-950/95 p-4 text-left;
+	}
+	.psst-sealed-note {
+		@apply inline-flex items-center gap-2 rounded-md bg-gray-950/90 px-2.5 py-1 text-sm text-gray-300;
+	}
+
+	.psst-strip .psst-btn {
+		box-shadow:
+			0 0 0 4px var(--color-gray-900),
+			0 6px 16px -8px color-mix(in oklab, var(--color-brand-500) 70%, transparent);
+	}
+
+	/* The faint gold perforations left where a torn strip was. */
+	.psst-torn-edge {
+		height: 3px;
+		opacity: 0.7;
+		background: radial-gradient(circle, var(--seal) 1.1px, transparent 1.5px) left center / 6px 3px repeat-x;
+	}
+
+	/* A sealed strip drawing itself while a request waits. */
+	.psst-strip-waiting::before {
+		animation: psst-draw 5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+	}
+	@keyframes psst-draw {
+		from {
+			clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+		}
+		to {
+			clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%, 5px 50%);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.psst-strip-waiting::before {
+			animation: none;
+		}
+	}
+
+	/* Password strength: one icon per rule and a five-step meter. */
+	.psst-strength-icon .icon {
+		@apply size-4;
+	}
+	.psst-strength-icon .icon {
+		display: none;
+	}
+	li[data-state="neutral"] .psst-strength-icon .psst-is-neutral,
+	li[data-state="ok"] .psst-strength-icon .psst-is-ok,
+	li[data-state="fail"] .psst-strength-icon .psst-is-fail {
+		display: inline-block;
+	}
+	.psst-meter {
+		@apply grid grid-cols-5 gap-1;
+	}
+	.psst-meter > span {
+		@apply h-1 rounded-full bg-gray-700 transition-colors duration-300;
+	}
+
+	/* Empty state: an unaddressed envelope. */
+	.psst-empty {
+		@apply rounded-2xl border border-dashed border-gray-700 px-6 pb-8 pt-24 text-center text-sm text-gray-400;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='48' viewBox='0 0 72 48' fill='none' stroke='%2395a2b8' stroke-width='1.5'%3E%3Crect x='1' y='1' width='70' height='46' rx='5'/%3E%3Cpath d='M2 3l34 24L70 3'/%3E%3Cpath d='M8 38h20' stroke-dasharray='2 3'/%3E%3C/svg%3E") center 2rem / 72px 48px no-repeat;
+	}
+
+	/* Nav links: an inline row from sm up, a dropdown panel behind "Menu" on phones. */
+	.psst-navlinks {
+		@apply flex items-center gap-1 sm:gap-2;
+	}
+	@media (width < 40rem) {
+		.psst-navlinks {
+			@apply absolute right-0 top-full z-50 mt-2 w-60 flex-col items-stretch rounded-xl border border-gray-700 bg-gray-800 p-2;
+			box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+		}
+		.psst-navlinks[data-open="false"] {
+			display: none;
+		}
+		.psst-navlinks .psst-chip,
+		.psst-navlinks .psst-chip > select {
+			@apply w-full;
+		}
+		.psst-navlinks form {
+			@apply px-1 pb-1;
+		}
+	}
+
+	/* Carbon-printed field label. */
+	.psst-label {
+		@apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-400;
+	}
+	.psst-label .psst-optional {
+		@apply font-normal normal-case tracking-normal text-gray-500;
+	}
+
+	/* Fields, quiet buttons and the primary action share one 44px control height. */
+	.psst-field {
+		@apply min-h-11 w-full rounded-lg border border-gray-700 bg-gray-950 px-3 py-2.5 text-sm text-gray-100 placeholder-gray-500 transition;
+		@apply hover:border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+	}
+	select.psst-field {
+		@apply cursor-pointer appearance-none pr-9;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%238a97ae'%3E%3Cpath fill-rule='evenodd' d='M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 0.6rem center;
+		background-size: 1.1rem;
+	}
+
+	/* Stepped slider: a well-sunk track, a paper thumb, and a notch per stop.
+	   --psst-range-fill (0 to 1) is set by the page script. */
+	.psst-range-head {
+		@apply mb-1.5 flex min-h-8 items-center justify-between gap-3;
+	}
+	.psst-range-value {
+		@apply inline-flex min-w-0 items-center gap-2 truncate text-sm font-medium text-gray-100;
+	}
+	/* A compact field that reads as editable at rest: well, rule, and a text cursor. */
+	.psst-range-num {
+		@apply h-8 w-[3.5rem] cursor-text appearance-none rounded-md border border-gray-600 bg-gray-950 px-2 text-center text-sm font-semibold text-gray-100 transition;
+		@apply hover:border-gray-500 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+		-moz-appearance: textfield;
+		box-shadow: 0 2px 8px -4px rgb(0 0 0 / 0.6) inset;
+	}
+	.psst-range-num::-webkit-inner-spin-button,
+	.psst-range-num::-webkit-outer-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+	.psst-range {
+		--psst-thumb: 1.25rem;
+		@apply relative flex min-h-11 flex-col justify-center gap-1.5;
+	}
+	.psst-range input[type="range"] {
+		--psst-fill-at: calc(var(--psst-thumb) / 2 + (100% - var(--psst-thumb)) * var(--psst-range-fill, 0));
+		@apply m-0 h-5 w-full cursor-pointer appearance-none bg-transparent focus:outline-none;
+	}
+	.psst-range input[type="range"]::-webkit-slider-runnable-track {
+		height: 6px;
+		border-radius: 9999px;
+		background: linear-gradient(to right, var(--color-gray-400) var(--psst-fill-at), var(--color-gray-950) var(--psst-fill-at));
+		box-shadow: 0 2px 8px -4px rgb(0 0 0 / 0.6) inset, inset 0 0 0 1px var(--color-gray-600);
+	}
+	.psst-range input[type="range"]::-moz-range-track {
+		height: 6px;
+		border-radius: 9999px;
+		background: linear-gradient(to right, var(--color-gray-400) var(--psst-fill-at), var(--color-gray-950) var(--psst-fill-at));
+		box-shadow: 0 2px 8px -4px rgb(0 0 0 / 0.6) inset, inset 0 0 0 1px var(--color-gray-600);
+	}
+	.psst-range input[type="range"]::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		width: var(--psst-thumb);
+		height: var(--psst-thumb);
+		margin-top: calc((6px - var(--psst-thumb)) / 2);
+		border-radius: 9999px;
+		border: 2px solid var(--color-gray-900);
+		background: var(--color-gray-100);
+		box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.5), 0 0 0 1px var(--color-gray-500);
+		transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms;
+	}
+	.psst-range input[type="range"]::-moz-range-thumb {
+		width: var(--psst-thumb);
+		height: var(--psst-thumb);
+		box-sizing: border-box;
+		border-radius: 9999px;
+		border: 2px solid var(--color-gray-900);
+		background: var(--color-gray-100);
+		box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.5), 0 0 0 1px var(--color-gray-500);
+		transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms;
+	}
+	.psst-range input[type="range"]:hover::-webkit-slider-thumb {
+		transform: scale(1.1);
+	}
+	.psst-range input[type="range"]:hover::-moz-range-thumb {
+		transform: scale(1.1);
+	}
+	.psst-range input[type="range"]:active::-webkit-slider-thumb {
+		cursor: grabbing;
+	}
+	.psst-range input[type="range"]:focus-visible::-webkit-slider-thumb {
+		box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.5), 0 0 0 3px var(--color-brand-400);
+	}
+	.psst-range input[type="range"]:focus-visible::-moz-range-thumb {
+		box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.5), 0 0 0 3px var(--color-brand-400);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.psst-range input[type="range"]::-webkit-slider-thumb {
+			transition: none;
+		}
+		.psst-range input[type="range"]::-moz-range-thumb {
+			transition: none;
+		}
+	}
+	/* One notch under each stop, aligned with the thumb's travel. */
+	.psst-range-ticks {
+		@apply pointer-events-none flex justify-between;
+		padding-inline: calc(var(--psst-thumb) / 2 - 1px);
+	}
+	.psst-range-ticks > span {
+		@apply h-1.5 w-0.5 rounded-full bg-gray-600 transition-colors;
+	}
+	.psst-range-ticks > span[data-passed] {
+		@apply bg-gray-400;
+	}
+
+	/* Advanced Options: the closed summary line carries a chip per setting; opening it hides them. */
+	.psst-adv {
+		@apply flex flex-wrap items-center gap-x-4 gap-y-2;
+	}
+	.psst-adv > details[open] {
+		@apply basis-full;
+	}
+	.psst-adv > details[open] + .psst-adv-chips {
+		display: none;
+	}
+	.psst-adv-chips {
+		@apply flex min-w-0 flex-wrap items-center gap-1.5;
+	}
+	.psst-adv-chip {
+		@apply inline-flex min-h-8 max-w-56 items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-xs text-gray-400 transition;
+		@apply hover:border-gray-700 hover:bg-gray-950/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 active:translate-y-px;
+	}
+	.psst-adv-chip > span {
+		@apply truncate;
+	}
+	.psst-adv-chip .icon {
+		@apply size-3.5 text-gray-500;
+	}
+	/* A setting that changes the default reads as filled in: paper text on the ground well. */
+	.psst-adv-chip[data-on] {
+		@apply border-gray-600 bg-gray-950 text-gray-100;
+	}
+	.psst-adv-chip[data-on] .icon {
+		@apply text-gray-300;
+	}
+
+	/* Segmented control; the active segment is marked with aria-pressed. */
+	.psst-seg {
+		@apply inline-flex rounded-xl border border-gray-700 bg-gray-950 p-1;
+	}
+	.psst-seg > button {
+		@apply inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-gray-400 transition hover:bg-gray-800/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 active:translate-y-px sm:px-3.5;
+	}
+	.psst-seg > button[aria-pressed="true"],
+	.psst-seg > button[aria-selected="true"] {
+		@apply bg-gray-800 text-white;
+		box-shadow:
+			0 1px 0 color-mix(in oklab, var(--color-white) 8%, transparent) inset,
+			0 2px 6px -2px rgb(0 0 0 / 0.5);
+	}
+
+	:root[data-theme="high-contrast"] .psst-seg > button[aria-pressed="true"],
+	:root[data-theme="high-contrast"] .psst-seg > button[aria-selected="true"] {
+		@apply bg-brand-600 text-on-accent;
+	}
+	:root[data-theme="high-contrast"] .psst-seg > button {
+		transition: none;
+	}
+
+	.psst-btn {
+		@apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-2 font-semibold text-on-accent transition;
+		@apply hover:bg-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 active:translate-y-px;
+		box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--color-brand-500) 70%, transparent);
+	}
+	.psst-btn-sm {
+		@apply min-h-9 px-5 py-1.5 text-sm;
+	}
+	/* Blocked (e.g. a weak password): plainly unavailable, not a faded brand button. */
+	.psst-btn:disabled:not([aria-busy="true"]) {
+		@apply cursor-not-allowed bg-gray-800 text-gray-400 hover:bg-gray-800 active:translate-y-0;
+		box-shadow: inset 0 0 0 1px var(--color-gray-700);
+	}
+	/* Busy (encrypting, creating, loading): keeps its fill and swaps the icon for a spinner. */
+	.psst-btn[aria-busy="true"] {
+		@apply cursor-progress hover:bg-brand-600;
+	}
+	.psst-btn[aria-busy="true"] > .icon {
+		display: none;
+	}
+	.psst-btn[aria-busy="true"]::before {
+		content: "";
+		@apply size-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none;
+	}
+	.psst-btn-quiet {
+		@apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-gray-700 bg-gray-800 px-3.5 py-2 text-sm font-medium text-gray-200 transition;
+		@apply hover:border-gray-600 hover:bg-gray-700 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+	}
+	.psst-btn-quiet.psst-btn-sm {
+		@apply min-h-9 px-3.5 py-1.5;
+	}
+
+	/* Help tip: a small round "?" button with a tooltip above it. */
+	.psst-help {
+		@apply relative inline-flex size-5 cursor-help items-center before:absolute before:-inset-3 before:content-[''] justify-center rounded-full border border-gray-600 text-[11px] font-semibold text-gray-400 transition hover:border-gray-500 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 aria-expanded:border-brand-500 aria-expanded:text-white;
+	}
+	.psst-tip {
+		@apply absolute bottom-full z-20 mb-2 w-64 max-w-[calc(100vw-2rem)] rounded-lg border border-gray-600 bg-gray-800 px-3 py-2 text-xs font-normal leading-relaxed text-gray-200;
+		box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.6);
+	}
+
+	/* A select with a leading adornment (language icon, theme swatch), used in nav and footer. */
+	.psst-chip {
+		@apply relative inline-flex items-center;
+	}
+	.psst-chip > .icon,
+	.psst-chip > .psst-swatch {
+		@apply pointer-events-none absolute left-2.5 text-gray-400;
+	}
+	.psst-chip > select {
+		@apply min-h-9 w-auto cursor-pointer appearance-none rounded-lg border border-gray-700 bg-gray-950 py-1.5 pl-8 pr-8 text-xs font-medium text-gray-200 transition hover:border-gray-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%238a97ae'%3E%3Cpath fill-rule='evenodd' d='M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 0.5rem center;
+		background-size: 1rem;
+	}
+	/* Theme picker: a select with the theme swatch. Compact shows only the swatch (the text is indented out of
+	   view so it keeps its color; the name stays the accessible label and tooltip); in the phone menu it is full width with its name. */
+	.psst-theme-pick {
+		@apply inline-flex items-center gap-2 text-xs text-gray-400;
+	}
+	.psst-theme-pick-compact .psst-theme-pick-label {
+		@apply sr-only;
+	}
+	.psst-theme-pick-compact .psst-chip > select {
+		@apply w-[3.75rem] pr-6;
+		text-indent: 200%;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+	@media (width >= 40rem) {
+		.psst-navlinks .psst-theme-pick-label {
+			@apply sr-only;
+		}
+		.psst-navlinks .psst-theme-pick .psst-chip > select {
+			@apply w-[3.75rem] pr-6;
+		text-indent: 200%;
+		white-space: nowrap;
+		overflow: hidden;
+		}
+	}
+	@media (width < 40rem) {
+		.psst-navlinks .psst-theme-pick {
+			@apply flex-col items-stretch gap-1 px-1 pb-1;
+		}
+	}
+
+	/* A tiny sealed mailer in the active theme's own colors: panel, seal strip, brand dot. */
+	.psst-swatch {
+		@apply h-3.5 w-5 rounded-[3px];
+		background:
+			radial-gradient(circle at 78% 30%, var(--color-brand-500) 0 2px, transparent 2.5px),
+			linear-gradient(to bottom, transparent 0 58%, var(--seal) 58% 78%, transparent 78%),
+			var(--color-gray-800);
+		box-shadow: inset 0 0 0 1px var(--color-gray-600);
+	}
+
+	.psst-link {
+		@apply text-sm text-gray-400 underline decoration-gray-600 transition hover:text-white hover:decoration-current;
+	}
+
+	/* The envelope's address window: where the link shows through. */
+	.psst-window {
+		@apply flex items-stretch gap-2 rounded-xl border border-gray-600 bg-gray-950 p-1.5 pl-3;
+		box-shadow: 0 2px 8px -4px rgb(0 0 0 / 0.6) inset;
+	}
+	@media (width < 40rem) {
+		.psst-window:has(.psst-link-print) {
+			@apply flex-col p-3;
+		}
+	}
+	.psst-window input {
+		@apply min-w-0 flex-1 bg-transparent font-mono text-sm text-gray-100 focus:outline-none;
+	}
+	/* The printed link: address in full, the key part dimmed. */
+	.psst-link-print {
+		@apply min-w-0 flex-1 cursor-text self-center break-all py-1 font-mono text-[13px] leading-relaxed text-gray-100 select-all;
+	}
+	.psst-link-print [data-link-key] {
+		@apply text-gray-500;
+	}
+	.psst-link-note {
+		@apply mt-2 flex items-center gap-1.5 text-xs text-gray-400;
+	}
+	button:not(.psst-copied) > .psst-copy-check {
+		display: none;
+	}
+
+	/* One layout for every lifecycle state page. */
+	.psst-state {
+		@apply mx-auto max-w-xl py-10 sm:py-16;
+	}
+	.psst-state-mark {
+		@apply mb-4 block text-gray-300;
+	}
+	.psst-state-mark .icon {
+		@apply size-8;
+	}
+
+	.psst-notice {
+		@apply flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm;
+	}
+	.psst-notice-warn {
+		@apply border-amber-700/60 bg-amber-900/20 text-amber-300;
+	}
+	.psst-notice-info {
+		@apply border-gray-700 bg-gray-800/60 text-gray-300;
+	}
+	.psst-notice-error {
+		@apply border-red-800 bg-red-900/25 text-red-300;
+	}
+
 	.icon {
 		display: inline-block;
 		flex-shrink: 0;
@@ -26,9 +652,21 @@
 	.psst-toolbar button[aria-pressed="true"] {
 		@apply bg-brand-900/60 text-brand-300;
 	}
+	/* Flags the More toggle while a hidden format is active at the cursor. */
+	.psst-toolbar [data-rich-editor-formatting]:has([data-more-formatting] [aria-pressed="true"]:not([data-command="paragraph"]))
+		[data-more-toggle]::after {
+		content: "";
+		position: absolute;
+		top: 3px;
+		right: 3px;
+		width: 6px;
+		height: 6px;
+		border-radius: 9999px;
+		background: var(--color-brand-400);
+	}
 
 	.psst-editor {
-		@apply min-h-48 max-h-[60vh] overflow-y-auto px-4 py-3 text-sm text-gray-100 focus:outline-none;
+		@apply min-h-32 max-h-[60vh] overflow-y-auto px-4 py-3 text-sm text-gray-100 focus:outline-none;
 	}
 	.psst-editor .is-editor-empty:first-child::before {
 		@apply pointer-events-none float-left h-0 text-gray-500;

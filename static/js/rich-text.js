@@ -15,7 +15,7 @@
     // Only these link targets survive parsing, pasting, and rendering.
     var SAFE_URL = /^(https?:\/\/|mailto:)/i;
     var MODE_KEY = 'psst-editor-mode';
-    var PLAIN_TEXTAREA_CLASS = 'w-full min-h-48 resize-y bg-transparent px-4 py-3 font-mono text-sm text-gray-100 placeholder-gray-500 focus:outline-none';
+    var PLAIN_TEXTAREA_CLASS = 'w-full min-h-32 sm:min-h-48 resize-y bg-transparent px-4 py-3 font-mono text-sm text-gray-100 placeholder-gray-500 focus:outline-none';
 
     function isSafeUrl(url) {
         return SAFE_URL.test(String(url || '').trim());

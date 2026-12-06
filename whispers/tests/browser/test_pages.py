@@ -273,3 +273,18 @@ def test_encrypted_html_is_rendered_as_text(page, create_whisper):
     expect(page.locator("#decrypted-content")).to_have_text(content)
     expect(page.locator("#decrypted-content img, #decrypted-content script")).to_have_count(0)
     assert page.evaluate("window.whisperXss === undefined")
+
+
+def test_phone_navigation_menu(page, app_url):
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(app_url)
+    about = page.get_by_role("link", name="About", exact=True)
+    expect(about).to_be_hidden()
+    menu = page.get_by_role("button", name="Menu")
+    menu.click()
+    expect(menu).to_have_attribute("aria-expanded", "true")
+    page.keyboard.press("Escape")
+    expect(about).to_be_hidden()
+    menu.click()
+    about.click()
+    expect(page).to_have_url(re.compile(r"/about$"))

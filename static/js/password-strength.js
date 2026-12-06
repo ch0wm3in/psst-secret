@@ -71,6 +71,7 @@
      *                                          Each <li> must carry data-rule="length|upper|lower|digit|special".
      *                                          Each <li> must contain a child with class "psst-strength-icon".
      * @param {HTMLElement}       [opts.statusEl] Optional single-line status element.
+     * @param {HTMLElement}       [opts.meterEl]  Optional meter whose children fill as rules pass.
      * @param {Object}            opts.criteriaLabels  Translated strings:
      *                              { ok, fail, neutral, statusEmpty, statusOk, statusMissing }
      *                              `statusMissing` is a format string containing "{count}".
@@ -82,6 +83,7 @@
         var input = opts.inputEl;
         var list = opts.listEl;
         var statusEl = opts.statusEl || null;
+        var meterEl = opts.meterEl || null;
         var labels = opts.criteriaLabels || {};
         var buttons = Array.isArray(opts.buttons) ? opts.buttons : [];
 
@@ -99,6 +101,9 @@
             var li = items[rule];
             if (!li) return;
             var icon = li.querySelector('.psst-strength-icon');
+            // Icons drawn in markup are switched by CSS from li[data-state].
+            if (icon && icon.querySelector('.icon')) icon = null;
+            li.setAttribute('data-state', isEmpty ? 'neutral' : (ok ? 'ok' : 'fail'));
             li.classList.remove(
                 'text-green-400', 'text-red-400', 'text-gray-500'
             );
@@ -121,6 +126,18 @@
             renderRule('lower', result.lower, result.isEmpty);
             renderRule('digit', result.digit, result.isEmpty);
             renderRule('special', result.special, result.isEmpty);
+
+            if (meterEl) {
+                var met = 0;
+                ['length', 'upper', 'lower', 'digit', 'special'].forEach(
+                    function (r) { if (result[r]) met += 1; }
+                );
+                var color = result.isEmpty ? '' : (result.allOk ? 'bg-green-400' : (met >= 3 ? 'bg-amber-400' : 'bg-red-400'));
+                Array.prototype.forEach.call(meterEl.children, function (seg, i) {
+                    seg.classList.remove('bg-green-400', 'bg-amber-400', 'bg-red-400');
+                    if (color && i < met) seg.classList.add(color);
+                });
+            }
 
             if (statusEl) {
                 statusEl.classList.remove(

@@ -1,6 +1,28 @@
-/* Keep Tailwind's existing palette and the deployment's brand colors for Dark. */
+/* Dark (default): a blue-grey security-envelope ramp. Brand colors stay the deployment's. */
+:root {
+	--font-display: "Schibsted Grotesk", var(--font-sans);
+	--color-white: #f7f9fc;
+	--color-gray-100: #e8ecf2;
+	--color-gray-200: #dce2eb;
+	--color-gray-300: #c8d0dd;
+	--color-gray-400: #aab5c8;
+	--color-gray-500: #95a2b8;
+	--color-gray-600: #55647f;
+	--color-gray-700: #3a4762;
+	--color-gray-800: #2a3449;
+	--color-gray-900: #212b3e;
+	--color-gray-950: #161d2b;
+	--seal: #d9a441;
+	--seal-ink: #241a05;
+	--tint: #7f9fd6;
+	--footer-text: var(--color-gray-500);
+}
+
 :root[data-theme="light"] {
 	color-scheme: light;
+	--seal: #a26e10;
+	--seal-ink: #fff;
+	--tint: #7d95bd;
 	--color-white: #131b2b;
 	--color-gray-100: #192437;
 	--color-gray-200: #22314a;
@@ -37,7 +59,11 @@
 }
 
 :root[data-theme="terminal"] {
+	--seal: #74ff98;
+	--seal-ink: #001405;
+	--tint: #2f6b3d;
 	--default-font-family: var(--font-mono);
+	--font-display: var(--font-mono);
 	--radius-md: 2px;
 	--radius-lg: 2px;
 	--radius-xl: 2px;
@@ -63,6 +89,10 @@
 }
 
 :root[data-theme="high-contrast"] {
+	--color-white: #fff;
+	--seal: #ffff60;
+	--seal-ink: #000;
+	--tint: transparent;
 	--color-gray-100: #fff;
 	--color-gray-200: #fff;
 	--color-gray-300: #fff;
@@ -90,6 +120,9 @@
 }
 
 :root[data-theme="dracula"] {
+	--seal: #f1fa8c;
+	--seal-ink: #21222c;
+	--tint: #6272a4;
 	--color-white: #f8f8f2;
 	--color-gray-100: #f8f8f2;
 	--color-gray-200: #eeeef7;

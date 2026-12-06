@@ -1,0 +1,13 @@
+{# Included by confirm.html and view.html only: the browser morphs the envelope, heading, and window between the two pages. #}
+<style>
+    @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+        [data-view-transition] > .psst-envelope { view-transition-name: whisper-envelope; }
+        [data-view-transition] h1 { view-transition-name: whisper-heading; }
+        [data-view-transition] .psst-sealed-window { view-transition-name: whisper-window; }
+        ::view-transition-group(*) {
+            animation-duration: 0.45s;
+            animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    }
+</style>

@@ -5,14 +5,14 @@
 
 {% block content %}
 <div class="space-y-8">
-    <header class="flex flex-wrap items-end justify-between gap-4">
+    <header class="flex flex-wrap items-end justify-between gap-4" data-settle>
         <div>
-            <h1 class="text-3xl font-bold text-white">{% trans "Whisper statistics" %}</h1>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white">{% trans "Whisper statistics" %}</h1>
             <p class="mt-2 text-sm text-gray-400">{% trans "Anonymous totals · Hourly UTC aggregates · 365-day retention" %}</p>
         </div>
         <form method="get" class="flex items-center gap-3">
-            <label for="stats-range" class="text-sm text-gray-400">{% trans "Time range" %}</label>
-            <select id="stats-range" name="range" onchange="this.form.submit()" class="bg-gray-800 border border-gray-700 text-white text-sm rounded-lg px-3 py-2 focus:ring-2 focus:ring-brand-500">
+            <label for="stats-range" class="psst-label !mb-0">{% trans "Time range" %}</label>
+            <select id="stats-range" name="range" onchange="this.form.submit()" class="psst-field !w-auto">
                 <option value="1d" {% if preset == '1d' %}selected{% endif %}>{% trans "1 day" %}</option>
                 <option value="1w" {% if preset == '1w' %}selected{% endif %}>{% trans "1 week" %}</option>
                 <option value="1m" {% if preset == '1m' %}selected{% endif %}>{% trans "1 month" %}</option>
@@ -24,34 +24,47 @@
         </form>
     </header>
 
-    <p class="text-xs text-gray-500 break-words">{{ start|date:"Y-m-d H:i" }} &ndash; {{ end|date:"Y-m-d H:i" }} UTC</p>
+    <p class="text-xs tabular-nums text-gray-400 break-words">{{ start|date:"Y-m-d H:i" }} &ndash; {{ end|date:"Y-m-d H:i" }} UTC</p>
 
-    <dl class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 border-y border-gray-800 py-6">
-        <div class="min-w-0"><dt class="text-sm text-gray-400">{% trans "Whispers submitted" %}</dt><dd class="mt-2 text-2xl font-semibold text-brand-300 tabular-nums break-all">{{ total }}</dd></div>
-        <div class="min-w-0"><dt class="text-sm text-gray-400">{% trans "Sends" %}</dt><dd class="mt-2 text-2xl font-semibold text-white tabular-nums break-all">{{ sends }}</dd></div>
-        <div class="min-w-0"><dt class="text-sm text-gray-400">{% trans "Receives" %}</dt><dd class="mt-2 text-2xl font-semibold text-white tabular-nums break-all">{{ receives }}</dd></div>
-        <div class="min-w-0"><dt class="text-sm text-gray-400">{% trans "Successful reveals" %}</dt><dd class="mt-2 text-2xl font-semibold text-white tabular-nums break-all">{{ reveals }}</dd></div>
+    <dl class="psst-envelope psst-envelope-pad grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6" data-settle>
+        <div class="min-w-0"><dt class="psst-label">{% trans "Whispers submitted" %}</dt><dd class="font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-white tabular-nums break-all">{{ total }}</dd></div>
+        <div class="min-w-0"><dt class="psst-label">{% trans "Sends" %}</dt><dd class="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-gray-200 tabular-nums break-all">{{ sends }}</dd></div>
+        <div class="min-w-0"><dt class="psst-label">{% trans "Receives" %}</dt><dd class="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-gray-200 tabular-nums break-all">{{ receives }}</dd></div>
+        <div class="min-w-0"><dt class="psst-label">{% trans "Successful reveals" %}</dt><dd class="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-gray-200 tabular-nums break-all">{{ reveals }}</dd></div>
     </dl>
 
     <section class="space-y-4" aria-labelledby="trend-heading">
         <div class="flex flex-wrap justify-between items-baseline gap-2">
-            <h2 id="trend-heading" class="text-lg font-semibold text-white">{% trans "Submission trend" %}</h2>
+            <h2 id="trend-heading" class="text-xl font-semibold text-white">{% trans "Submission trend" %}</h2>
             <span class="text-xs text-gray-400">{% if weekly_trend %}{% trans "Weekly totals" %}{% else %}{% trans "Daily totals" %}{% endif %}</span>
         </div>
         {% if total %}
-        <div class="flex items-end gap-1 h-40 border-b border-gray-700" aria-hidden="true">
-            {% for item in trend %}
-            <div class="flex-1 min-w-0 h-full flex items-end">
-                <div class="w-full bg-brand-500 rounded-t-sm" style="height: {{ item.height|unlocalize }}%" title="{{ item.start|date:'Y-m-d' }} – {{ item.end|date:'Y-m-d' }}: {{ item.count }}"></div>
+        <div class="psst-envelope psst-envelope-open p-4 sm:p-5" aria-hidden="true">
+            <div class="relative h-48 pl-8">
+                <div class="absolute inset-y-0 left-0 flex flex-col justify-between text-[11px] tabular-nums text-gray-400">
+                    <span>{{ trend_peak }}</span><span>0</span>
+                </div>
+                <div class="absolute inset-y-0 left-8 right-0 flex flex-col justify-between">
+                    <span class="border-t border-dashed border-gray-700"></span>
+                    <span class="border-t border-dashed border-gray-700/60"></span>
+                    <span class="border-t border-gray-600"></span>
+                </div>
+                <div class="relative flex h-full items-end gap-[3px]">
+                    {% for item in trend %}
+                    <div class="group/bar relative flex h-full min-w-0 flex-1 items-end">
+                        <div class="w-full rounded-t-[3px] bg-brand-500/80 transition-colors group-hover/bar:bg-brand-400" style="height: {{ item.height|unlocalize }}%"></div>
+                        <span class="pointer-events-none invisible absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-md border border-gray-600 bg-gray-800 px-2 py-1 text-xs tabular-nums text-gray-100 shadow-lg group-hover/bar:visible">{{ item.start|date:'M j' }}{% if item.end != item.start %} – {{ item.end|date:'M j' }}{% endif %} · {{ item.count }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
             </div>
-            {% endfor %}
         </div>
-        <div class="flex justify-between text-xs text-gray-500" aria-hidden="true"><span>{{ start|date:"M j, Y" }}</span><span>{{ end|date:"M j, Y" }}</span></div>
+        <div class="flex justify-between pl-8 text-xs text-gray-400" aria-hidden="true"><span>{{ start|date:"M j, Y" }}</span><span>{{ end|date:"M j, Y" }}</span></div>
         {% else %}
-        <div class="border-y border-gray-800 py-10 text-center text-sm text-gray-400">{% trans "No whispers submitted in this period." %}</div>
+        <div class="psst-empty">{% trans "No whispers submitted in this period." %}</div>
         {% endif %}
         <details class="text-sm">
-            <summary class="cursor-pointer text-brand-400 hover:text-brand-300">{% trans "Daily totals" %}</summary>
+            <summary class="cursor-pointer psst-link">{% trans "Daily totals" %}</summary>
             <div class="max-h-64 overflow-auto mt-3 pr-4">
                 <table class="w-full text-left text-gray-300">
                     <caption class="sr-only">{% trans "Daily submissions in UTC; first and last days may be partial." %}</caption>
@@ -63,32 +76,32 @@
     </section>
 
     <dl class="grid sm:grid-cols-2 gap-6 border-y border-gray-800 py-6">
-        <div><dt class="text-sm text-gray-400">{% trans "Daily average" %}</dt><dd class="mt-2 text-xl font-semibold text-white">{{ average|floatformat:1 }}</dd></div>
-        <div><dt class="text-sm text-gray-400">{% trans "Burn-after-read share" %}</dt><dd class="mt-2 text-xl font-semibold text-amber-300">{{ burn_share|floatformat:1 }}%</dd></div>
-        <div><dt class="text-sm text-gray-400">{% trans "Busiest weekday" %}</dt><dd class="mt-2 text-base text-white">{% for name in busiest_weekdays %}{{ name }}{% if not forloop.last %}, {% endif %}{% empty %}{% trans "No submissions" %}{% endfor %}</dd></div>
-        <div><dt class="text-sm text-gray-400">{% trans "Busiest day" %}</dt><dd class="mt-2 text-base text-white max-h-24 overflow-auto">{% for day in busiest_days %}{{ day|date:"Y-m-d" }}{% if not forloop.last %}, {% endif %}{% empty %}{% trans "No submissions" %}{% endfor %}</dd></div>
+        <div><dt class="psst-label">{% trans "Daily average" %}</dt><dd class="text-xl font-semibold text-white tabular-nums">{{ average|floatformat:1 }}</dd></div>
+        <div><dt class="psst-label">{% trans "Burn-after-read share" %}</dt><dd class="text-xl font-semibold text-white tabular-nums">{{ burn_share|floatformat:1 }}%</dd></div>
+        <div><dt class="psst-label">{% trans "Busiest weekday" %}</dt><dd class="text-base text-white">{% for name in busiest_weekdays %}{{ name }}{% if not forloop.last %}, {% endif %}{% empty %}{% trans "No submissions" %}{% endfor %}</dd></div>
+        <div><dt class="psst-label">{% trans "Busiest day" %}</dt><dd class="text-base text-white max-h-24 overflow-auto">{% for day in busiest_days %}{{ day|date:"Y-m-d" }}{% if not forloop.last %}, {% endif %}{% empty %}{% trans "No submissions" %}{% endfor %}</dd></div>
     </dl>
 
     <div class="grid md:grid-cols-2 gap-8">
         <section class="space-y-4" aria-labelledby="weekday-heading">
-            <h2 id="weekday-heading" class="text-lg font-semibold text-white">{% trans "Submissions by weekday" %}</h2>
+            <h2 id="weekday-heading" class="text-xl font-semibold text-white">{% trans "Submissions by weekday" %}</h2>
             <dl class="space-y-3">
                 {% for item in weekdays %}
-                <div><div class="flex justify-between gap-3 text-sm"><dt class="text-gray-400">{{ item.name }}</dt><dd class="text-gray-200 tabular-nums">{{ item.count }}</dd></div><div class="h-1.5 mt-1.5 bg-gray-800 rounded" aria-hidden="true"><div class="h-full bg-brand-500 rounded" style="width: {{ item.width|unlocalize }}%"></div></div></div>
+                <div><div class="flex justify-between gap-3 text-sm"><dt class="text-gray-400">{{ item.name }}</dt><dd class="text-gray-200 tabular-nums">{{ item.count }}</dd></div><div class="h-1.5 mt-1.5 bg-gray-800 rounded-full" aria-hidden="true"><div class="h-full bg-brand-500 rounded-full" style="width: {{ item.width|unlocalize }}%"></div></div></div>
                 {% endfor %}
             </dl>
         </section>
         <section class="space-y-4" aria-labelledby="expiry-heading">
-            <h2 id="expiry-heading" class="text-lg font-semibold text-white">{% trans "Expiry choices" %}</h2>
+            <h2 id="expiry-heading" class="text-xl font-semibold text-white">{% trans "Expiry choices" %}</h2>
             <dl class="space-y-3">
                 {% for item in expiry_choices %}
-                <div><div class="flex justify-between gap-3 text-sm"><dt class="text-gray-400">{{ item.name }}</dt><dd class="text-gray-200 tabular-nums">{{ item.count }}</dd></div><div class="h-1.5 mt-1.5 bg-gray-800 rounded" aria-hidden="true"><div class="h-full bg-amber-400 rounded" style="width: {{ item.width|unlocalize }}%"></div></div></div>
+                <div><div class="flex justify-between gap-3 text-sm"><dt class="text-gray-400">{{ item.name }}</dt><dd class="text-gray-200 tabular-nums">{{ item.count }}</dd></div><div class="h-1.5 mt-1.5 bg-gray-800 rounded-full" aria-hidden="true"><div class="h-full bg-gray-400 rounded-full" style="width: {{ item.width|unlocalize }}%"></div></div></div>
                 {% endfor %}
             </dl>
         </section>
     </div>
 
-    <footer class="border-t border-gray-800 pt-5 text-xs text-gray-500 space-y-2">
+    <footer class="border-t border-gray-800 pt-5 text-xs text-gray-400 space-y-2">
         <p>{% trans "No whisper identifiers, content, IP addresses, or personal data are stored in statistics." %}</p>
         <p>{% trans "Receives count completed submissions, not pending requests. Reveals count ciphertext deliveries, not unique readers or confirmed decryptions." %}</p>
         <p>{% trans "The current hour and boundary days may be partial. Live totals can reveal aggregate activity on quiet instances." %}</p>

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 20:49+0000\n"
+"POT-Creation-Date: 2026-12-06 22:04+0000\n"
 "PO-Revision-Date: 2026-10-09 07:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
@@ -17,68 +17,72 @@ msgstr ""
 msgid "Page Not Found"
 msgstr "Stránka nenalezena"
 
-#: templates/404.html:9
+#: templates/404.html:11
 msgid "Page not found"
 msgstr "Stránka nenalezena"
 
-#: templates/404.html:10
+#: templates/404.html:12
 msgid "The page you're looking for doesn't exist or may have been removed."
 msgstr "Hledaná stránka neexistuje nebo byla odstraněna."
 
-#: templates/404.html:12
+#: templates/404.html:14
 msgid "Go to homepage"
 msgstr "Přejít na úvodní stránku"
 
-#: templates/base/layout.html:17
-msgid "Zero-knowledge secret sharing"
-msgstr "Sdílení tajemství bez znalosti obsahu"
+#: templates/base/layout.html:20
+msgid "Menu"
+msgstr "Nabídka"
 
-#: templates/base/layout.html:32 templates/whispers/about.html:4
+#: templates/base/layout.html:30
+msgid "Language"
+msgstr "Jazyk"
+
+#: templates/base/layout.html:37 templates/whispers/about.html:4
 msgid "About"
 msgstr "O projektu"
 
-#: templates/base/layout.html:35 templates/whispers/stats.html:4
+#: templates/base/layout.html:40 templates/whispers/stats.html:4
 msgid "Statistics"
 msgstr "Statistiky"
 
-#: templates/base/layout.html:56 templates/whispers/api_tokens.html:4
+#: templates/base/layout.html:63 templates/whispers/api_tokens.html:4
 #: templates/whispers/api_tokens.html:9
 msgid "API tokens"
 msgstr "API tokeny"
 
-#: templates/base/layout.html:63
+#: templates/base/layout.html:70
 msgid "Sign out"
 msgstr "Odhlásit se"
 
-#: templates/base/layout.html:82
+#: templates/base/layout.html:89
 msgid "Psst! Don't tell anyone."
 msgstr "Psst! Nikomu to neříkejte."
 
-#: templates/base/layout.html:88
+#: templates/base/layout.html:94
 msgid "GitHub repository"
 msgstr "Repozitář na GitHubu"
 
-#: templates/base/theme_selector.html:3
+#: templates/base/theme_selector.html:4 templates/base/theme_selector.html:7
 msgid "Theme"
 msgstr "Motiv"
 
-#: templates/base/theme_selector.html:5
+#: templates/base/theme_selector.html:8
 msgid "Dark"
 msgstr "Tmavý"
 
-#: templates/base/theme_selector.html:6
+#: templates/base/theme_selector.html:9
 msgid "Light"
 msgstr "Světlý"
 
-#: templates/base/theme_selector.html:7
+#: templates/base/theme_selector.html:10
 msgid "Terminal"
 msgstr "Terminál"
 
-#: templates/base/theme_selector.html:8
+#: templates/base/theme_selector.html:11
 msgid "High contrast"
 msgstr "Vysoký kontrast"
 
-#: templates/base/theme_selector.html:9
+#: templates/base/theme_selector.html:12
 msgid "Dracula"
 msgstr "Dracula"
 
@@ -729,19 +733,25 @@ msgstr "Nikdy nepoužito"
 msgid "Revoke"
 msgstr "Odvolat"
 
-#: templates/whispers/api_tokens.html:42
+#: templates/whispers/api_tokens.html:43
 msgid "You have no active API tokens."
 msgstr "Nemáte žádné aktivní API tokeny."
+
+#: templates/whispers/api_tokens.html:44
+msgid "Run <code>psst login</code> in the command-line tool to create one."
+msgstr ""
+"Jeden vytvoříte spuštěním <code>psst login</code> v nástroji příkazového "
+"řádku."
 
 #: templates/whispers/burned.html:4
 msgid "Whisper Burned"
 msgstr "Whisper smazán"
 
-#: templates/whispers/burned.html:9
+#: templates/whispers/burned.html:11
 msgid "This whisper has been burned"
 msgstr "Tento whisper byl smazán"
 
-#: templates/whispers/burned.html:10
+#: templates/whispers/burned.html:12
 msgid ""
 "This was a burn-after-reading whisper and has already been viewed. It no "
 "longer exists."
@@ -749,7 +759,7 @@ msgstr ""
 "Tento whisper byl určen ke smazání po přečtení a již byl zobrazen. Už "
 "neexistuje."
 
-#: templates/whispers/burned.html:12 templates/whispers/expired.html:12
+#: templates/whispers/burned.html:15 templates/whispers/expired.html:15
 msgid "Create a new whisper"
 msgstr "Vytvořit nový whisper"
 
@@ -812,12 +822,12 @@ msgstr "Zamítnout"
 msgid "Approve"
 msgstr "Schválit"
 
-#: templates/whispers/cli_code.html:4 templates/whispers/cli_code.html:9
-#: templates/whispers/cli_code.html:11
+#: templates/whispers/cli_code.html:4 templates/whispers/cli_code.html:11
+#: templates/whispers/cli_code.html:13
 msgid "Sign-in code"
 msgstr "Přihlašovací kód"
 
-#: templates/whispers/cli_code.html:10
+#: templates/whispers/cli_code.html:12
 msgid ""
 "Paste this code into the program that started the sign-in. It works once and "
 "expires in 5 minutes."
@@ -825,7 +835,7 @@ msgstr ""
 "Vložte tento kód do programu, který přihlášení spustil. Funguje jednou a "
 "vyprší za 5 minut."
 
-#: templates/whispers/cli_code.html:13
+#: templates/whispers/cli_code.html:15
 #, python-format
 msgid ""
 "Check that the program shows the state <code class=\"text-"
@@ -834,15 +844,15 @@ msgstr ""
 "Ověřte, že program zobrazuje stav <code class=\"text-gray-300\">%(state)s</"
 "code>."
 
-#: templates/whispers/cli_code.html:14
+#: templates/whispers/cli_code.html:16
 msgid "Never share this code with anyone."
 msgstr "Tento kód nikdy nikomu nesdělujte."
 
-#: templates/whispers/cli_error.html:4 templates/whispers/cli_error.html:9
+#: templates/whispers/cli_error.html:4 templates/whispers/cli_error.html:11
 msgid "Sign-in not completed"
 msgstr "Přihlášení nebylo dokončeno"
 
-#: templates/whispers/cli_error.html:11
+#: templates/whispers/cli_error.html:13
 msgid "Return to the program and start the sign-in again."
 msgstr "Vraťte se do programu a spusťte přihlášení znovu."
 
@@ -850,57 +860,91 @@ msgstr "Vraťte se do programu a spusťte přihlášení znovu."
 msgid "Reveal Whisper"
 msgstr "Zobrazit whisper"
 
-#: templates/whispers/confirm.html:10
-msgid "Burn-after-reading whisper"
-msgstr "Whisper se smazáním po přečtení"
+#: templates/whispers/confirm.html:12
+msgid "Your requested whisper has arrived"
+msgstr "Vámi vyžádaný whisper dorazil"
 
-#: templates/whispers/confirm.html:11
-msgid ""
-"This whisper will be permanently destroyed after you view it. Click below "
-"when you are ready."
-msgstr ""
-"Tento whisper bude po zobrazení trvale smazán. Až budete připraveni, "
-"klikněte níže."
-
-#: templates/whispers/confirm.html:14 templates/whispers/confirm.html:18
-#: templates/whispers/view.html:4
-msgid "View Whisper"
-msgstr "Zobrazit whisper"
+#: templates/whispers/confirm.html:12
+msgid "A whisper is waiting for you"
+msgstr "Čeká na vás whisper"
 
 #: templates/whispers/confirm.html:15
-#, python-format
 msgid ""
-"This whisper can be viewed up to %(n)s times in total before it is "
-"destroyed. Click below to reveal it."
+"It opens once. Revealing it destroys it, so copy what you need before you "
+"leave the page."
 msgstr ""
-"Tento whisper lze před smazáním zobrazit celkem až %(n)s×. Kliknutím níže "
-"jej zobrazíte."
+"Lze jej otevřít jen jednou. Zobrazením se zničí, proto si zkopírujte, co "
+"potřebujete, než stránku opustíte."
+
+#: templates/whispers/confirm.html:17
+#, python-format
+msgid "It can be opened %(left)s more time, then it is destroyed."
+msgid_plural "It can be opened %(left)s more times, then it is destroyed."
+msgstr[0] "Lze jej otevřít ještě %(left)s krát, poté bude zničen."
+msgstr[1] "Lze jej otevřít ještě %(left)s krát, poté bude zničen."
+msgstr[2] "Lze jej otevřít ještě %(left)s krát, poté bude zničen."
 
 #: templates/whispers/confirm.html:19
-msgid "Click below to decrypt and view this whisper."
-msgstr "Kliknutím níže tento whisper dešifrujete a zobrazíte."
+msgid "It can be opened as often as needed until it expires."
+msgstr "Lze jej otevírat libovolně často, dokud nevyprší jeho platnost."
 
-#: templates/whispers/confirm.html:27
+#: templates/whispers/confirm.html:23
+msgid "Decrypted in your browser. The server cannot read it."
+msgstr "Dešifruje se ve vašem prohlížeči. Server jej nemůže přečíst."
+
+#: templates/whispers/confirm.html:28
+msgid "Expires in"
+msgstr "Vyprší za"
+
+#: templates/whispers/confirm.html:33
+msgid "Views"
+msgstr "Zobrazení"
+
+#: templates/whispers/confirm.html:34
+#, python-format
+msgid "%(left)s of %(total)s left"
+msgstr "Zbývá %(left)s z %(total)s"
+
+#: templates/whispers/confirm.html:34 templates/whispers/create.html:143
+msgid "Unlimited (time-based only)"
+msgstr "Neomezeně (pouze podle času)"
+
+#: templates/whispers/confirm.html:38 templates/whispers/create.html:162
+#: templates/whispers/create.html:407 templates/whispers/login.html:45
+#: templates/whispers/view.html:31
+msgid "Password"
+msgstr "Heslo"
+
+#: templates/whispers/confirm.html:39 whispers/deployment.py:76
+msgid "Required"
+msgstr "Vyžadováno"
+
+#: templates/whispers/confirm.html:52
 msgid "Reveal whisper"
 msgstr "Zobrazit whisper"
 
-#: templates/whispers/confirm.html:35 templates/whispers/view.html:358
+#: templates/whispers/confirm.html:55 templates/whispers/create.html:142
+#: templates/whispers/create.html:297
+msgid "1 view (burn)"
+msgstr "1 zobrazení (smazání)"
+
+#: templates/whispers/confirm.html:64 templates/whispers/view.html:357
 msgid "No decryption key found in URL. The link may be incomplete."
 msgstr "V URL nebyl nalezen dešifrovací klíč. Odkaz může být neúplný."
 
-#: templates/whispers/confirm.html:36 templates/whispers/view.html:348
+#: templates/whispers/confirm.html:65 templates/whispers/view.html:346
 msgid "This link uses an unsupported format version. Ask for a new link."
 msgstr "Odkaz používá nepodporovanou verzi formátu. Požádejte o nový odkaz."
 
-#: templates/whispers/confirm.html:37 templates/whispers/forbidden.html:10
-#: whispers/views.py:613
+#: templates/whispers/confirm.html:66 templates/whispers/forbidden.html:12
+#: whispers/views.py:574
 msgid ""
 "The reveal authorization is missing or invalid. Use the complete view link."
 msgstr ""
 "Oprávnění k odhalení chybí nebo je neplatné. Použijte úplný odkaz pro "
 "zobrazení."
 
-#: templates/whispers/confirm.html:38
+#: templates/whispers/confirm.html:67
 msgid "Loading…"
 msgstr "Načítání…"
 
@@ -908,7 +952,7 @@ msgstr "Načítání…"
 msgid "New Whisper"
 msgstr "Nový whisper"
 
-#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:134
+#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:128
 msgid "Share a whisper"
 msgstr "Sdílet whisper"
 
@@ -920,68 +964,68 @@ msgstr ""
 "Váš obsah se zašifruje v prohlížeči ještě před odesláním na náš server. "
 "Nešifrovaný obsah nikdy nevidíme."
 
-#: templates/whispers/create.html:17
+#: templates/whispers/create.html:19
 msgid "Send"
 msgstr "Odeslat"
 
-#: templates/whispers/create.html:21
+#: templates/whispers/create.html:22
 msgid "Receive"
 msgstr "Přijmout"
 
-#: templates/whispers/create.html:30 templates/whispers/submit.html:18
+#: templates/whispers/create.html:28 templates/whispers/submit.html:18
 msgid "Text"
 msgstr "Text"
 
-#: templates/whispers/create.html:34 templates/whispers/submit.html:22
+#: templates/whispers/create.html:31 templates/whispers/submit.html:21
 msgid "File"
 msgstr "Soubor"
 
-#: templates/whispers/create.html:41 templates/whispers/submit.html:28
-msgid "Whisper content"
-msgstr "Obsah whisperu"
-
-#: templates/whispers/create.html:46
+#: templates/whispers/create.html:36 templates/whispers/create.html:39
 msgid "Generate secret"
 msgstr "Vygenerovat tajemství"
 
-#: templates/whispers/create.html:49
+#: templates/whispers/create.html:42
 msgid "Secret generator options"
 msgstr "Možnosti generátoru tajemství"
 
-#: templates/whispers/create.html:59
+#: templates/whispers/create.html:51 templates/whispers/submit.html:27
+msgid "Whisper content"
+msgstr "Obsah whisperu"
+
+#: templates/whispers/create.html:56
 msgid "Type your whisper here…"
 msgstr "Zadejte svůj whisper…"
 
-#: templates/whispers/create.html:64 templates/whispers/submit.html:38
+#: templates/whispers/create.html:61 templates/whispers/submit.html:37
 msgid "Whisper files"
 msgstr "Soubory whisperu"
 
-#: templates/whispers/create.html:71 templates/whispers/submit.html:45
+#: templates/whispers/create.html:68 templates/whispers/submit.html:44
 msgid "Click to select files or drag & drop"
 msgstr "Kliknutím vyberte soubory nebo je sem přetáhněte"
 
-#: templates/whispers/create.html:72 templates/whispers/submit.html:46
+#: templates/whispers/create.html:69 templates/whispers/submit.html:45
 msgid "Any file type supported."
 msgstr "Podporovány jsou všechny typy souborů."
 
-#: templates/whispers/create.html:72 templates/whispers/submit.html:46
+#: templates/whispers/create.html:69 templates/whispers/submit.html:45
 #, python-format
 msgid "Max total upload size: %(max_size)s"
 msgstr "Maximální celková velikost nahrávaných souborů: %(max_size)s"
 
-#: templates/whispers/create.html:74 templates/whispers/submit.html:48
+#: templates/whispers/create.html:71 templates/whispers/submit.html:47
 msgid "Click to add more files…"
 msgstr "Kliknutím přidejte další soubory…"
 
-#: templates/whispers/create.html:83
+#: templates/whispers/create.html:80
 msgid "Receive mode"
 msgstr "Režim přijímání"
 
-#: templates/whispers/create.html:83
+#: templates/whispers/create.html:80
 msgid "create a request for someone to send you a whisper."
 msgstr "vytvořte žádost, aby vám někdo poslal whisper."
 
-#: templates/whispers/create.html:84
+#: templates/whispers/create.html:81
 msgid ""
 "You'll get two links: a <strong>submit link</strong> to share with the "
 "sender, and a <strong>view link</strong> for you to retrieve the whisper "
@@ -991,25 +1035,25 @@ msgstr ""
 "odesílatelem, a <strong>odkaz pro zobrazení</strong>, pomocí kterého si "
 "whisper po odeslání přečtete."
 
-#: templates/whispers/create.html:93
+#: templates/whispers/create.html:90
 msgid "Label"
 msgstr "Štítek"
 
-#: templates/whispers/create.html:94 templates/whispers/create.html:165
-#: templates/whispers/create.html:212 templates/whispers/create.html:269
-#: templates/whispers/rich_editor.html:49
+#: templates/whispers/create.html:91 templates/whispers/create.html:163
+#: templates/whispers/create.html:213 templates/whispers/create.html:266
+#: templates/whispers/rich_editor.html:53
 msgid "optional"
 msgstr "volitelné"
 
-#: templates/whispers/create.html:98
+#: templates/whispers/create.html:95
 msgid "e.g. AWS credentials from Bob"
 msgstr "např. přihlašovací údaje AWS od Boba"
 
-#: templates/whispers/create.html:99
+#: templates/whispers/create.html:96
 msgid "Only stored in this browser to help you recognize the request."
 msgstr "Ukládá se pouze v tomto prohlížeči, abyste žádost snadno poznali."
 
-#: templates/whispers/create.html:100 templates/whispers/create.html:349
+#: templates/whispers/create.html:97 templates/whispers/create.html:373
 msgid "Manage saved receive requests"
 msgstr "Spravovat uložené žádosti o přijetí"
 
@@ -1017,29 +1061,26 @@ msgstr "Spravovat uložené žádosti o přijetí"
 msgid "Expires after"
 msgstr "Platnost vyprší za"
 
-#: templates/whispers/create.html:112
-msgid "5 Minutes"
-msgstr "5 minut"
-
-#: templates/whispers/create.html:113
-msgid "1 Hour"
-msgstr "1 hodinu"
-
-#: templates/whispers/create.html:114
+#: templates/whispers/create.html:110 templates/whispers/create.html:114
+#: templates/whispers/create.html:118
 msgid "1 Day"
 msgstr "1 den"
 
-#: templates/whispers/create.html:115
+#: templates/whispers/create.html:116
+msgid "5 Minutes"
+msgstr "5 minut"
+
+#: templates/whispers/create.html:117
+msgid "1 Hour"
+msgstr "1 hodinu"
+
+#: templates/whispers/create.html:119
 msgid "1 Week"
 msgstr "1 týden"
 
-#: templates/whispers/create.html:116
+#: templates/whispers/create.html:120
 msgid "1 Month"
 msgstr "1 měsíc"
-
-#: templates/whispers/create.html:123
-msgid "Destroy after"
-msgstr "Smazat po"
 
 #: templates/whispers/create.html:127
 msgid ""
@@ -1051,68 +1092,35 @@ msgstr ""
 "odhalit únik odkazu: neočekávané smazání znamená, že byl zobrazen vícekrát, "
 "než jste čekali."
 
-#: templates/whispers/create.html:134
-msgid "1 view (burn)"
-msgstr "1 zobrazení (smazání)"
+#: templates/whispers/create.html:130
+msgid "Destroy after"
+msgstr "Smazat po"
 
 #: templates/whispers/create.html:135
-msgid "3 views"
-msgstr "3 zobrazeních"
-
-#: templates/whispers/create.html:136
-msgid "5 views"
-msgstr "5 zobrazeních"
-
-#: templates/whispers/create.html:137
-msgid "10 views"
-msgstr "10 zobrazeních"
-
-#: templates/whispers/create.html:138
-msgid "Custom…"
-msgstr "Vlastní…"
-
-#: templates/whispers/create.html:139
-msgid "Unlimited (time-based only)"
-msgstr "Neomezeně (pouze podle času)"
-
-#: templates/whispers/create.html:143
 msgid "Number of views (1–100)"
 msgstr "Počet zobrazení (1–100)"
 
-#: templates/whispers/create.html:149
-msgid "Encrypt & Share"
-msgstr "Zašifrovat a sdílet"
-
-#: templates/whispers/create.html:152
-msgid "Create Request"
-msgstr "Vytvořit žádost"
-
-#: templates/whispers/create.html:159
+#: templates/whispers/create.html:157 templates/whispers/create.html:278
 msgid "Advanced Options"
 msgstr "Pokročilé možnosti"
 
-#: templates/whispers/create.html:164 templates/whispers/create.html:379
-#: templates/whispers/login.html:40
-msgid "Password"
-msgstr "Heslo"
-
-#: templates/whispers/create.html:170
+#: templates/whispers/create.html:168
 msgid "Use own password"
 msgstr "Použít vlastní heslo"
 
-#: templates/whispers/create.html:172
+#: templates/whispers/create.html:170
 msgid "Show password"
 msgstr "Zobrazit heslo"
 
-#: templates/whispers/create.html:172
+#: templates/whispers/create.html:170
 msgid "Hide password"
 msgstr "Skrýt heslo"
 
-#: templates/whispers/create.html:178
+#: templates/whispers/create.html:176
 msgid "Generate"
 msgstr "Vygenerovat"
 
-#: templates/whispers/create.html:181
+#: templates/whispers/create.html:179
 msgid ""
 "Use your own password for encryption instead of the randomly generated one "
 "in the url fragment. The recipient will need this password in addition to "
@@ -1122,40 +1130,40 @@ msgstr ""
 "fragmentu URL. Příjemce bude k dešifrování whisperu potřebovat kromě odkazu "
 "i toto heslo."
 
-#: templates/whispers/create.html:183
+#: templates/whispers/create.html:182
 msgid "Password requirements"
 msgstr "Požadavky na heslo"
 
-#: templates/whispers/create.html:187
+#: templates/whispers/create.html:188
 msgid "At least 14 characters"
 msgstr "Alespoň 14 znaků"
 
-#: templates/whispers/create.html:191
+#: templates/whispers/create.html:192
 msgid "At least one uppercase letter (A–Z)"
 msgstr "Alespoň jedno velké písmeno (A–Z)"
 
-#: templates/whispers/create.html:195
+#: templates/whispers/create.html:196
 msgid "At least one lowercase letter (a–z)"
 msgstr "Alespoň jedno malé písmeno (a–z)"
 
-#: templates/whispers/create.html:199
+#: templates/whispers/create.html:200
 msgid "At least one digit (0–9)"
 msgstr "Alespoň jedna číslice (0–9)"
 
-#: templates/whispers/create.html:203
+#: templates/whispers/create.html:204
 #, python-format
 msgid "At least one special character (e.g. !@#$%%&*)"
 msgstr "Alespoň jeden speciální znak (např. !@#$%%&*)"
 
-#: templates/whispers/create.html:211
+#: templates/whispers/create.html:212
 msgid "Restrict by IP"
 msgstr "Omezit podle IP adresy"
 
-#: templates/whispers/create.html:216
+#: templates/whispers/create.html:217
 msgid "e.g. 203.0.113.5 or 10.0.0.0/24"
 msgstr "např. 203.0.113.5 nebo 10.0.0.0/24"
 
-#: templates/whispers/create.html:217
+#: templates/whispers/create.html:218
 msgid ""
 "Only this IP/CIDR will be able to <strong>view</strong> the whisper. A bare "
 "IP is treated as /32."
@@ -1163,7 +1171,7 @@ msgstr ""
 "Whisper bude možné <strong>zobrazit</strong> pouze z této IP adresy nebo "
 "rozsahu CIDR. Samostatná IP adresa se bere jako /32."
 
-#: templates/whispers/create.html:218
+#: templates/whispers/create.html:219
 msgid ""
 "Only this IP/CIDR will be able to <strong>submit</strong> a whisper. A bare "
 "IP is treated as /32."
@@ -1171,49 +1179,49 @@ msgstr ""
 "Whisper bude možné <strong>odeslat</strong> pouze z této IP adresy nebo "
 "rozsahu CIDR. Samostatná IP adresa se bere jako /32."
 
-#: templates/whispers/create.html:225
-msgid "Require authentication to view"
-msgstr "Vyžadovat přihlášení pro zobrazení"
-
-#: templates/whispers/create.html:229
+#: templates/whispers/create.html:224
 msgid "The person viewing this whisper must be signed in."
 msgstr "Osoba zobrazující tento whisper musí být přihlášena."
 
-#: templates/whispers/create.html:237
-msgid "Require authentication to submit"
-msgstr "Vyžadovat přihlášení pro odeslání"
+#: templates/whispers/create.html:228
+msgid "Require authentication to view"
+msgstr "Vyžadovat přihlášení pro zobrazení"
 
-#: templates/whispers/create.html:241
+#: templates/whispers/create.html:234
 msgid "The person submitting a whisper to this request must be signed in."
 msgstr "Osoba odesílající whisper v rámci této žádosti musí být přihlášena."
 
-#: templates/whispers/create.html:251 templates/whispers/receive_access.html:8
-#: whispers/views.py:954
+#: templates/whispers/create.html:238
+msgid "Require authentication to submit"
+msgstr "Vyžadovat přihlášení pro odeslání"
+
+#: templates/whispers/create.html:248 templates/whispers/receive_access.html:8
+#: whispers/views.py:884
 msgid "Restricted receive access is required."
 msgstr "Omezený přístup v režimu přijímání je vyžadován."
 
-#: templates/whispers/create.html:254 templates/whispers/receive_access.html:10
+#: templates/whispers/create.html:251 templates/whispers/receive_access.html:10
 msgid "Only me and approved readers"
 msgstr "Pouze já a schválení čtenáři"
 
-#: templates/whispers/create.html:257 templates/whispers/receive_access.html:13
+#: templates/whispers/create.html:254 templates/whispers/receive_access.html:13
 msgid "Additional readers (verified primary emails)"
 msgstr "Další čtenáři (ověřené hlavní e-mailové adresy)"
 
-#: templates/whispers/create.html:260 templates/whispers/create.html:273
+#: templates/whispers/create.html:257 templates/whispers/create.html:270
 #: templates/whispers/receive_access.html:16
 msgid "recipient@example.com"
 msgstr "prijemce@example.com"
 
-#: templates/whispers/create.html:267
+#: templates/whispers/create.html:264
 msgid "Notify recipient"
 msgstr "Upozornit příjemce"
 
-#: templates/whispers/create.html:268
+#: templates/whispers/create.html:265
 msgid "Notify me when submitted"
 msgstr "Upozornit mě po odeslání"
 
-#: templates/whispers/create.html:275
+#: templates/whispers/create.html:272
 msgid ""
 "The recipient will be emailed a notification that a whisper is waiting. "
 "<strong>The email will NOT contain the decryption key</strong> — you must "
@@ -1226,7 +1234,7 @@ msgstr ""
 "musíte sdílet zvlášť. <strong>Tuto možnost nedoporučujeme, protože příjemce "
 "pravděpodobně zmate více než přímé odeslání odkazu jiným způsobem</strong>"
 
-#: templates/whispers/create.html:276
+#: templates/whispers/create.html:273
 msgid ""
 "You will be emailed when someone submits a whisper to your request. "
 "<strong>The email will NOT contain the decryption key</strong> — use the "
@@ -1236,11 +1244,19 @@ msgstr ""
 "<strong>E-mail NEBUDE obsahovat dešifrovací klíč</strong> — použijte odkaz "
 "pro zobrazení, který jste si uložili při vytváření žádosti."
 
-#: templates/whispers/create.html:286
+#: templates/whispers/create.html:299
+msgid "Encrypt & Share"
+msgstr "Zašifrovat a sdílet"
+
+#: templates/whispers/create.html:302
+msgid "Create Request"
+msgstr "Vytvořit žádost"
+
+#: templates/whispers/create.html:311
 msgid "Whisper created!"
 msgstr "Whisper vytvořen!"
 
-#: templates/whispers/create.html:287
+#: templates/whispers/create.html:312
 msgid ""
 "Share this link. The decryption key is in the URL fragment and is "
 "<strong>never sent to the server</strong>."
@@ -1248,13 +1264,13 @@ msgstr ""
 "Sdílejte tento odkaz. Dešifrovací klíč je ve fragmentu URL a <strong>nikdy "
 "se neodesílá na server</strong>."
 
-#: templates/whispers/create.html:293 templates/whispers/create.html:323
-#: templates/whispers/create.html:334 templates/whispers/create.html:660
-#: templates/whispers/view.html:48 templates/whispers/view.html:66
+#: templates/whispers/create.html:317 templates/whispers/create.html:350
+#: templates/whispers/create.html:360 templates/whispers/create.html:692
+#: templates/whispers/view.html:51 templates/whispers/view.html:68
 msgid "Copy"
 msgstr "Kopírovat"
 
-#: templates/whispers/create.html:297
+#: templates/whispers/create.html:321
 msgid ""
 "This whisper is password-protected. The recipient will need the password to "
 "decrypt it."
@@ -1262,19 +1278,19 @@ msgstr ""
 "Tento whisper je chráněn heslem. Příjemce bude k jeho dešifrování potřebovat "
 "heslo."
 
-#: templates/whispers/create.html:300
+#: templates/whispers/create.html:327
 msgid "This whisper will be destroyed after being viewed once."
 msgstr "Tento whisper bude po jednom zobrazení smazán."
 
-#: templates/whispers/create.html:305 templates/whispers/create.html:355
+#: templates/whispers/create.html:332 templates/whispers/create.html:384
 msgid "Create another whisper"
 msgstr "Vytvořit další whisper"
 
-#: templates/whispers/create.html:312
+#: templates/whispers/create.html:340
 msgid "Request created!"
 msgstr "Žádost vytvořena!"
 
-#: templates/whispers/create.html:313
+#: templates/whispers/create.html:341
 msgid ""
 "Share the <strong>submit link</strong> with the person who should send you a "
 "whisper. Use the <strong>view link</strong> to retrieve it once they've "
@@ -1284,15 +1300,15 @@ msgstr ""
 "whisper. Po odeslání jej získáte pomocí <strong>odkazu pro zobrazení</"
 "strong>."
 
-#: templates/whispers/create.html:317
+#: templates/whispers/create.html:345
 msgid "Submit link — share this with the sender"
 msgstr "Odkaz pro odeslání — sdílejte jej s odesílatelem"
 
-#: templates/whispers/create.html:328
+#: templates/whispers/create.html:355
 msgid "View link — for you to retrieve the whisper"
 msgstr "Odkaz pro zobrazení — pro přečtení vašeho whisperu"
 
-#: templates/whispers/create.html:341
+#: templates/whispers/create.html:367
 msgid ""
 "This request is password-protected. You will need the password to open the "
 "view link. Do not share it with the sender."
@@ -1300,19 +1316,19 @@ msgstr ""
 "Tato žádost je chráněna heslem. K otevření odkazu pro zobrazení budete "
 "potřebovat heslo. Nesdílejte jej s odesílatelem."
 
-#: templates/whispers/create.html:344
-msgid "The whisper will be destroyed after you view it once."
-msgstr "Whisper bude smazán, jakmile jej jednou zobrazíte."
-
-#: templates/whispers/create.html:348
+#: templates/whispers/create.html:372
 msgid "Saved in this browser."
 msgstr "Uloženo v tomto prohlížeči."
 
-#: templates/whispers/create.html:369
+#: templates/whispers/create.html:379
+msgid "The whisper will be destroyed after you view it once."
+msgstr "Whisper bude smazán, jakmile jej jednou zobrazíte."
+
+#: templates/whispers/create.html:398
 msgid "Secret generator"
 msgstr "Generátor tajemství"
 
-#: templates/whispers/create.html:370
+#: templates/whispers/create.html:399
 msgid ""
 "Generated in your browser with a cryptographically secure random number "
 "generator. Nothing is sent to the server until you encrypt your whisper."
@@ -1320,127 +1336,127 @@ msgstr ""
 "Generováno ve vašem prohlížeči kryptograficky bezpečným generátorem "
 "náhodných čísel. Na server se nic neodešle, dokud svůj whisper nezašifrujete."
 
-#: templates/whispers/create.html:372 templates/whispers/rich_editor.html:37
+#: templates/whispers/create.html:401 templates/whispers/rich_editor.html:41
 msgid "Close"
 msgstr "Zavřít"
 
-#: templates/whispers/create.html:376
+#: templates/whispers/create.html:405
 msgid "Secret type"
 msgstr "Typ tajemství"
 
-#: templates/whispers/create.html:383
+#: templates/whispers/create.html:410
 msgid "Passphrase"
 msgstr "Heslová fráze"
 
-#: templates/whispers/create.html:389
+#: templates/whispers/create.html:416
 msgid "Preview"
 msgstr "Náhled"
 
-#: templates/whispers/create.html:391
+#: templates/whispers/create.html:418
 msgid "Regenerate"
 msgstr "Vygenerovat znovu"
 
-#: templates/whispers/create.html:401 templates/whispers/create.html:404
+#: templates/whispers/create.html:428 templates/whispers/create.html:431
 msgid "Length"
 msgstr "Délka"
 
-#: templates/whispers/create.html:413
+#: templates/whispers/create.html:440
 msgid "Uppercase letters (A–Z)"
 msgstr "Velká písmena (A–Z)"
 
-#: templates/whispers/create.html:416
+#: templates/whispers/create.html:443
 msgid "Minimum uppercase letters"
 msgstr "Minimální počet velkých písmen"
 
-#: templates/whispers/create.html:422
+#: templates/whispers/create.html:449
 msgid "Lowercase letters (a–z)"
 msgstr "Malá písmena (a–z)"
 
-#: templates/whispers/create.html:425
+#: templates/whispers/create.html:452
 msgid "Minimum lowercase letters"
 msgstr "Minimální počet malých písmen"
 
-#: templates/whispers/create.html:431
+#: templates/whispers/create.html:458
 msgid "Numbers (0–9)"
 msgstr "Číslice (0–9)"
 
-#: templates/whispers/create.html:434
+#: templates/whispers/create.html:461
 msgid "Minimum numbers"
 msgstr "Minimální počet číslic"
 
-#: templates/whispers/create.html:440
+#: templates/whispers/create.html:467
 msgid "Symbols (!#$&…)"
 msgstr "Symboly (!#$&…)"
 
-#: templates/whispers/create.html:443
+#: templates/whispers/create.html:470
 msgid "Minimum symbols"
 msgstr "Minimální počet symbolů"
 
-#: templates/whispers/create.html:446
+#: templates/whispers/create.html:473
 msgid "Numbers on the right set the minimum count of each type."
 msgstr "Čísla vpravo určují minimální počet znaků každého typu."
 
-#: templates/whispers/create.html:449
+#: templates/whispers/create.html:476
 msgid "Avoid ambiguous characters"
 msgstr "Vyhnout se zaměnitelným znakům"
 
-#: templates/whispers/create.html:457 templates/whispers/create.html:460
+#: templates/whispers/create.html:484 templates/whispers/create.html:487
 msgid "Number of words"
 msgstr "Počet slov"
 
-#: templates/whispers/create.html:466
+#: templates/whispers/create.html:493
 msgid "Separator"
 msgstr "Oddělovač"
 
-#: templates/whispers/create.html:469
+#: templates/whispers/create.html:496
 msgid "Hyphen"
 msgstr "Spojovník"
 
-#: templates/whispers/create.html:470
+#: templates/whispers/create.html:497
 msgid "Space"
 msgstr "Mezera"
 
-#: templates/whispers/create.html:471
+#: templates/whispers/create.html:498
 msgid "Period"
 msgstr "Tečka"
 
-#: templates/whispers/create.html:472
+#: templates/whispers/create.html:499
 msgid "Underscore"
 msgstr "Podtržítko"
 
-#: templates/whispers/create.html:473
+#: templates/whispers/create.html:500
 msgid "Comma"
 msgstr "Čárka"
 
-#: templates/whispers/create.html:474
+#: templates/whispers/create.html:501
 msgid "None"
 msgstr "Žádný"
 
-#: templates/whispers/create.html:479
+#: templates/whispers/create.html:506
 msgid "Capitalize words"
 msgstr "Velká počáteční písmena"
 
-#: templates/whispers/create.html:483
+#: templates/whispers/create.html:510
 msgid "Add a number to a random word"
 msgstr "Přidat číslici k náhodnému slovu"
 
-#: templates/whispers/create.html:487
+#: templates/whispers/create.html:514
 msgid "Symbols"
 msgstr "Symboly"
 
-#: templates/whispers/create.html:492
+#: templates/whispers/create.html:519
 msgid "Symbol position"
 msgstr "Umístění symbolů"
 
-#: templates/whispers/create.html:495
+#: templates/whispers/create.html:522
 msgid "Append to the end"
 msgstr "Přidat na konec"
 
-#: templates/whispers/create.html:496
+#: templates/whispers/create.html:523
 msgid "Random positions"
 msgstr "Náhodné pozice"
 
-#: templates/whispers/create.html:500
+#: templates/whispers/create.html:527
 msgid ""
 "Words are drawn from the <a href=\"https://www.eff.org/dice\" "
 "target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:text-"
@@ -1450,32 +1466,32 @@ msgstr ""
 "rel=\"noopener noreferrer\" class=\"underline hover:text-gray-300\">velkého "
 "seznamu slov EFF</a> (7 776 anglických slov)."
 
-#: templates/whispers/create.html:506
+#: templates/whispers/create.html:533
 msgid "Reset to defaults"
 msgstr "Obnovit výchozí"
 
-#: templates/whispers/create.html:511 templates/whispers/rich_editor.html:59
+#: templates/whispers/create.html:538 templates/whispers/rich_editor.html:63
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: templates/whispers/create.html:515
+#: templates/whispers/create.html:542
 msgid "Use this secret"
 msgstr "Použít toto tajemství"
 
-#: templates/whispers/create.html:531
+#: templates/whispers/create.html:555
 msgid "Leave blank to share without a password."
 msgstr "Pro sdílení bez hesla ponechte prázdné."
 
-#: templates/whispers/create.html:532
+#: templates/whispers/create.html:556
 msgid "Strong password — all requirements met."
 msgstr "Silné heslo — všechny požadavky jsou splněny."
 
-#: templates/whispers/create.html:533
+#: templates/whispers/create.html:557
 #, python-brace-format
 msgid "{count} of 5 requirements still missing."
 msgstr "Počet nesplněných požadavků z 5: {count}."
 
-#: templates/whispers/create.html:659
+#: templates/whispers/create.html:692
 msgid "Copied!"
 msgstr "Zkopírováno!"
 
@@ -1483,11 +1499,11 @@ msgstr "Zkopírováno!"
 msgid "Whisper Expired"
 msgstr "Platnost whisperu vypršela"
 
-#: templates/whispers/expired.html:9
+#: templates/whispers/expired.html:11
 msgid "This whisper has expired"
 msgstr "Platnost tohoto whisperu vypršela"
 
-#: templates/whispers/expired.html:10
+#: templates/whispers/expired.html:12
 msgid ""
 "The whisper you're looking for has passed its expiration time and has been "
 "permanently deleted."
@@ -1497,52 +1513,56 @@ msgstr "Hledanému whisperu vypršela platnost a byl trvale smazán."
 msgid "Access Denied"
 msgstr "Přístup odepřen"
 
-#: templates/whispers/forbidden.html:9
+#: templates/whispers/forbidden.html:11
 msgid "Access denied"
 msgstr "Přístup odepřen"
 
-#: templates/whispers/forbidden.html:10 whispers/views.py:570
-#: whispers/views.py:721
+#: templates/whispers/forbidden.html:12 whispers/views.py:532
+#: whispers/views.py:677
 msgid "You do not have access to this whisper."
 msgstr "K tomuto whisperu nemáte přístup."
 
-#: templates/whispers/forbidden.html:10
+#: templates/whispers/forbidden.html:12
 msgid "Your IP address is not allowed to access this whisper."
 msgstr "Z vaší IP adresy není přístup k tomuto whisperu povolen."
 
-#: templates/whispers/forbidden.html:12 templates/whispers/submitted.html:12
+#: templates/whispers/forbidden.html:14 templates/whispers/submitted.html:15
 msgid "Create your own whisper"
 msgstr "Vytvořit vlastní whisper"
 
-#: templates/whispers/login.html:4 templates/whispers/login.html:47
+#: templates/whispers/help_tip.html:5
+msgid "More information"
+msgstr "Další informace"
+
+#: templates/whispers/login.html:4 templates/whispers/login.html:52
 msgid "Sign in"
 msgstr "Přihlásit se"
 
-#: templates/whispers/login.html:19
+#: templates/whispers/login.html:22
 msgid "Sign in to continue"
 msgstr "Pro pokračování se přihlaste"
 
-#: templates/whispers/login.html:34
+#: templates/whispers/login.html:39
 msgid "Username"
 msgstr "Uživatelské jméno"
 
-#: templates/whispers/login.html:37
+#: templates/whispers/login.html:42
 msgid "Enter username…"
 msgstr "Zadejte uživatelské jméno…"
 
-#: templates/whispers/login.html:43 templates/whispers/view.html:16
+#: templates/whispers/login.html:48 templates/whispers/view.html:33
 msgid "Enter password…"
 msgstr "Zadejte heslo…"
 
-#: templates/whispers/login.html:57
+#: templates/whispers/login.html:62
 msgid "or"
 msgstr "nebo"
 
-#: templates/whispers/login.html:66
+#: templates/whispers/login.html:71
 msgid "Sign in with"
 msgstr "Přihlásit se přes"
 
-#: templates/whispers/login.html:73
+#: templates/whispers/login.html:78
 msgid "No sign-in methods configured."
 msgstr "Nejsou nastaveny žádné způsoby přihlášení."
 
@@ -1550,21 +1570,26 @@ msgstr "Nejsou nastaveny žádné způsoby přihlášení."
 msgid "Waiting for Whisper"
 msgstr "Čekání na whisper"
 
-#: templates/whispers/pending.html:9
+#: templates/whispers/pending.html:12
 msgid "Waiting for whisper…"
 msgstr "Čekání na whisper…"
 
-#: templates/whispers/pending.html:10
+#: templates/whispers/pending.html:13
 msgid ""
 "The whisper hasn't been submitted yet. This page will automatically refresh."
 msgstr "Whisper zatím nebyl odeslán. Tato stránka se automaticky obnoví."
 
-#: templates/whispers/pending.html:12
+#: templates/whispers/pending.html:15
 #, python-format
 msgid "This request expires at %(expires_at)s."
 msgstr "Platnost této žádosti vyprší %(expires_at)s."
 
-#: templates/whispers/pending.html:15 templates/whispers/receives.html:34
+#: templates/whispers/pending.html:17
+#, python-format
+msgid "Last checked %%s"
+msgstr "Naposledy zkontrolováno %%s"
+
+#: templates/whispers/pending.html:22 templates/whispers/receives.html:31
 msgid "← Back to home"
 msgstr "← Zpět na úvodní stránku"
 
@@ -1578,7 +1603,7 @@ msgstr "Uložit přístup"
 
 #: templates/whispers/receive_history_drawer.html:7
 #: templates/whispers/receives.html:4 templates/whispers/receives.html:9
-#: whispers/deployment.py:329 whispers/deployment.py:345
+#: whispers/deployment.py:316 whispers/deployment.py:332
 msgid "Saved receive requests"
 msgstr "Uložené žádosti o přijetí"
 
@@ -1619,19 +1644,19 @@ msgstr ""
 msgid "Filter receive requests"
 msgstr "Filtrovat žádosti o přijetí"
 
-#: templates/whispers/receives.html:18
+#: templates/whispers/receives.html:17
 msgid "All"
 msgstr "Vše"
 
-#: templates/whispers/receives.html:20
+#: templates/whispers/receives.html:18
 msgid "Pending"
 msgstr "Čekající"
 
-#: templates/whispers/receives.html:22
+#: templates/whispers/receives.html:19
 msgid "Completed"
 msgstr "Dokončené"
 
-#: templates/whispers/receives.html:26
+#: templates/whispers/receives.html:23
 msgid "Clear all"
 msgstr "Vymazat vše"
 
@@ -1648,79 +1673,83 @@ msgid "Italic"
 msgstr "Kurzíva"
 
 #: templates/whispers/rich_editor.html:11
-msgid "Strikethrough"
-msgstr "Přeškrtnuté"
-
-#: templates/whispers/rich_editor.html:12
 msgid "Inline code"
 msgstr "Kód v textu"
 
-#: templates/whispers/rich_editor.html:13
+#: templates/whispers/rich_editor.html:12
 msgid "Link"
 msgstr "Odkaz"
 
 #: templates/whispers/rich_editor.html:14
-#: templates/whispers/rich_editor.html:56
-msgid "Remove link"
-msgstr "Odebrat odkaz"
-
-#: templates/whispers/rich_editor.html:16
-msgid "Paragraph"
-msgstr "Odstavec"
-
-#: templates/whispers/rich_editor.html:17
-msgid "Heading 1"
-msgstr "Nadpis 1"
-
-#: templates/whispers/rich_editor.html:18
-msgid "Heading 2"
-msgstr "Nadpis 2"
-
-#: templates/whispers/rich_editor.html:19
-msgid "Heading 3"
-msgstr "Nadpis 3"
-
-#: templates/whispers/rich_editor.html:21
 msgid "Bulleted list"
 msgstr "Odrážkový seznam"
 
-#: templates/whispers/rich_editor.html:22
+#: templates/whispers/rich_editor.html:15
 msgid "Numbered list"
 msgstr "Číslovaný seznam"
 
+#: templates/whispers/rich_editor.html:17
+msgid "More formatting"
+msgstr "Další formátování"
+
+#: templates/whispers/rich_editor.html:20
+msgid "Strikethrough"
+msgstr "Přeškrtnuté"
+
+#: templates/whispers/rich_editor.html:21
+#: templates/whispers/rich_editor.html:60
+msgid "Remove link"
+msgstr "Odebrat odkaz"
+
+#: templates/whispers/rich_editor.html:22
+msgid "Paragraph"
+msgstr "Odstavec"
+
 #: templates/whispers/rich_editor.html:23
+msgid "Heading 1"
+msgstr "Nadpis 1"
+
+#: templates/whispers/rich_editor.html:24
+msgid "Heading 2"
+msgstr "Nadpis 2"
+
+#: templates/whispers/rich_editor.html:25
+msgid "Heading 3"
+msgstr "Nadpis 3"
+
+#: templates/whispers/rich_editor.html:26
 msgid "Quote"
 msgstr "Citace"
 
-#: templates/whispers/rich_editor.html:24
+#: templates/whispers/rich_editor.html:27
 msgid "Code block"
 msgstr "Blok kódu"
 
-#: templates/whispers/rich_editor.html:26
+#: templates/whispers/rich_editor.html:30
 msgid "Write raw text without formatting"
 msgstr "Psát prostý text bez formátování"
 
-#: templates/whispers/rich_editor.html:27
+#: templates/whispers/rich_editor.html:31
 msgid "Plain text"
 msgstr "Prostý text"
 
-#: templates/whispers/rich_editor.html:36
+#: templates/whispers/rich_editor.html:40
 msgid "Insert link"
 msgstr "Vložit odkaz"
 
-#: templates/whispers/rich_editor.html:41
+#: templates/whispers/rich_editor.html:45
 msgid "URL"
 msgstr "URL"
 
-#: templates/whispers/rich_editor.html:45
+#: templates/whispers/rich_editor.html:49
 msgid "Only http, https, and mailto links are allowed."
 msgstr "Povoleny jsou pouze odkazy http, https a mailto."
 
-#: templates/whispers/rich_editor.html:49
+#: templates/whispers/rich_editor.html:53
 msgid "Link text"
 msgstr "Text odkazu"
 
-#: templates/whispers/rich_editor.html:61
+#: templates/whispers/rich_editor.html:65
 msgid "Save link"
 msgstr "Uložit odkaz"
 
@@ -1736,15 +1765,15 @@ msgstr "Anonymní součty · Hodinové souhrny v UTC · Uchování po dobu 365 d
 msgid "Time range"
 msgstr "Časové období"
 
-#: templates/whispers/stats.html:16 whispers/stats.py:120
+#: templates/whispers/stats.html:16 whispers/stats.py:103
 msgid "1 day"
 msgstr "1 den"
 
-#: templates/whispers/stats.html:17 whispers/stats.py:121
+#: templates/whispers/stats.html:17 whispers/stats.py:104
 msgid "1 week"
 msgstr "1 týden"
 
-#: templates/whispers/stats.html:18 whispers/stats.py:122
+#: templates/whispers/stats.html:18 whispers/stats.py:105
 msgid "1 month"
 msgstr "1 měsíc"
 
@@ -1784,55 +1813,55 @@ msgstr "Vývoj počtu odeslání"
 msgid "Weekly totals"
 msgstr "Týdenní součty"
 
-#: templates/whispers/stats.html:39 templates/whispers/stats.html:54
+#: templates/whispers/stats.html:39 templates/whispers/stats.html:67
 msgid "Daily totals"
 msgstr "Denní součty"
 
-#: templates/whispers/stats.html:51
+#: templates/whispers/stats.html:64
 msgid "No whispers submitted in this period."
 msgstr "V tomto období nebyly odeslány žádné whispery."
 
-#: templates/whispers/stats.html:57
+#: templates/whispers/stats.html:70
 msgid "Daily submissions in UTC; first and last days may be partial."
 msgstr "Denní počty odeslání v UTC; první a poslední den mohou být neúplné."
 
-#: templates/whispers/stats.html:58
+#: templates/whispers/stats.html:71
 msgid "Date"
 msgstr "Datum"
 
-#: templates/whispers/stats.html:58
+#: templates/whispers/stats.html:71
 msgid "Submitted"
 msgstr "Odesláno"
 
-#: templates/whispers/stats.html:66
+#: templates/whispers/stats.html:79
 msgid "Daily average"
 msgstr "Denní průměr"
 
-#: templates/whispers/stats.html:67
+#: templates/whispers/stats.html:80
 msgid "Burn-after-read share"
 msgstr "Podíl se smazáním po přečtení"
 
-#: templates/whispers/stats.html:68
+#: templates/whispers/stats.html:81
 msgid "Busiest weekday"
 msgstr "Nejaktivnější den v týdnu"
 
-#: templates/whispers/stats.html:68 templates/whispers/stats.html:69
+#: templates/whispers/stats.html:81 templates/whispers/stats.html:82
 msgid "No submissions"
 msgstr "Žádná odeslání"
 
-#: templates/whispers/stats.html:69
+#: templates/whispers/stats.html:82
 msgid "Busiest day"
 msgstr "Nejaktivnější den"
 
-#: templates/whispers/stats.html:74
+#: templates/whispers/stats.html:87
 msgid "Submissions by weekday"
 msgstr "Odeslání podle dne v týdnu"
 
-#: templates/whispers/stats.html:82
+#: templates/whispers/stats.html:95
 msgid "Expiry choices"
 msgstr "Zvolené doby platnosti"
 
-#: templates/whispers/stats.html:92
+#: templates/whispers/stats.html:105
 msgid ""
 "No whisper identifiers, content, IP addresses, or personal data are stored "
 "in statistics."
@@ -1840,7 +1869,7 @@ msgstr ""
 "Ve statistikách se neukládají identifikátory whisperů, obsah, IP adresy ani "
 "osobní údaje."
 
-#: templates/whispers/stats.html:93
+#: templates/whispers/stats.html:106
 msgid ""
 "Receives count completed submissions, not pending requests. Reveals count "
 "ciphertext deliveries, not unique readers or confirmed decryptions."
@@ -1849,7 +1878,7 @@ msgstr ""
 "počítají doručení zašifrovaných dat, nikoli jedinečné čtenáře nebo potvrzená "
 "dešifrování."
 
-#: templates/whispers/stats.html:94
+#: templates/whispers/stats.html:107
 msgid ""
 "The current hour and boundary days may be partial. Live totals can reveal "
 "aggregate activity on quiet instances."
@@ -1869,11 +1898,11 @@ msgstr ""
 "Někdo vás požádal o sdílení whisperu. Váš obsah se zašifruje v prohlížeči "
 "ještě před odesláním na náš server."
 
-#: templates/whispers/submit.html:33
+#: templates/whispers/submit.html:32
 msgid "Enter the whisper here…"
 msgstr "Zadejte whisper…"
 
-#: templates/whispers/submit.html:57
+#: templates/whispers/submit.html:56
 msgid ""
 "This whisper will be destroyed after being viewed once by the requester."
 msgstr "Tento whisper bude smazán po prvním zobrazení žadatelem."
@@ -1882,17 +1911,17 @@ msgstr "Tento whisper bude smazán po prvním zobrazení žadatelem."
 msgid "Encrypt & Submit"
 msgstr "Zašifrovat a odeslat"
 
-#: templates/whispers/submit.html:72
+#: templates/whispers/submit.html:74
 msgid "Whisper submitted!"
 msgstr "Whisper odeslán!"
 
-#: templates/whispers/submit.html:73
+#: templates/whispers/submit.html:75
 msgid ""
 "Your encrypted whisper has been submitted. The requester can now view it."
 msgstr ""
 "Váš zašifrovaný whisper byl odeslán. Žadatel si jej nyní může zobrazit."
 
-#: templates/whispers/submit.html:76
+#: templates/whispers/submit.html:80
 msgid "← Create your own whisper"
 msgstr "← Vytvořit vlastní whisper"
 
@@ -1900,11 +1929,11 @@ msgstr "← Vytvořit vlastní whisper"
 msgid "Already Submitted"
 msgstr "Již odesláno"
 
-#: templates/whispers/submitted.html:9
+#: templates/whispers/submitted.html:12
 msgid "Whisper already submitted"
 msgstr "Whisper již byl odeslán"
 
-#: templates/whispers/submitted.html:10
+#: templates/whispers/submitted.html:13
 msgid ""
 "A whisper has already been submitted for this request. Each request can only "
 "receive one submission."
@@ -1912,113 +1941,109 @@ msgstr ""
 "V rámci této žádosti již byl whisper odeslán. Každá žádost může přijmout "
 "pouze jedno odeslání."
 
-#: templates/whispers/view.html:12
-msgid "Password Required"
-msgstr "Vyžadováno heslo"
+#: templates/whispers/view.html:4
+msgid "View Whisper"
+msgstr "Zobrazit whisper"
 
-#: templates/whispers/view.html:13
-msgid "This whisper is password-protected. Enter the password to decrypt."
-msgstr "Tento whisper je chráněn heslem. Pro dešifrování zadejte heslo."
-
-#: templates/whispers/view.html:19
-msgid "Decrypt"
-msgstr "Dešifrovat"
-
-#: templates/whispers/view.html:28
-msgid "Decrypting…"
-msgstr "Dešifrování…"
-
-#: templates/whispers/view.html:35
-msgid "This whisper has been burned — it can never be viewed again."
-msgstr "Tento whisper byl smazán — už ho nikdy nebude možné zobrazit."
-
-#: templates/whispers/view.html:42
+#: templates/whispers/view.html:14 templates/whispers/view.html:203
 msgid "Decrypted Whisper"
 msgstr "Dešifrovaný whisper"
 
-#: templates/whispers/view.html:51
+#: templates/whispers/view.html:16
+msgid "This whisper has been burned — it can never be viewed again."
+msgstr "Tento whisper byl smazán — už ho nikdy nebude možné zobrazit."
+
+#: templates/whispers/view.html:23
+msgid "Decrypting…"
+msgstr "Dešifrování…"
+
+#: templates/whispers/view.html:28
+msgid "This whisper is password-protected. Enter the password to decrypt."
+msgstr "Tento whisper je chráněn heslem. Pro dešifrování zadejte heslo."
+
+#: templates/whispers/view.html:36
+msgid "Decrypt"
+msgstr "Dešifrovat"
+
+#: templates/whispers/view.html:54
 msgid "Copy options"
 msgstr "Možnosti kopírování"
 
-#: templates/whispers/view.html:59
+#: templates/whispers/view.html:62
 msgid "Copy as Markdown"
 msgstr "Kopírovat jako Markdown"
 
-#: templates/whispers/view.html:77 templates/whispers/view.html:106
-#: templates/whispers/view.html:117
-msgid "← Create a new whisper"
-msgstr "← Vytvořit nový whisper"
-
-#: templates/whispers/view.html:85
-msgid ""
-"This whisper has been burned — it can never be viewed again. Download it now."
-msgstr ""
-"Tento whisper byl smazán — už ho nikdy nebude možné zobrazit. Stáhněte si "
-"jej nyní."
-
-#: templates/whispers/view.html:93 templates/whispers/view.html:263
-msgid "Decrypted File"
-msgstr "Dešifrovaný soubor"
-
-#: templates/whispers/view.html:100
+#: templates/whispers/view.html:87
 msgid "Download all"
 msgstr "Stáhnout vše"
 
-#: templates/whispers/view.html:113
-msgid "Decryption Failed"
-msgstr "Dešifrování selhalo"
-
-#: templates/whispers/view.html:114
+#: templates/whispers/view.html:94
 msgid "The link may be incomplete or the whisper may have been tampered with."
 msgstr "Odkaz může být neúplný nebo mohlo dojít k manipulaci s whisperem."
 
-#: templates/whispers/view.html:145
+#: templates/whispers/view.html:102
+msgid "← Create a new whisper"
+msgstr "← Vytvořit nový whisper"
+
+#: templates/whispers/view.html:129
 msgid "View"
 msgstr "Zobrazení"
 
-#: templates/whispers/view.html:145
+#: templates/whispers/view.html:129
 msgid "this whisper has unlimited views"
 msgstr "tento whisper má neomezený počet zobrazení"
 
-#: templates/whispers/view.html:147
+#: templates/whispers/view.html:131
 msgid "Final view"
 msgstr "Poslední zobrazení"
 
-#: templates/whispers/view.html:147
+#: templates/whispers/view.html:131
 msgid "this whisper has now been destroyed"
 msgstr "tento whisper byl právě smazán"
 
-#: templates/whispers/view.html:150
+#: templates/whispers/view.html:134
 msgid "Viewed"
 msgstr "Zobrazeno"
 
-#: templates/whispers/view.html:150
+#: templates/whispers/view.html:134
 msgid "view(s) remaining"
 msgstr "zbývajících zobrazení"
 
-#: templates/whispers/view.html:252
+#: templates/whispers/view.html:161
+msgid "Decryption Failed"
+msgstr "Dešifrování selhalo"
+
+#: templates/whispers/view.html:250
 msgid "Download"
 msgstr "Stáhnout"
 
-#: templates/whispers/view.html:267
+#: templates/whispers/view.html:260
+msgid "Decrypted File"
+msgstr "Dešifrovaný soubor"
+
+#: templates/whispers/view.html:264
 msgid "Decrypted Files"
 msgstr "Dešifrované soubory"
 
-#: templates/whispers/view.html:268
+#: templates/whispers/view.html:265
 #, python-format
 msgid "%%s files — %%s total"
 msgstr "Počet souborů: %%s — celkem %%s"
 
-#: templates/whispers/view.html:333
+#: templates/whispers/view.html:331
 msgid "Wrong password. Please try again."
 msgstr "Nesprávné heslo. Zkuste to znovu."
 
-#: templates/whispers/view.html:340
+#: templates/whispers/view.html:338
 msgid "No encrypted data available. The psst may have already been viewed."
 msgstr ""
 "Nejsou k dispozici žádná zašifrovaná data. Whisper již mohl být zobrazen."
 
-#: templates/whispers/view.html:367
+#: templates/whispers/view.html:351
+msgid "Password Required"
+msgstr "Vyžadováno heslo"
+
+#: templates/whispers/view.html:366
 msgid "Decryption failed. The link may be incomplete or corrupted."
 msgstr "Dešifrování selhalo. Odkaz může být neúplný nebo poškozený."
 
@@ -2034,7 +2059,7 @@ msgstr "Zobrazovat whispery"
 msgid "Create receive requests and manage their reader access"
 msgstr "Vytvářet žádosti o přijetí a spravovat přístup jejich čtenářů"
 
-#: whispers/api_tokens.py:127
+#: whispers/api_tokens.py:117
 msgid ""
 "The redirect address must be a loopback address such as http://127.0.0.1:"
 "<port>/callback or http://[::1]:<port>/callback, or a browser extension "
@@ -2044,39 +2069,39 @@ msgstr ""
 "<port>/callback nebo http://[::1]:<port>/callback, nebo adresa rozšíření "
 "prohlížeče, kterou tento server povoluje."
 
-#: whispers/api_tokens.py:143
+#: whispers/api_tokens.py:133
 msgid "Unsupported response type."
 msgstr "Nepodporovaný typ odpovědi."
 
-#: whispers/api_tokens.py:149
+#: whispers/api_tokens.py:136
 msgid "The client must use the S256 code challenge method."
 msgstr "Klient musí použít metodu code challenge S256."
 
-#: whispers/api_tokens.py:153
+#: whispers/api_tokens.py:139
 msgid "The code challenge is missing or invalid."
 msgstr "Code challenge chybí nebo je neplatná."
 
-#: whispers/api_tokens.py:156
+#: whispers/api_tokens.py:142
 msgid "The state parameter is missing or invalid."
 msgstr "Parametr state chybí nebo je neplatný."
 
-#: whispers/api_tokens.py:159
+#: whispers/api_tokens.py:145
 msgid "The client name is invalid."
 msgstr "Název klienta je neplatný."
 
-#: whispers/api_tokens.py:162
+#: whispers/api_tokens.py:148
 msgid "The client requested an unknown scope."
 msgstr "Klient požádal o neznámý scope."
 
-#: whispers/api_tokens.py:202
+#: whispers/api_tokens.py:188
 msgid "The authorization code is invalid or expired."
 msgstr "Autorizační kód je neplatný nebo vypršel."
 
-#: whispers/api_tokens.py:255
+#: whispers/api_tokens.py:235
 msgid "The code verifier is missing or invalid."
 msgstr "Code verifier chybí nebo je neplatný."
 
-#: whispers/api_tokens.py:315
+#: whispers/api_tokens.py:287
 msgid "This token does not have the required scope."
 msgstr "Tento token nemá požadovaný scope."
 
@@ -2090,8 +2115,8 @@ msgid "Sign-in options: %(methods)s"
 msgstr "Možnosti přihlášení: %(methods)s"
 
 #: whispers/deployment.py:57 whispers/deployment.py:75
-#: whispers/deployment.py:85 whispers/deployment.py:98
-#: whispers/deployment.py:111
+#: whispers/deployment.py:85 whispers/deployment.py:95
+#: whispers/deployment.py:105
 msgid "Sign-in"
 msgstr "Přihlášení"
 
@@ -2107,19 +2132,15 @@ msgstr ""
 "Kdokoli, kdo má přístup k tomuto webu, může vytvářet whispery. K zobrazení "
 "whisperu nebo odeslání do žádosti stačí odkaz."
 
-#: whispers/deployment.py:76
-msgid "Required"
-msgstr "Vyžadováno"
-
 #: whispers/deployment.py:78
 msgid "You must sign in to create whispers and requests."
 msgstr "K vytváření whisperů a žádostí se musíte přihlásit."
 
-#: whispers/deployment.py:86 whispers/deployment.py:99
+#: whispers/deployment.py:86 whispers/deployment.py:96
 msgid "Partly required"
 msgstr "Částečně vyžadováno"
 
-#: whispers/deployment.py:89
+#: whispers/deployment.py:88
 msgid ""
 "You must sign in to create whispers, but you can create receive requests "
 "without signing in."
@@ -2127,7 +2148,7 @@ msgstr ""
 "K vytváření whisperů se musíte přihlásit, ale žádosti o přijetí můžete "
 "vytvářet bez přihlášení."
 
-#: whispers/deployment.py:102
+#: whispers/deployment.py:98
 msgid ""
 "You can create whispers without signing in, but you must sign in to create "
 "receive requests."
@@ -2135,33 +2156,33 @@ msgstr ""
 "Whispery můžete vytvářet bez přihlášení, ale k vytváření žádostí o přijetí "
 "se musíte přihlásit."
 
-#: whispers/deployment.py:112 whispers/deployment.py:207
-#: whispers/deployment.py:330
+#: whispers/deployment.py:106 whispers/deployment.py:197
+#: whispers/deployment.py:317
 msgid "Optional"
 msgstr "Volitelné"
 
-#: whispers/deployment.py:114
+#: whispers/deployment.py:108
 msgid "You can create whispers without signing in."
 msgstr "Whispery můžete vytvářet bez přihlášení."
 
-#: whispers/deployment.py:124 whispers/deployment.py:133
+#: whispers/deployment.py:116 whispers/deployment.py:125
 msgid "Viewing whispers"
 msgstr "Zobrazování whisperů"
 
-#: whispers/deployment.py:125 whispers/deployment.py:149
+#: whispers/deployment.py:117 whispers/deployment.py:139
 msgid "Sign-in required"
 msgstr "Vyžadováno přihlášení"
 
-#: whispers/deployment.py:127
+#: whispers/deployment.py:119
 msgid "You must sign in to view any whisper, in addition to having its link."
 msgstr ""
 "K zobrazení jakéhokoli whisperu se musíte přihlásit a zároveň mít jeho odkaz."
 
-#: whispers/deployment.py:134 whispers/deployment.py:158
+#: whispers/deployment.py:126 whispers/deployment.py:148
 msgid "Link only"
 msgstr "Pouze odkaz"
 
-#: whispers/deployment.py:137
+#: whispers/deployment.py:129
 msgid ""
 "Anyone with the full link can view a whisper without signing in, unless its "
 "creator requires sign-in for that whisper."
@@ -2169,15 +2190,15 @@ msgstr ""
 "Kdokoli s úplným odkazem může whisper zobrazit bez přihlášení, pokud jeho "
 "autor pro daný whisper nevyžaduje přihlášení."
 
-#: whispers/deployment.py:148 whispers/deployment.py:157
+#: whispers/deployment.py:138 whispers/deployment.py:147
 msgid "Submitting to requests"
 msgstr "Odesílání do žádostí"
 
-#: whispers/deployment.py:151
+#: whispers/deployment.py:141
 msgid "You must sign in to submit a whisper to a receive request."
 msgstr "K odeslání whisperu do žádosti o přijetí se musíte přihlásit."
 
-#: whispers/deployment.py:161
+#: whispers/deployment.py:151
 msgid ""
 "Anyone with a submit link can submit a whisper without signing in, unless "
 "the request's creator requires sign-in."
@@ -2185,25 +2206,25 @@ msgstr ""
 "Kdokoli s odkazem pro odeslání může odeslat whisper bez přihlášení, pokud "
 "autor žádosti nevyžaduje přihlášení."
 
-#: whispers/deployment.py:166
+#: whispers/deployment.py:156
 msgid "Restricted receive access"
 msgstr "Omezený přístup v režimu přijímání"
 
-#: whispers/deployment.py:172 whispers/deployment.py:233
-#: whispers/deployment.py:264 whispers/deployment.py:291
-#: whispers/deployment.py:318 whispers/deployment.py:346
+#: whispers/deployment.py:162 whispers/deployment.py:220
+#: whispers/deployment.py:251 whispers/deployment.py:278
+#: whispers/deployment.py:305 whispers/deployment.py:333
 msgid "Off"
 msgstr "Vypnuto"
 
-#: whispers/deployment.py:174
+#: whispers/deployment.py:164
 msgid "Receive requests cannot be limited to specific accounts."
 msgstr "Žádosti o přijetí nelze omezit na konkrétní účty."
 
-#: whispers/deployment.py:181
+#: whispers/deployment.py:171
 msgid "Always on"
 msgstr "Vždy zapnuto"
 
-#: whispers/deployment.py:184
+#: whispers/deployment.py:174
 msgid ""
 "New receive requests can only be read by their creator and the accounts they "
 "approve, and creators cannot turn this off when changing access. Existing "
@@ -2213,11 +2234,11 @@ msgstr ""
 "schválí, a autoři to při změně přístupu nemohou vypnout. Stávající žádosti "
 "si ponechají své aktuální nastavení přístupu."
 
-#: whispers/deployment.py:195
+#: whispers/deployment.py:185
 msgid "On by default"
 msgstr "Ve výchozím stavu zapnuto"
 
-#: whispers/deployment.py:198
+#: whispers/deployment.py:188
 msgid ""
 "New receive requests are limited to their creator and approved accounts "
 "unless the creator turns this off."
@@ -2225,21 +2246,21 @@ msgstr ""
 "Nové žádosti o přijetí jsou omezeny na jejich autora a schválené účty, pokud "
 "to autor nevypne."
 
-#: whispers/deployment.py:210
+#: whispers/deployment.py:199
 msgid ""
 "Creators can limit receive requests to themselves and the accounts they "
 "approve."
 msgstr "Autoři mohou omezit žádosti o přijetí na sebe a účty, které schválí."
 
-#: whispers/deployment.py:219 whispers/deployment.py:232
+#: whispers/deployment.py:206 whispers/deployment.py:219
 msgid "Command-line sign-in"
 msgstr "Přihlášení z příkazového řádku"
 
-#: whispers/deployment.py:220 whispers/deployment.py:250
+#: whispers/deployment.py:207 whispers/deployment.py:237
 msgid "Available"
 msgstr "K dispozici"
 
-#: whispers/deployment.py:223
+#: whispers/deployment.py:210
 msgid ""
 "Programs such as the command-line tool can sign in through this site after "
 "you approve them, and get a token that expires. You can revoke these tokens "
@@ -2249,17 +2270,17 @@ msgstr ""
 "přihlásit přes tento web a získat token s omezenou platností. Tyto tokeny "
 "můžete odvolat v nabídce účtu."
 
-#: whispers/deployment.py:235
+#: whispers/deployment.py:222
 msgid "Programs such as the command-line tool cannot sign in to this site."
 msgstr ""
 "Programy, jako je nástroj příkazového řádku, se na tento web nemohou "
 "přihlásit."
 
-#: whispers/deployment.py:249 whispers/deployment.py:263
+#: whispers/deployment.py:236 whispers/deployment.py:250
 msgid "Email notifications"
 msgstr "E-mailová upozornění"
 
-#: whispers/deployment.py:253
+#: whispers/deployment.py:240
 msgid ""
 "You can have an email sent when a whisper is created or submitted. The email "
 "never contains the decryption key."
@@ -2267,19 +2288,19 @@ msgstr ""
 "Můžete si nechat poslat e-mail, když je whisper vytvořen nebo odeslán. E-"
 "mail nikdy neobsahuje dešifrovací klíč."
 
-#: whispers/deployment.py:266
+#: whispers/deployment.py:253
 msgid "This site does not send email notifications."
 msgstr "Tento web neodesílá e-mailová upozornění."
 
-#: whispers/deployment.py:275 whispers/deployment.py:290
+#: whispers/deployment.py:262 whispers/deployment.py:277
 msgid "Usage statistics"
 msgstr "Statistiky používání"
 
-#: whispers/deployment.py:276 whispers/deployment.py:303
+#: whispers/deployment.py:263 whispers/deployment.py:290
 msgid "On"
 msgstr "Zapnuto"
 
-#: whispers/deployment.py:279
+#: whispers/deployment.py:266
 msgid ""
 "Anonymous hourly counts of created and revealed whispers are kept for up to "
 "a year. No content, keys, identifiers, IP addresses, or accounts are "
@@ -2289,15 +2310,15 @@ msgstr ""
 "jeden rok. Nezaznamenává se žádný obsah, klíče, identifikátory, IP adresy "
 "ani účty."
 
-#: whispers/deployment.py:293
+#: whispers/deployment.py:280
 msgid "No usage statistics are collected."
 msgstr "Neshromažďují se žádné statistiky používání."
 
-#: whispers/deployment.py:302 whispers/deployment.py:317
+#: whispers/deployment.py:289 whispers/deployment.py:304
 msgid "Formatted text"
 msgstr "Formátovaný text"
 
-#: whispers/deployment.py:306
+#: whispers/deployment.py:293
 msgid ""
 "Whispers can use headings, lists, links, and code, written in a Markdown "
 "editor, or be written as plain text. Formatting stays inside the encrypted "
@@ -2307,11 +2328,11 @@ msgstr ""
 "Markdown, nebo mohou být napsány jako prostý text. Formátování zůstává "
 "uvnitř šifrovaného whisperu."
 
-#: whispers/deployment.py:320
+#: whispers/deployment.py:307
 msgid "Whispers are written and shown as plain text."
 msgstr "Whispery se píší a zobrazují jako prostý text."
 
-#: whispers/deployment.py:333
+#: whispers/deployment.py:320
 msgid ""
 "You can choose to keep your receive requests, with their view links and "
 "labels, in this browser. Anyone with access to the browser profile can then "
@@ -2321,7 +2342,7 @@ msgstr ""
 "tomto prohlížeči. Kdokoli s přístupem k profilu prohlížeče pak může tyto "
 "whispery otevřít. Na server se nic dalšího neodesílá."
 
-#: whispers/deployment.py:349
+#: whispers/deployment.py:335
 msgid ""
 "Receive requests are not saved in your browser. Keep the view link somewhere "
 "safe yourself."
@@ -2329,23 +2350,23 @@ msgstr ""
 "Žádosti o přijetí se ve vašem prohlížeči neukládají. Odkaz pro zobrazení si "
 "uschovejte sami na bezpečném místě."
 
-#: whispers/deployment.py:359
+#: whispers/deployment.py:343
 msgid "File size limit"
 msgstr "Limit velikosti souborů"
 
-#: whispers/deployment.py:362
+#: whispers/deployment.py:346
 msgid "Maximum total size of the files attached to a single whisper."
 msgstr "Maximální celková velikost souborů připojených k jednomu whisperu."
 
-#: whispers/deployment.py:371 whispers/deployment.py:385
+#: whispers/deployment.py:355 whispers/deployment.py:369
 msgid "Encrypted storage"
 msgstr "Šifrované úložiště"
 
-#: whispers/deployment.py:372
+#: whispers/deployment.py:356
 msgid "Saved to disk"
 msgstr "Ukládáno na disk"
 
-#: whispers/deployment.py:375
+#: whispers/deployment.py:359
 msgid ""
 "Encrypted whispers are stored in Redis with persistence enabled, so they "
 "survive server restarts until they expire."
@@ -2353,11 +2374,11 @@ msgstr ""
 "Šifrované whispery jsou uloženy v Redisu s povolenou perzistencí, takže "
 "přežijí restart serveru, dokud nevyprší."
 
-#: whispers/deployment.py:386
+#: whispers/deployment.py:370
 msgid "Memory only"
 msgstr "Pouze v paměti"
 
-#: whispers/deployment.py:389
+#: whispers/deployment.py:372
 msgid ""
 "Encrypted whispers live only in memory and are lost if the server restarts."
 msgstr ""
@@ -2367,73 +2388,116 @@ msgstr ""
 msgid "Authentication required"
 msgstr "Vyžaduje se přihlášení"
 
-#: whispers/middleware.py:102
+#: whispers/middleware.py:101
 msgid "The API token is invalid, expired or revoked."
 msgstr "API token je neplatný, vypršel nebo byl odvolán."
 
-#: whispers/stats.py:92
+#: whispers/stats.py:75
 msgid "Monday"
 msgstr "Pondělí"
 
-#: whispers/stats.py:93
+#: whispers/stats.py:76
 msgid "Tuesday"
 msgstr "Úterý"
 
-#: whispers/stats.py:94
+#: whispers/stats.py:77
 msgid "Wednesday"
 msgstr "Středa"
 
-#: whispers/stats.py:95
+#: whispers/stats.py:78
 msgid "Thursday"
 msgstr "Čtvrtek"
 
-#: whispers/stats.py:96
+#: whispers/stats.py:79
 msgid "Friday"
 msgstr "Pátek"
 
-#: whispers/stats.py:97
+#: whispers/stats.py:80
 msgid "Saturday"
 msgstr "Sobota"
 
-#: whispers/stats.py:98
+#: whispers/stats.py:81
 msgid "Sunday"
 msgstr "Neděle"
 
-#: whispers/stats.py:118
+#: whispers/stats.py:101
 msgid "5 minutes"
 msgstr "5 minut"
 
-#: whispers/stats.py:119
+#: whispers/stats.py:102
 msgid "1 hour"
 msgstr "1 hodina"
 
-#: whispers/token_views.py:131
+#: whispers/token_views.py:121
 msgid "You denied access."
 msgstr "Odepřeli jste přístup."
 
-#: whispers/token_views.py:228
+#: whispers/token_views.py:208
 msgid "Send the API token to revoke in the Authorization header."
 msgstr "Pošlete API token, který chcete odvolat, v hlavičce Authorization."
 
-#: whispers/views.py:75
+#: whispers/views.py:73
 msgid "Whisper storage is temporarily unavailable. Please try again later."
 msgstr "Úložiště whisperů je dočasně nedostupné. Zkuste to prosím později."
 
-#: whispers/views.py:206 whispers/views.py:864 whispers/views.py:969
+#: whispers/views.py:196 whispers/views.py:807 whispers/views.py:896
 msgid "Enter the verified primary email of each additional reader."
 msgstr "Zadejte ověřenou hlavní e-mailovou adresu každého dalšího čtenáře."
 
-#: whispers/views.py:847
+#: whispers/views.py:795
 msgid "Receive reader restrictions are not enabled."
 msgstr "Omezení čtenářů v režimu přijímání nejsou povolena."
 
-#: whispers/views.py:851
+#: whispers/views.py:797
 msgid "Sign in to manage reader access."
 msgstr "Pro správu přístupu čtenářů se přihlaste."
 
-#: whispers/views.py:855 whispers/views.py:960
+#: whispers/views.py:800 whispers/views.py:889
 msgid "Enable restricted access before adding readers."
 msgstr "Před přidáním čtenářů zapněte omezený přístup."
+
+#~ msgid ""
+#~ "This whisper has been burned — it can never be viewed again. Download it "
+#~ "now."
+#~ msgstr ""
+#~ "Tento whisper byl smazán — už ho nikdy nebude možné zobrazit. Stáhněte si "
+#~ "jej nyní."
+
+#~ msgid "Zero-knowledge secret sharing"
+#~ msgstr "Sdílení tajemství bez znalosti obsahu"
+
+#~ msgid "Burn-after-reading whisper"
+#~ msgstr "Whisper se smazáním po přečtení"
+
+#~ msgid ""
+#~ "This whisper will be permanently destroyed after you view it. Click below "
+#~ "when you are ready."
+#~ msgstr ""
+#~ "Tento whisper bude po zobrazení trvale smazán. Až budete připraveni, "
+#~ "klikněte níže."
+
+#, python-format
+#~ msgid ""
+#~ "This whisper can be viewed up to %(n)s times in total before it is "
+#~ "destroyed. Click below to reveal it."
+#~ msgstr ""
+#~ "Tento whisper lze před smazáním zobrazit celkem až %(n)s×. Kliknutím níže "
+#~ "jej zobrazíte."
+
+#~ msgid "Click below to decrypt and view this whisper."
+#~ msgstr "Kliknutím níže tento whisper dešifrujete a zobrazíte."
+
+#~ msgid "3 views"
+#~ msgstr "3 zobrazeních"
+
+#~ msgid "5 views"
+#~ msgstr "5 zobrazeních"
+
+#~ msgid "10 views"
+#~ msgstr "10 zobrazeních"
+
+#~ msgid "Custom…"
+#~ msgstr "Vlastní…"
 
 #~ msgid ""
 #~ "Receive requests can only be read by their creator and the accounts they "

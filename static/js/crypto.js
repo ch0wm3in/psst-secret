@@ -189,18 +189,22 @@ function readSubmitFragment() {
 /**
  * Read the max-views policy selected on the create page.
  * Returns an int: 0 = unlimited, 1 = burn, N = destroy after N reveals.
+ * The slider's last stop means unlimited; otherwise the number field holds the exact count.
  */
 function readMaxViews() {
-    const sel = document.getElementById('max-views');
-    if (!sel) return 1;
-    if (sel.value === 'custom') {
-        const custom = document.getElementById('max-views-custom');
-        const n = custom ? parseInt(custom.value, 10) : NaN;
-        if (!Number.isFinite(n) || n < 1) return 1;
-        return Math.min(n, 100);
-    }
-    const n = parseInt(sel.value, 10);
-    return Number.isFinite(n) && n >= 0 ? n : 1;
+    const range = document.getElementById('max-views');
+    if (!range) return 1;
+    if (Number(range.dataset.values.split(',')[range.value]) === 0) return 0;
+    const custom = document.getElementById('max-views-custom');
+    const n = custom ? parseInt(custom.value, 10) : NaN;
+    if (!Number.isFinite(n) || n < 1) return 1;
+    return Math.min(n, 100);
+}
+
+/** Read the expiry option ("5m", "1h", ...) at the expiry slider's position. */
+function readExpiry() {
+    const range = document.getElementById('expiry');
+    return range.dataset.values.split(',')[range.value];
 }
 
 /**
@@ -209,7 +213,6 @@ function readMaxViews() {
 async function handleCreate() {
     const whisperEl = document.getElementById('whisper');
     const fileEl = document.getElementById('file-input');
-    const expiryEl = document.getElementById('expiry');
     const errorEl = document.getElementById('error');
     const resultEl = document.getElementById('result');
     const formEl = document.getElementById('create-form');
@@ -234,6 +237,7 @@ async function handleCreate() {
     }
 
     btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
     setButtonLabel(btn, gettext('Encrypting…'));
 
     try {
@@ -282,7 +286,7 @@ async function handleCreate() {
                 salt,
                 reveal_token_hash: authorization.tokenHash,
                 max_views: maxViews,
-                expiry: expiryEl.value,
+                expiry: readExpiry(),
                 allowed_cidr: (document.getElementById('allowed-cidr') || {}).value || '',
                 require_auth_view: !!(document.getElementById('require-auth-view') || {}).checked,
                 notify_email: (document.getElementById('notify-email') || {}).value || '',
@@ -315,6 +319,7 @@ async function handleCreate() {
             burnWarn.classList.remove('hidden');
         }
 
+        if (window.PsstMotion) await window.PsstMotion.seal(formEl);
         formEl.classList.add('hidden');
         document.getElementById('direction-toggle').classList.add('hidden');
         resultEl.classList.remove('hidden');
@@ -323,6 +328,7 @@ async function handleCreate() {
         errorEl.classList.remove('hidden');
     } finally {
         btn.disabled = false;
+        btn.removeAttribute('aria-busy');
         setButtonLabel(btn, gettext('Encrypt & Share'));
     }
 }
@@ -330,12 +336,24 @@ async function handleCreate() {
 /**
  * Copy the share URL to clipboard.
  */
+/**
+ * Shows copy confirmation on a button: a check mark and a "Copied!" label for two seconds.
+ */
+function markCopied(btn, copiedLabel, copyLabel) {
+    const label = btn.querySelector('[data-copy-label]') || btn;
+    label.textContent = copiedLabel;
+    btn.classList.add('psst-copied');
+    clearTimeout(btn.psstCopyTimer);
+    btn.psstCopyTimer = setTimeout(() => {
+        label.textContent = copyLabel;
+        btn.classList.remove('psst-copied');
+    }, 2000);
+}
+
 function copyUrl() {
     const urlInput = document.getElementById('result-url');
     navigator.clipboard.writeText(urlInput.value).then(() => {
-        const btn = document.getElementById('copy-btn');
-        btn.textContent = gettext('Copied!');
-        setTimeout(() => btn.textContent = gettext('Copy'), 2000);
+        markCopied(document.getElementById('copy-btn'), gettext('Copied!'), gettext('Copy'));
     });
 }
 
@@ -344,7 +362,6 @@ function copyUrl() {
  * Creates a receive request — operator sets options and gets submit + view links.
  */
 async function handleCreateRequest() {
-    const expiryEl = document.getElementById('expiry');
     const errorEl = document.getElementById('error');
     const formEl = document.getElementById('create-form');
     const btn = document.getElementById('request-btn');
@@ -353,6 +370,7 @@ async function handleCreateRequest() {
     const maxViews = readMaxViews();
 
     btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
     setButtonLabel(btn, gettext('Creating…'));
 
     try {
@@ -405,7 +423,7 @@ async function handleCreateRequest() {
                 wrapped_key_iv: wrappedKeyIv,
                 ...receiveAccess,
                 max_views: maxViews,
-                expiry: expiryEl.value,
+                expiry: readExpiry(),
                 allowed_cidr: (document.getElementById('allowed-cidr') || {}).value || '',
                 require_auth_view: !!(document.getElementById('require-auth-view') || {}).checked,
                 require_auth_submit: !!(document.getElementById('require-auth-submit') || {}).checked,
@@ -458,6 +476,7 @@ async function handleCreateRequest() {
             rBurnWarn.classList.remove('hidden');
         }
 
+        if (window.PsstMotion) await window.PsstMotion.seal(formEl);
         formEl.classList.add('hidden');
         document.getElementById('direction-toggle').classList.add('hidden');
         document.getElementById('receive-result').classList.remove('hidden');
@@ -466,6 +485,7 @@ async function handleCreateRequest() {
         errorEl.classList.remove('hidden');
     } finally {
         btn.disabled = false;
+        btn.removeAttribute('aria-busy');
         setButtonLabel(btn, gettext('Create Request'));
     }
 }
@@ -499,6 +519,7 @@ async function handleSubmit() {
     }
 
     btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
     setButtonLabel(btn, gettext('Encrypting…'));
 
     try {
@@ -552,6 +573,7 @@ async function handleSubmit() {
         errorEl.classList.remove('hidden');
     } finally {
         btn.disabled = false;
+        btn.removeAttribute('aria-busy');
         setButtonLabel(btn, gettext('Encrypt & Submit'));
     }
 }
@@ -565,6 +587,7 @@ Object.assign(window, {
     handleCreate,
     handleCreateRequest,
     handleSubmit,
+    markCopied,
     onFileSelected,
     readRevealFragment,
     readSubmitFragment,

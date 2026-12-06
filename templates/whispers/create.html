@@ -5,364 +5,393 @@
 
 {% block content %}
 <div class="space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold text-white">{% trans "Share a whisper" %}</h1>
-        <p class="mt-1 text-sm text-gray-400">{% trans "Your content is encrypted in your browser before it reaches our server. We never see your plaintext." %}</p>
+    <div data-settle>
+        <h1 class="text-3xl sm:text-4xl font-bold text-white">{% trans "Share a whisper" %}</h1>
+        <p class="mt-2 max-w-3xl text-gray-400">{% trans "Your content is encrypted in your browser before it reaches our server. We never see your plaintext." %}</p>
     </div>
 
-    <!-- Send / Receive toggle -->
-    <div id="direction-toggle" class="flex gap-2">
-        <button id="tab-send" onclick="switchDirection('send')"
-            class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-on-accent transition">
-            {% icon "paper-airplane" %} {% trans "Send" %}
-        </button>
-        <button id="tab-receive" onclick="switchDirection('receive')"
-            class="px-4 py-1.5 rounded-lg text-sm font-medium bg-gray-800 text-gray-400 hover:text-white transition">
-            {% icon "inbox-arrow-down" %} {% trans "Receive" %}
-        </button>
-    </div>
-
-    <div id="create-form" class="space-y-4">
-        <!-- Text/File mode toggle (send mode only) -->
-        <div id="content-toggle" class="flex gap-2">
-            <button id="tab-text" onclick="switchMode('text')"
-                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-on-accent transition">
-                {% icon "pencil-square" %} {% trans "Text" %}
-            </button>
-            <button id="tab-file" onclick="switchMode('file')"
-                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-gray-800 text-gray-400 hover:text-white transition">
-                {% icon "paper-clip" %} {% trans "File" %}
-            </button>
-        </div>
-
-        <!-- Text input (send mode only) -->
-        <div id="text-mode">
-            <div class="flex flex-wrap items-end justify-between gap-2 mb-1">
-                <label for="whisper" class="block text-sm font-medium text-gray-300">{% trans "Whisper content" %}</label>
-                <div class="inline-flex rounded-lg shadow-sm" role="group">
-                    <button type="button" id="generate-secret-btn"
-                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-l-lg text-sm font-semibold bg-brand-600 hover:bg-brand-500 text-on-accent transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:z-10">
-                        {% icon "sparkles" class="w-4 h-4" %}
-                        {% trans "Generate secret" %}
+    <div id="create-form" class="psst-envelope" data-settle>
+        <div class="psst-envelope-pad flex flex-col gap-5">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <!-- Send / Receive toggle -->
+                <div id="direction-toggle" class="psst-seg">
+                    <button type="button" id="tab-send" onclick="switchDirection('send')" aria-pressed="true">
+                        {% icon "paper-airplane" %} {% trans "Send" %}
+                    </button>
+                    <button type="button" id="tab-receive" onclick="switchDirection('receive')" aria-pressed="false">
+                        {% icon "inbox-arrow-down" %} {% trans "Receive" %}
+                    </button>
+                </div>
+                <!-- Text/File mode toggle (send mode only) -->
+                <div id="content-toggle" class="psst-seg">
+                    <button type="button" id="tab-text" onclick="switchMode('text')" aria-pressed="true">
+                        {% icon "pencil-square" %} {% trans "Text" %}
+                    </button>
+                    <button type="button" id="tab-file" onclick="switchMode('file')" aria-pressed="false">
+                        {% icon "paper-clip" %} {% trans "File" %}
+                    </button>
+                </div>
+                <!-- Secret generator (send text mode only) -->
+                <div id="generate-secret-group" class="ml-auto inline-flex rounded-lg" role="group">
+                    <button type="button" id="generate-secret-btn" title="{% trans "Generate secret" %}"
+                        class="inline-flex min-h-9 items-center gap-1.5 rounded-l-lg border border-gray-700 bg-gray-800 px-2.5 py-1.5 text-sm font-medium text-gray-100 transition hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:z-10 sm:px-3">
+                        {% icon "sparkles" class="w-4 h-4 text-brand-400" %}
+                        <span class="max-sm:sr-only">{% trans "Generate secret" %}</span>
                     </button>
                     <button type="button" id="generate-secret-options-btn" aria-haspopup="dialog" aria-controls="secret-generator"
                         aria-label="{% trans "Secret generator options" %}" title="{% trans "Secret generator options" %}"
-                        class="inline-flex items-center px-2.5 py-1.5 rounded-r-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-brand-300 hover:text-brand-200 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:z-10">
+                        class="inline-flex min-h-9 items-center rounded-r-lg border border-l-0 border-gray-700 bg-gray-800 px-2.5 py-1.5 text-gray-300 transition hover:bg-gray-700 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:z-10">
                         {% icon "adjustments-horizontal" class="w-4 h-4" %}
                     </button>
                 </div>
             </div>
-            {% settings_value "PSST_ENABLE_RICH_TEXT" as rich_text %}
-            {% if rich_text %}{% include "whispers/rich_editor.html" %}{% endif %}
-            <textarea id="whisper" rows="8"
-                class="w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-4 py-3 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent font-mono text-sm resize-y"
-                placeholder="{% trans "Type your whisper here…" %}"></textarea>
-        </div>
 
-        <!-- File input (send mode only) -->
-        <div id="file-mode" class="hidden">
-            <label for="file-input" class="block text-sm font-medium text-gray-300 mb-1">{% trans "Whisper files" %}</label>
-            <div id="file-drop-zone"
-                class="w-full rounded-lg bg-gray-800 border-2 border-dashed border-gray-600 hover:border-brand-500 px-4 py-6 text-center transition cursor-pointer"
-                onclick="document.getElementById('file-input').click()">
-                <input type="file" id="file-input" class="hidden" multiple onchange="onFileSelected()">
-                <div id="file-placeholder" class="space-y-2 py-4">
-                    <div>{% icon "folder-open" class="size-9 text-gray-400" %}</div>
-                    <p class="text-sm text-gray-400">{% trans "Click to select files or drag & drop" %}</p>
-                    <p class="text-xs text-gray-500">{% settings_value "DATA_UPLOAD_MAX_MEMORY_SIZE" as max_size %}{% trans "Any file type supported." %} {% blocktrans with max_size=max_size|filesizeformat %}Max total upload size: {{ max_size }}{% endblocktrans %}</p>
+            <!-- Text input (send mode only) -->
+            <div id="text-mode">
+                <label for="whisper" class="psst-label">{% trans "Whisper content" %}</label>
+                {% settings_value "PSST_ENABLE_RICH_TEXT" as rich_text %}
+                {% if rich_text %}{% include "whispers/rich_editor.html" %}{% endif %}
+                <textarea id="whisper" rows="5"
+                    class="psst-field !rounded-xl !px-4 !py-3 font-mono resize-y"
+                    placeholder="{% trans "Type your whisper here…" %}"></textarea>
+            </div>
+
+            <!-- File input (send mode only) -->
+            <div id="file-mode" class="hidden">
+                <label for="file-input" class="psst-label">{% trans "Whisper files" %}</label>
+                <div id="file-drop-zone"
+                    class="w-full rounded-xl bg-gray-950 border-2 border-dashed border-gray-700 hover:border-brand-500 px-4 py-8 text-center transition cursor-pointer"
+                    onclick="document.getElementById('file-input').click()">
+                    <input type="file" id="file-input" class="hidden" multiple onchange="onFileSelected()">
+                    <div id="file-placeholder" class="space-y-2 py-4">
+                        <div>{% icon "folder-open" class="size-9 text-gray-400" %}</div>
+                        <p class="text-sm text-gray-400">{% trans "Click to select files or drag & drop" %}</p>
+                        <p class="text-xs text-gray-500">{% settings_value "DATA_UPLOAD_MAX_MEMORY_SIZE" as max_size %}{% trans "Any file type supported." %} {% blocktrans with max_size=max_size|filesizeformat %}Max total upload size: {{ max_size }}{% endblocktrans %}</p>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1" id="file-add-more">{% trans "Click to add more files…" %}</p>
                 </div>
-                <p class="text-xs text-gray-500 mt-1" id="file-add-more">{% trans "Click to add more files…" %}</p>
-            </div>
-            <ul id="file-list" class="mt-2 space-y-1 hidden"></ul>
-            <p id="file-total" class="mt-1 text-xs text-gray-500 hidden"></p>
-            <p id="file-size-error" class="hidden mt-2 text-xs text-red-400"></p>
-        </div>
-
-        <!-- Receive mode description -->
-        <div id="receive-info" class="hidden rounded-lg bg-gray-800 border border-gray-700 p-5 space-y-2">
-            <p class="text-sm text-gray-300">{% icon "inbox-arrow-down" %} <strong class="text-white">{% trans "Receive mode" %}</strong> — {% trans "create a request for someone to send you a whisper." %}</p>
-            <p class="text-xs text-gray-500">{% trans "You'll get two links: a <strong>submit link</strong> to share with the sender, and a <strong>view link</strong> for you to retrieve the whisper once it's been submitted." %}</p>
-        </div>
-
-        {% if enable_receive_history %}
-        <!-- Opt-in local receive history (receive mode only) -->
-        <div id="receive-history-options" class="hidden space-y-3">
-            {% include "whispers/receive_history_toggle.html" %}
-            <div data-receive-history-when-enabled class="hidden">
-                <label for="receive-label" class="block text-sm font-medium text-gray-300 mb-1">
-                    {% trans "Label" %}
-                    <span class="text-gray-500">({% trans "optional" %})</span>
-                </label>
-                <input type="text" id="receive-label" maxlength="100" autocomplete="off"
-                    class="w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                    placeholder="{% trans 'e.g. AWS credentials from Bob' %}">
-                <p class="mt-1 text-xs text-gray-500">{% trans "Only stored in this browser to help you recognize the request." %}
-                    <a href="{% url 'whispers:receives' %}" class="text-brand-400 hover:text-brand-300 underline">{% trans "Manage saved receive requests" %}</a></p>
-            </div>
-        </div>
-        {% endif %}
-
-        <!-- Options row -->
-        <div class="flex flex-wrap gap-4 items-end">
-            <!-- Expiry -->
-            <div class="flex-1 min-w-[160px]">
-                <label for="expiry" class="block text-sm font-medium text-gray-300 mb-1">{% trans "Expires after" %}</label>
-                <select id="expiry"
-                    class="w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                    <option value="5m">{% trans "5 Minutes" %}</option>
-                    <option value="1h">{% trans "1 Hour" %}</option>
-                    <option value="1d" selected>{% trans "1 Day" %}</option>
-                    <option value="1w">{% trans "1 Week" %}</option>
-                    <option value="1M">{% trans "1 Month" %}</option>
-                </select>
+                <ul id="file-list" class="mt-2 space-y-1 hidden"></ul>
+                <p id="file-total" class="mt-1 text-xs text-gray-500 hidden"></p>
+                <p id="file-size-error" class="hidden mt-2 text-xs text-red-400"></p>
             </div>
 
-            <!-- Burn / max-views -->
-            <div class="flex-1 min-w-[180px]">
-                <label for="max-views" class="block text-sm font-medium text-gray-300 mb-1">
-                    {% trans "Destroy after" %}
-                    <span class="relative text-gray-500 text-xs cursor-help group/tip" onclick="event.preventDefault()">
-                        &#x3f;
-                        <span class="pointer-events-none invisible group-hover/tip:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 rounded-lg bg-gray-800 border border-gray-600 px-3 py-2 text-xs text-gray-300 shadow-lg z-10 transition-all duration-75">
-                            {% trans "The whisper is permanently destroyed after this many successful reveals. Helps detect link leaks: an unexpected destruction means it was viewed more times than you expected." %}
+            <!-- Receive mode description -->
+            <div id="receive-info" class="hidden space-y-2 py-2">
+                <p class="text-sm text-gray-300">{% icon "inbox-arrow-down" class="text-brand-400" %} <strong class="text-white">{% trans "Receive mode" %}</strong> — {% trans "create a request for someone to send you a whisper." %}</p>
+                <p class="text-xs leading-relaxed text-gray-400">{% trans "You'll get two links: a <strong>submit link</strong> to share with the sender, and a <strong>view link</strong> for you to retrieve the whisper once it's been submitted." %}</p>
+            </div>
+
+            {% if enable_receive_history %}
+            <!-- Opt-in local receive history (receive mode only) -->
+            <div id="receive-history-options" class="hidden space-y-3">
+                {% include "whispers/receive_history_toggle.html" %}
+                <div data-receive-history-when-enabled class="hidden">
+                    <label for="receive-label" class="block text-sm font-medium text-gray-300 mb-1">
+                        {% trans "Label" %}
+                        <span class="text-gray-500">({% trans "optional" %})</span>
+                    </label>
+                    <input type="text" id="receive-label" maxlength="100" autocomplete="off"
+                        class="w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                        placeholder="{% trans 'e.g. AWS credentials from Bob' %}">
+                    <p class="mt-1 text-xs text-gray-500">{% trans "Only stored in this browser to help you recognize the request." %}
+                        <a href="{% url 'whispers:receives' %}" class="text-brand-400 hover:text-brand-300 underline">{% trans "Manage saved receive requests" %}</a></p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="psst-envelope-pad space-y-5 !pt-0">
+            <!-- Options row -->
+            <div class="grid gap-5 sm:grid-cols-2 sm:gap-x-12">
+                <!-- Expiry: a stepped slider; data-values maps the slider position to the API value. -->
+                <div class="min-w-0" data-psst-range>
+                    <div class="psst-range-head">
+                        <label for="expiry" class="psst-label !mb-0">{% trans "Expires after" %}</label>
+                        <output for="expiry" class="psst-range-value" data-range-readout>{% trans "1 Day" %}</output>
+                    </div>
+                    <div class="psst-range">
+                        <input type="range" id="expiry" min="0" max="4" step="1" value="2"
+                            data-values="5m,1h,1d,1w,1M" aria-valuetext="{% trans "1 Day" %}">
+                        <div class="psst-range-ticks" aria-hidden="true">
+                            <span data-stop="{% trans "5 Minutes" %}"></span>
+                            <span data-stop="{% trans "1 Hour" %}"></span>
+                            <span data-stop="{% trans "1 Day" %}"></span>
+                            <span data-stop="{% trans "1 Week" %}"></span>
+                            <span data-stop="{% trans "1 Month" %}"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Burn / max-views: stops 1, 3, 5, 10 and unlimited; the number holds the exact count. -->
+                <div class="min-w-0" data-psst-range>
+                    {% trans "The whisper is permanently destroyed after this many successful reveals. Helps detect link leaks: an unexpected destruction means it was viewed more times than you expected." as max_views_tip %}
+                    <div class="psst-range-head">
+                        <div class="flex items-center gap-1.5">
+                            <label for="max-views" class="psst-label !mb-0">{% trans "Destroy after" %}</label>
+                            {% include "whispers/help_tip.html" with tip=max_views_tip tip_id="max-views-tip" tip_align="end" %}
+                        </div>
+                        <span class="psst-range-value">
+                            <input type="number" id="max-views-custom" min="1" max="100" value="1"
+                                class="psst-range-num" aria-label="{% trans "Number of views (1–100)" %}" title="{% trans "Number of views (1–100)" %}">
+                            <span data-range-readout></span>
                         </span>
-                    </span>
-                </label>
-                <select id="max-views"
-                    class="w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                    onchange="onMaxViewsChanged()">
-                    <option value="1" selected>{% trans "1 view (burn)" %}</option>
-                    <option value="3">{% trans "3 views" %}</option>
-                    <option value="5">{% trans "5 views" %}</option>
-                    <option value="10">{% trans "10 views" %}</option>
-                    <option value="custom">{% trans "Custom…" %}</option>
-                    <option value="0">{% trans "Unlimited (time-based only)" %}</option>
-                </select>
-                <input type="number" id="max-views-custom" min="1" max="100" value="3"
-                    class="hidden mt-2 w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                    placeholder="{% trans "Number of views (1–100)" %}">
+                    </div>
+                    <div class="psst-range">
+                        <input type="range" id="max-views" min="0" max="4" step="1" value="0"
+                            data-values="1,3,5,10,0"
+                            data-label-burn="{% trans "1 view (burn)" %}"
+                            data-label-unlimited="{% trans "Unlimited (time-based only)" %}">
+                        <div class="psst-range-ticks" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
-            <!-- Submit -->
-            <button id="encrypt-btn" onclick="handleCreate()"
-                class="px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-gray-950">
+            <!-- Advanced Options: while closed, a chip per setting shows its value and opens it. -->
+            <div class="psst-adv">
+            <details id="advanced-options" class="group">
+                <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-lg text-sm font-medium text-gray-400 transition select-none hover:text-white [&::-webkit-details-marker]:hidden">
+                    {% icon "chevron-right" class="size-4 transition-transform group-open:rotate-90" %}
+                    {% icon "cog-6-tooth" %} {% trans "Advanced Options" %}
+                </summary>
+                <div class="mt-5 grid gap-6 border-t border-gray-700/70 pt-5">
+                    <div>
+                        <label for="password" class="psst-label">
+                            {% trans "Password" %}
+                            <span class="psst-optional">({% trans "optional" %})</span>
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="password" id="password" autocomplete="off"
+                                class="psst-field flex-1 min-w-0"
+                                placeholder="{% trans "Use own password" %}">
+                            <button type="button" id="password-visibility-btn"
+                                data-label-show="{% trans "Show password" %}" data-label-hide="{% trans "Hide password" %}"
+                                class="psst-btn-quiet shrink-0 aria-pressed:border-brand-600 aria-pressed:bg-brand-600 aria-pressed:text-on-accent">
+                                {% icon "eye" %}
+                            </button>
+                            <button type="button" id="password-generate-btn"
+                                class="psst-btn-quiet shrink-0">
+                                {% icon "sparkles" %} {% trans "Generate" %}
+                            </button>
+                        </div>
+                        <p class="mt-1.5 text-xs leading-relaxed text-gray-400">{% trans "Use your own password for encryption instead of the randomly generated one in the url fragment. The recipient will need this password in addition to the link to decrypt the psst." %}</p>
+                        <div id="password-strength-wrapper" class="mt-3 rounded-lg border border-gray-700 bg-gray-900/70 px-3 py-2.5">
+                            <div class="mb-2 flex items-center justify-between gap-3">
+                                <p class="text-xs font-medium text-gray-400">{% trans "Password requirements" %}</p>
+                                <div id="password-strength-meter" class="psst-meter w-24" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                            </div>
+                            <ul id="password-strength" class="space-y-0.5 text-xs">
+                                <li data-state="neutral" data-rule="length" class="flex items-center gap-2 text-gray-500">
+                                    <span class="psst-strength-icon inline-flex w-4 justify-center" aria-hidden="true">{% icon "minus" class="psst-is-neutral" %}{% icon "check" class="psst-is-ok" %}{% icon "x-mark" class="psst-is-fail" %}</span>
+                                    <span>{% trans "At least 14 characters" %}</span>
+                                </li>
+                                <li data-state="neutral" data-rule="upper" class="flex items-center gap-2 text-gray-500">
+                                    <span class="psst-strength-icon inline-flex w-4 justify-center" aria-hidden="true">{% icon "minus" class="psst-is-neutral" %}{% icon "check" class="psst-is-ok" %}{% icon "x-mark" class="psst-is-fail" %}</span>
+                                    <span>{% trans "At least one uppercase letter (A–Z)" %}</span>
+                                </li>
+                                <li data-state="neutral" data-rule="lower" class="flex items-center gap-2 text-gray-500">
+                                    <span class="psst-strength-icon inline-flex w-4 justify-center" aria-hidden="true">{% icon "minus" class="psst-is-neutral" %}{% icon "check" class="psst-is-ok" %}{% icon "x-mark" class="psst-is-fail" %}</span>
+                                    <span>{% trans "At least one lowercase letter (a–z)" %}</span>
+                                </li>
+                                <li data-state="neutral" data-rule="digit" class="flex items-center gap-2 text-gray-500">
+                                    <span class="psst-strength-icon inline-flex w-4 justify-center" aria-hidden="true">{% icon "minus" class="psst-is-neutral" %}{% icon "check" class="psst-is-ok" %}{% icon "x-mark" class="psst-is-fail" %}</span>
+                                    <span>{% trans "At least one digit (0–9)" %}</span>
+                                </li>
+                                <li data-state="neutral" data-rule="special" class="flex items-center gap-2 text-gray-500">
+                                    <span class="psst-strength-icon inline-flex w-4 justify-center" aria-hidden="true">{% icon "minus" class="psst-is-neutral" %}{% icon "check" class="psst-is-ok" %}{% icon "x-mark" class="psst-is-fail" %}</span>
+                                    <span>{% trans "At least one special character (e.g. !@#$%&*)" %}</span>
+                                </li>
+                            </ul>
+                            <p id="password-strength-status" class="mt-1 text-xs text-gray-500"></p>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="allowed-cidr" class="psst-label">
+                            {% trans "Restrict by IP" %}
+                            <span class="psst-optional">({% trans "optional" %})</span>
+                        </label>
+                        <input type="text" id="allowed-cidr" autocomplete="off"
+                            class="psst-field"
+                            placeholder="{% trans "e.g. 203.0.113.5 or 10.0.0.0/24" %}">
+                        <p id="cidr-help-send" class="mt-1.5 text-xs leading-relaxed text-gray-400">{% trans "Only this IP/CIDR will be able to <strong>view</strong> the whisper. A bare IP is treated as /32." %}</p>
+                        <p id="cidr-help-receive" class="mt-1.5 text-xs leading-relaxed text-gray-400 hidden">{% trans "Only this IP/CIDR will be able to <strong>submit</strong> a whisper. A bare IP is treated as /32." %}</p>
+                    </div>
+                    {% if enable_auth %}
+                    <div id="auth-options" class="space-y-2">
+                        {% if not force_auth_view %}
+                        {% trans "The person viewing this whisper must be signed in." as auth_view_tip %}
+                        <div class="flex items-center gap-2">
+                            <label class="flex items-center gap-2 cursor-pointer select-none">
+                                <input type="checkbox" id="require-auth-view" class="rounded bg-gray-700 border-gray-600 text-brand-500 focus:ring-brand-500 focus:ring-offset-gray-900">
+                                <span class="text-sm text-gray-300">{% trans "Require authentication to view" %}</span>
+                            </label>
+                            {% include "whispers/help_tip.html" with tip=auth_view_tip tip_id="auth-view-tip" %}
+                        </div>
+                        {% endif %}
+                        {% if not force_auth_submit %}
+                        {% trans "The person submitting a whisper to this request must be signed in." as auth_submit_tip %}
+                        <div id="require-auth-submit-label" class="hidden flex items-center gap-2">
+                            <label class="flex items-center gap-2 cursor-pointer select-none">
+                                <input type="checkbox" id="require-auth-submit" class="rounded bg-gray-700 border-gray-600 text-brand-500 focus:ring-brand-500 focus:ring-offset-gray-900">
+                                <span class="text-sm text-gray-300">{% trans "Require authentication to submit" %}</span>
+                            </label>
+                            {% include "whispers/help_tip.html" with tip=auth_submit_tip tip_id="auth-submit-tip" %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    {% if enable_receive_access %}
+                    <div id="receive-access-options" class="hidden space-y-3">
+                        <label class="flex items-center gap-2 select-none">
+                            <input type="checkbox" id="creator-only" {% if default_receive_access %}checked{% endif %} {% if force_receive_access %}disabled title="{% trans 'Restricted receive access is required.' %}"{% endif %}
+                                onchange="document.getElementById('receive-reader-emails').classList.toggle('hidden', !this.checked); document.getElementById('allowed-reader-emails').disabled = !this.checked"
+                                class="rounded bg-gray-700 border-gray-600 text-brand-500 focus:ring-brand-500 focus:ring-offset-gray-900">
+                            <span class="text-sm text-gray-300">{% trans "Only me and approved readers" %}</span>
+                        </label>
+                        <div id="receive-reader-emails" {% if not default_receive_access %}class="hidden"{% endif %}>
+                            <label for="allowed-reader-emails" class="psst-label">{% trans "Additional readers (verified primary emails)" %}</label>
+                            <textarea id="allowed-reader-emails" rows="3" autocomplete="off" {% if not default_receive_access %}disabled{% endif %}
+                                class="psst-field"
+                                placeholder="{% trans 'recipient@example.com' %}"></textarea>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if enable_email %}
+                    <div>
+                        <label for="notify-email" class="psst-label">
+                            <span id="notify-email-label-send">{% trans "Notify recipient" %}</span>
+                            <span id="notify-email-label-receive" class="hidden">{% trans "Notify me when submitted" %}</span>
+                            <span class="psst-optional">({% trans "optional" %})</span>
+                        </label>
+                        <input type="email" id="notify-email" autocomplete="email"
+                            class="psst-field"
+                            placeholder="{% trans "recipient@example.com" %}"
+                            data-user-email="{% if request.user.is_authenticated and request.user.email %}{{ request.user.email }}{% endif %}">
+                        <p id="notify-help-send" class="mt-1.5 text-xs leading-relaxed text-gray-400">{% trans "The recipient will be emailed a notification that a whisper is waiting. <strong>The email will NOT contain the decryption key</strong> — you must share the full link (with the key) separately. <strong>This option is not recommended, as it will most likely confuse the recipient more than just sending it directly on other channels</strong>" %}</p>
+                        <p id="notify-help-receive" class="mt-1.5 text-xs leading-relaxed text-gray-400 hidden">{% trans "You will be emailed when someone submits a whisper to your request. <strong>The email will NOT contain the decryption key</strong> — use the view link you saved when creating the request." %}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </details>
+            <div id="advanced-summary" class="psst-adv-chips" role="group" aria-label="{% trans "Advanced Options" %}">
+                <button type="button" class="psst-adv-chip" data-adv-chip="password" data-adv-target="password">{% icon "key" %}<span data-chip-text></span></button>
+                <button type="button" class="psst-adv-chip" data-adv-chip="network" data-adv-target="allowed-cidr">{% icon "globe-alt" %}<span data-chip-text></span></button>
+                {% if enable_auth %}
+                <button type="button" class="psst-adv-chip" data-adv-chip="sign-in"
+                    data-forced-view="{{ force_auth_view|yesno:"1," }}" data-forced-submit="{{ force_auth_submit|yesno:"1," }}">{% icon "user-circle" %}<span data-chip-text></span></button>
+                {% endif %}
+                {% if enable_receive_access %}
+                <button type="button" class="psst-adv-chip hidden" data-adv-chip="readers" data-adv-target="creator-only">{% icon "user-group" %}<span data-chip-text></span></button>
+                {% endif %}
+                {% if enable_email %}
+                <button type="button" class="psst-adv-chip" data-adv-chip="email" data-adv-target="notify-email">{% icon "envelope" %}<span data-chip-text></span></button>
+                {% endif %}
+            </div>
+            </div>
+        </div>
+
+        <!-- The seal line: the gold strip prints along it when the whisper is sealed. -->
+        <div class="psst-strip psst-strip-unsealed mx-4 mb-6 justify-between gap-3 sm:mx-7" data-seal>
+            <span class="psst-seal-tab ml-2 min-w-0 truncate sm:ml-4" data-seal-label>{% trans "1 view (burn)" %}</span>
+            <button id="encrypt-btn" onclick="handleCreate()" class="psst-btn mr-2 shrink-0 whitespace-nowrap sm:mr-4">
                 {% icon "lock-closed" %} <span data-btn-label>{% trans "Encrypt & Share" %}</span>
             </button>
-            <button id="request-btn" onclick="handleCreateRequest()" class="hidden px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-gray-950">
+            <button id="request-btn" onclick="handleCreateRequest()" class="psst-btn mr-2 shrink-0 whitespace-nowrap hidden sm:mr-4">
                 {% icon "link" %} <span data-btn-label>{% trans "Create Request" %}</span>
             </button>
         </div>
-
-        <!-- Advanced Options -->
-        <details id="advanced-options" class="group">
-            <summary class="cursor-pointer text-sm text-gray-400 hover:text-white transition select-none">
-                {% icon "cog-6-tooth" %} {% trans "Advanced Options" %}
-            </summary>
-            <div class="mt-3 space-y-3 rounded-lg bg-gray-800/50 border border-gray-700 p-4">
-                <div>
-                    <label for="password" class="block text-sm font-medium text-gray-300 mb-1">
-                        {% trans "Password" %}
-                        <span class="text-gray-500">({% trans "optional" %})</span>
-                    </label>
-                    <div class="flex gap-2">
-                        <input type="password" id="password" autocomplete="off"
-                            class="flex-1 min-w-0 rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                            placeholder="{% trans "Use own password" %}">
-                        <button type="button" id="password-visibility-btn"
-                            data-label-show="{% trans "Show password" %}" data-label-hide="{% trans "Hide password" %}"
-                            class="shrink-0 px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 aria-pressed:bg-brand-600 aria-pressed:hover:bg-brand-500 text-white aria-pressed:text-on-accent text-sm font-medium transition">
-                            {% icon "eye" %}
-                        </button>
-                        <button type="button" id="password-generate-btn"
-                            class="shrink-0 px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium transition">
-                            {% icon "sparkles" %} {% trans "Generate" %}
-                        </button>
-                    </div>
-                    <p class="mt-1 text-xs text-gray-500">{% trans "Use your own password for encryption instead of the randomly generated one in the url fragment. The recipient will need this password in addition to the link to decrypt the psst." %}</p>
-                    <div id="password-strength-wrapper" class="mt-2 rounded-lg bg-gray-900/50 border border-gray-700 px-3 py-2">
-                        <p class="text-xs font-medium text-gray-400 mb-1">{% trans "Password requirements" %}</p>
-                        <ul id="password-strength" class="space-y-0.5 text-xs">
-                            <li data-rule="length" class="flex items-center gap-2 text-gray-500">
-                                <span class="psst-strength-icon inline-block w-4 text-center font-mono">·</span>
-                                <span>{% trans "At least 14 characters" %}</span>
-                            </li>
-                            <li data-rule="upper" class="flex items-center gap-2 text-gray-500">
-                                <span class="psst-strength-icon inline-block w-4 text-center font-mono">·</span>
-                                <span>{% trans "At least one uppercase letter (A–Z)" %}</span>
-                            </li>
-                            <li data-rule="lower" class="flex items-center gap-2 text-gray-500">
-                                <span class="psst-strength-icon inline-block w-4 text-center font-mono">·</span>
-                                <span>{% trans "At least one lowercase letter (a–z)" %}</span>
-                            </li>
-                            <li data-rule="digit" class="flex items-center gap-2 text-gray-500">
-                                <span class="psst-strength-icon inline-block w-4 text-center font-mono">·</span>
-                                <span>{% trans "At least one digit (0–9)" %}</span>
-                            </li>
-                            <li data-rule="special" class="flex items-center gap-2 text-gray-500">
-                                <span class="psst-strength-icon inline-block w-4 text-center font-mono">·</span>
-                                <span>{% trans "At least one special character (e.g. !@#$%&*)" %}</span>
-                            </li>
-                        </ul>
-                        <p id="password-strength-status" class="mt-1 text-xs text-gray-500"></p>
-                    </div>
-                </div>
-                <div>
-                    <label for="allowed-cidr" class="block text-sm font-medium text-gray-300 mb-1">
-                        {% trans "Restrict by IP" %}
-                        <span class="text-gray-500">({% trans "optional" %})</span>
-                    </label>
-                    <input type="text" id="allowed-cidr" autocomplete="off"
-                        class="w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                        placeholder="{% trans "e.g. 203.0.113.5 or 10.0.0.0/24" %}">
-                    <p id="cidr-help-send" class="mt-1 text-xs text-gray-500">{% trans "Only this IP/CIDR will be able to <strong>view</strong> the whisper. A bare IP is treated as /32." %}</p>
-                    <p id="cidr-help-receive" class="mt-1 text-xs text-gray-500 hidden">{% trans "Only this IP/CIDR will be able to <strong>submit</strong> a whisper. A bare IP is treated as /32." %}</p>
-                </div>
-                {% if enable_auth %}
-                <div id="auth-options" class="space-y-2">
-                    {% if not force_auth_view %}
-                    <label class="flex items-center gap-2 cursor-pointer select-none">
-                        <input type="checkbox" id="require-auth-view" class="rounded bg-gray-700 border-gray-600 text-brand-500 focus:ring-brand-500 focus:ring-offset-gray-900">
-                        <span class="text-sm text-gray-300">{% trans "Require authentication to view" %}</span>
-                        <span class="relative text-gray-500 text-xs cursor-help group/tip" onclick="event.preventDefault()">
-                            &#x3f;
-                            <span class="pointer-events-none invisible group-hover/tip:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 rounded-lg bg-gray-800 border border-gray-600 px-3 py-2 text-xs text-gray-300 shadow-lg z-10 transition-all duration-75">
-                                {% trans "The person viewing this whisper must be signed in." %}
-                            </span>
-                        </span>
-                    </label>
-                    {% endif %}
-                    {% if not force_auth_submit %}
-                    <label id="require-auth-submit-label" class="hidden flex items-center gap-2 cursor-pointer select-none">
-                        <input type="checkbox" id="require-auth-submit" class="rounded bg-gray-700 border-gray-600 text-brand-500 focus:ring-brand-500 focus:ring-offset-gray-900">
-                        <span class="text-sm text-gray-300">{% trans "Require authentication to submit" %}</span>
-                        <span class="relative text-gray-500 text-xs cursor-help group/tip" onclick="event.preventDefault()">
-                            &#x3f;
-                            <span class="pointer-events-none invisible group-hover/tip:visible absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 rounded-lg bg-gray-800 border border-gray-600 px-3 py-2 text-xs text-gray-300 shadow-lg z-10 transition-all duration-75">
-                                {% trans "The person submitting a whisper to this request must be signed in." %}
-                            </span>
-                        </span>
-                    </label>
-                    {% endif %}
-                </div>
-                {% endif %}
-                {% if enable_receive_access %}
-                <div id="receive-access-options" class="hidden space-y-3">
-                    <label class="flex items-center gap-2 select-none">
-                        <input type="checkbox" id="creator-only" {% if default_receive_access %}checked{% endif %} {% if force_receive_access %}disabled title="{% trans 'Restricted receive access is required.' %}"{% endif %}
-                            onchange="document.getElementById('receive-reader-emails').classList.toggle('hidden', !this.checked); document.getElementById('allowed-reader-emails').disabled = !this.checked"
-                            class="rounded bg-gray-700 border-gray-600 text-brand-500 focus:ring-brand-500 focus:ring-offset-gray-900">
-                        <span class="text-sm text-gray-300">{% trans "Only me and approved readers" %}</span>
-                    </label>
-                    <div id="receive-reader-emails" {% if not default_receive_access %}class="hidden"{% endif %}>
-                        <label for="allowed-reader-emails" class="block text-sm font-medium text-gray-300 mb-1">{% trans "Additional readers (verified primary emails)" %}</label>
-                        <textarea id="allowed-reader-emails" rows="3" autocomplete="off" {% if not default_receive_access %}disabled{% endif %}
-                            class="w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                            placeholder="{% trans 'recipient@example.com' %}"></textarea>
-                    </div>
-                </div>
-                {% endif %}
-                {% if enable_email %}
-                <div>
-                    <label for="notify-email" class="block text-sm font-medium text-gray-300 mb-1">
-                        <span id="notify-email-label-send">{% trans "Notify recipient" %}</span>
-                        <span id="notify-email-label-receive" class="hidden">{% trans "Notify me when submitted" %}</span>
-                        <span class="text-gray-500">({% trans "optional" %})</span>
-                    </label>
-                    <input type="email" id="notify-email" autocomplete="email"
-                        class="w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-3 py-2 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                        placeholder="{% trans "recipient@example.com" %}"
-                        data-user-email="{% if request.user.is_authenticated and request.user.email %}{{ request.user.email }}{% endif %}">
-                    <p id="notify-help-send" class="mt-1 text-xs text-gray-500">{% trans "The recipient will be emailed a notification that a whisper is waiting. <strong>The email will NOT contain the decryption key</strong> — you must share the full link (with the key) separately. <strong>This option is not recommended, as it will most likely confuse the recipient more than just sending it directly on other channels</strong>" %}</p>
-                    <p id="notify-help-receive" class="mt-1 text-xs text-gray-500 hidden">{% trans "You will be emailed when someone submits a whisper to your request. <strong>The email will NOT contain the decryption key</strong> — use the view link you saved when creating the request." %}</p>
-                </div>
-                {% endif %}
-            </div>
-        </details>
     </div>
 
     <!-- Result (hidden initially) -->
-    <div id="result" class="hidden space-y-4">
-        <div class="rounded-lg bg-gray-800 border border-gray-700 p-6 space-y-3">
-            <h2 class="text-lg font-semibold text-brand-400">{% icon "check-circle" %} {% trans "Whisper created!" %}</h2>
-            <p class="text-sm text-gray-400">{% trans "Share this link. The decryption key is in the URL fragment and is <strong>never sent to the server</strong>." %}</p>
-            <div class="flex gap-2">
-                <input id="result-url" type="text" readonly
-                    class="flex-1 rounded-lg bg-gray-900 border border-gray-600 text-gray-100 px-3 py-2 font-mono text-sm focus:outline-none">
-                <button onclick="copyUrl()" id="copy-btn"
-                    class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium transition">
-                    {% trans "Copy" %}
+    <div id="result" class="hidden space-y-5" data-motion="open" data-sealed>
+        <div class="psst-envelope overflow-hidden">
+            <div class="psst-envelope-pad space-y-4">
+            <h2 class="flex items-center gap-2 text-xl font-semibold text-white">{% icon "check-circle" class="text-brand-400" %} {% trans "Whisper created!" %}</h2>
+            <p class="text-sm leading-relaxed text-gray-400">{% trans "Share this link. The decryption key is in the URL fragment and is <strong>never sent to the server</strong>." %}</p>
+<div class="psst-window">
+                <input id="result-url" type="text" readonly class="sr-only">
+                <p class="psst-link-print" data-link-print="result-url" aria-hidden="true"></p>
+                <button onclick="copyUrl()" id="copy-btn" class="psst-btn psst-btn-sm shrink-0 text-sm sm:self-start">
+                    {% icon "check" class="psst-copy-check" %}<span data-copy-label>{% trans "Copy" %}</span>
                 </button>
             </div>
-            <div id="password-notice" class="hidden text-sm text-brand-300">
+            <div id="password-notice" class="hidden text-sm text-gray-300">
                 {% icon "key" %} {% trans "This whisper is password-protected. The recipient will need the password to decrypt it." %}
             </div>
-            <div id="burn-warning" class="hidden text-sm text-amber-400">
-                {% icon "exclamation-triangle" %} <span id="burn-warning-text">{% trans "This whisper will be destroyed after being viewed once." %}</span>
+
+            </div>
+            <div class="psst-strip mx-4 mb-5 sm:mx-7">
+                <div id="burn-warning" class="hidden psst-seal-tab ml-4 !normal-case !tracking-normal sm:ml-6">
+                    {% icon "fire" class="size-3.5" %} <span id="burn-warning-text">{% trans "This whisper will be destroyed after being viewed once." %}</span>
+                </div>
             </div>
         </div>
-        <button onclick="location.reload()"
-            class="text-sm text-gray-400 hover:text-white transition underline">
+        <button onclick="location.reload()" class="psst-link">
             {% trans "Create another whisper" %}
         </button>
     </div>
 
     <!-- Receive result (hidden initially) -->
-    <div id="receive-result" class="hidden space-y-4">
-        <div class="rounded-lg bg-gray-800 border border-gray-700 p-6 space-y-4">
-            <h2 class="text-lg font-semibold text-brand-400">{% icon "check-circle" %} {% trans "Request created!" %}</h2>
-            <p class="text-sm text-gray-400">{% trans "Share the <strong>submit link</strong> with the person who should send you a whisper. Use the <strong>view link</strong> to retrieve it once they've submitted." %}</p>
+    <div id="receive-result" class="hidden space-y-5" data-motion="open" data-sealed>
+        <div class="psst-envelope overflow-hidden">
+            <div class="psst-envelope-pad space-y-5">
+            <h2 class="flex items-center gap-2 text-xl font-semibold text-white">{% icon "check-circle" class="text-brand-400" %} {% trans "Request created!" %}</h2>
+            <p class="text-sm leading-relaxed text-gray-400">{% trans "Share the <strong>submit link</strong> with the person who should send you a whisper. Use the <strong>view link</strong> to retrieve it once they've submitted." %}</p>
 
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">{% icon "paper-airplane" %} {% trans "Submit link — share this with the sender" %}</label>
-                    <div class="flex gap-2">
-                        <input id="submit-url" type="text" readonly
-                            class="flex-1 rounded-lg bg-gray-900 border border-gray-600 text-gray-100 px-3 py-2 font-mono text-sm focus:outline-none">
-                        <button onclick="copyLink('submit-url', 'copy-submit-btn')" id="copy-submit-btn"
-                            class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium transition">
-                            {% trans "Copy" %}
-                        </button>
-                    </div>
+            <div class="overflow-hidden rounded-xl border border-gray-700">
+                <div class="p-4">
+                    <p class="mb-2 flex items-center gap-2 text-sm font-semibold text-white">{% icon "paper-airplane" class="text-brand-400" %} {% trans "Submit link — share this with the sender" %}</p>
+                    <div class="psst-window">
+                    <input id="submit-url" type="text" readonly class="sr-only">
+                    <p class="psst-link-print" data-link-print="submit-url" aria-hidden="true"></p>
+                    <button onclick="copyLink('submit-url', 'copy-submit-btn')" id="copy-submit-btn" class="psst-btn psst-btn-sm shrink-0 text-sm sm:self-start">
+                        {% icon "check" class="psst-copy-check" %}<span data-copy-label>{% trans "Copy" %}</span>
+                    </button>
                 </div>
-                <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">{% icon "eye" %} {% trans "View link — for you to retrieve the whisper" %}</label>
-                    <div class="flex gap-2">
-                        <input id="view-url" type="text" readonly
-                            class="flex-1 rounded-lg bg-gray-900 border border-gray-600 text-gray-100 px-3 py-2 font-mono text-sm focus:outline-none">
-                        <button onclick="copyLink('view-url', 'copy-view-btn')" id="copy-view-btn"
-                            class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium transition">
-                            {% trans "Copy" %}
-                        </button>
-                    </div>
+                </div>
+                <div class="border-t border-dashed border-gray-600 bg-gray-950/60 p-4">
+                    <p class="mb-2 flex items-center gap-2 text-sm font-semibold text-white">{% icon "key" class="text-gray-300" %} {% trans "View link — for you to retrieve the whisper" %}</p>
+                    <div class="psst-window">
+                    <input id="view-url" type="text" readonly class="sr-only">
+                    <p class="psst-link-print" data-link-print="view-url" aria-hidden="true"></p>
+                    <button onclick="copyLink('view-url', 'copy-view-btn')" id="copy-view-btn" class="psst-btn-quiet shrink-0 text-sm sm:self-start">
+                        {% icon "check" class="psst-copy-check" %}<span data-copy-label>{% trans "Copy" %}</span>
+                    </button>
+                </div>
                 </div>
             </div>
 
-            <div id="receive-password-notice" class="hidden text-sm text-brand-300">
+            <div id="receive-password-notice" class="hidden text-sm text-gray-300">
                 {% icon "key" %} {% trans "This request is password-protected. You will need the password to open the view link. Do not share it with the sender." %}
             </div>
-            <div id="receive-burn-warning" class="hidden text-sm text-amber-400">
-                {% icon "exclamation-triangle" %} <span id="receive-burn-warning-text">{% trans "The whisper will be destroyed after you view it once." %}</span>
-            </div>
+
             {% if enable_receive_history %}
-            <div id="receive-history-saved" class="hidden text-sm text-brand-300">
+            <div id="receive-history-saved" class="hidden text-sm text-gray-300">
                 {% icon "inbox-stack" %} {% trans "Saved in this browser." %}
                 <a href="{% url 'whispers:receives' %}" class="underline hover:text-brand-200">{% trans "Manage saved receive requests" %}</a>
             </div>
             {% endif %}
+            </div>
+            <div class="psst-strip mx-4 mb-5 sm:mx-7">
+                <div id="receive-burn-warning" class="hidden psst-seal-tab ml-4 !normal-case !tracking-normal sm:ml-6">
+                    {% icon "fire" class="size-3.5" %} <span id="receive-burn-warning-text">{% trans "The whisper will be destroyed after you view it once." %}</span>
+                </div>
+            </div>
         </div>
-        <button onclick="location.reload()"
-            class="text-sm text-gray-400 hover:text-white transition underline">
+        <button onclick="location.reload()" class="psst-link">
             {% trans "Create another whisper" %}
         </button>
     </div>
 
     <!-- Error -->
-    <div id="error" class="hidden rounded-lg bg-red-900/30 border border-red-800 p-4 text-red-300 text-sm"></div>
+    <div id="error" role="alert" class="hidden psst-notice psst-notice-error"></div>
 </div>
 
 <!-- Secret generator -->
 <dialog id="secret-generator" aria-labelledby="secret-generator-title"
-    class="fixed inset-0 m-auto h-fit w-[calc(100%-2rem)] max-w-lg max-h-[calc(100%-2rem)] overflow-y-auto rounded-xl bg-gray-900 border border-gray-700 text-gray-100 p-0 shadow-2xl backdrop:bg-black/70">
+    class="fixed inset-0 m-auto h-fit w-[calc(100%-2rem)] max-w-lg max-h-[calc(100%-2rem)] overflow-y-auto rounded-2xl bg-gray-900 border border-gray-700 text-gray-100 p-0 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)] backdrop:bg-gray-950/80 backdrop:backdrop-blur-sm">
     <div class="p-5 space-y-4">
         <div class="flex items-start justify-between gap-4">
             <div>
@@ -373,13 +402,11 @@
                 class="shrink-0 rounded-lg px-2 py-1 text-gray-400 hover:text-white hover:bg-gray-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">{% icon "x-mark" %}</button>
         </div>
 
-        <div role="tablist" aria-label="{% trans "Secret type" %}" class="flex gap-2">
-            <button type="button" role="tab" id="sg-tab-password" data-sg-tab="password" aria-controls="sg-panel-password"
-                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-on-accent transition">
+        <div role="tablist" aria-label="{% trans "Secret type" %}" class="psst-seg">
+            <button type="button" role="tab" id="sg-tab-password" data-sg-tab="password" aria-controls="sg-panel-password" aria-selected="true">
                 {% icon "hashtag" %} {% trans "Password" %}
             </button>
-            <button type="button" role="tab" id="sg-tab-passphrase" data-sg-tab="passphrase" aria-controls="sg-panel-passphrase"
-                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-gray-800 text-gray-400 hover:text-white transition">
+            <button type="button" role="tab" id="sg-tab-passphrase" data-sg-tab="passphrase" aria-controls="sg-panel-passphrase" aria-selected="false">
                 {% icon "book-open" %} {% trans "Passphrase" %}
             </button>
         </div>
@@ -525,9 +552,6 @@
 {% settings_value "DATA_UPLOAD_MAX_MEMORY_SIZE" as max_upload_size %}
 <script>window.PSST_MAX_UPLOAD_SIZE = {{ max_upload_size }};</script>
 <div id="password-strength-labels" class="hidden" aria-hidden="true"
-    data-ok="&#x2713;"
-    data-fail="&#x2717;"
-    data-neutral="&#xb7;"
     data-status-empty="{% trans "Leave blank to share without a password." %}"
     data-status-ok="{% trans "Strong password — all requirements met." %}"
     data-status-missing="{% trans "{count} of 5 requirements still missing." %}"></div>
@@ -539,6 +563,7 @@
 <script src="{% static 'js/rich-text.min.js' %}"></script>
 {% endif %}
 <script src="{% static 'js/crypto.min.js' %}"></script>
+<script src="{% static 'js/whisper-options.min.js' %}"></script>
 <script>
     (function () {
         var generator = window.PsstSecretGenerator;
@@ -576,6 +601,7 @@
             inputEl: input,
             listEl: list,
             statusEl: status,
+            meterEl: document.getElementById('password-strength-meter'),
             criteriaLabels: labels,
             buttons: [
                 document.getElementById('encrypt-btn'),
@@ -602,8 +628,8 @@
         const requestBtn = document.getElementById('request-btn');
 
         if (dir === 'receive') {
-            tabReceive.className = tabReceive.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
-            tabSend.className = tabSend.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
+            tabReceive.setAttribute('aria-pressed', 'true');
+            tabSend.setAttribute('aria-pressed', 'false');
             contentToggle.classList.add('hidden');
             textMode.classList.add('hidden');
             fileMode.classList.add('hidden');
@@ -616,8 +642,8 @@
             if (authSubmitLabel) authSubmitLabel.classList.remove('hidden');
             toggleEmailLabels('receive');
         } else {
-            tabSend.className = tabSend.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
-            tabReceive.className = tabReceive.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
+            tabSend.setAttribute('aria-pressed', 'true');
+            tabReceive.setAttribute('aria-pressed', 'false');
             contentToggle.classList.remove('hidden');
             textMode.classList.remove('hidden');
             receiveInfo.classList.add('hidden');
@@ -629,6 +655,14 @@
             if (authSubmitLabel) authSubmitLabel.classList.add('hidden');
             toggleEmailLabels('send');
         }
+        syncSecretGenerator();
+    }
+
+    // The secret generator fills the text field, so it shows only while sending text.
+    function syncSecretGenerator() {
+        const group = document.getElementById('generate-secret-group');
+        const textShown = !document.getElementById('text-mode').classList.contains('hidden');
+        if (group) group.hidden = !textShown;
     }
 
     function toggleEmailLabels(mode) {
@@ -655,11 +689,34 @@
     function copyLink(inputId, btnId) {
         const urlInput = document.getElementById(inputId);
         navigator.clipboard.writeText(urlInput.value).then(() => {
-            const btn = document.getElementById(btnId);
-            btn.textContent = '{% trans "Copied!" %}';
-            setTimeout(() => btn.textContent = '{% trans "Copy" %}', 2000);
+            markCopied(document.getElementById(btnId), '{% trans "Copied!" %}', '{% trans "Copy" %}');
         });
     }
+
+    // Prints a result link with its fragment (the key) dimmed, once the result is shown.
+    function printLinks() {
+        document.querySelectorAll('[data-link-print]').forEach(out => {
+            const value = document.getElementById(out.dataset.linkPrint).value;
+            if (!value) return;
+            const hash = value.indexOf('#');
+            const address = document.createElement('span');
+            address.textContent = hash < 0 ? value : value.slice(0, hash);
+            out.replaceChildren(address);
+            if (hash >= 0) {
+                const key = document.createElement('span');
+                key.dataset.linkKey = '';
+                key.textContent = value.slice(hash);
+                out.append(key);
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        ['result', 'receive-result'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) new MutationObserver(printLinks).observe(el, { attributes: true, attributeFilter: ['class'] });
+        });
+    });
 
     function switchMode(mode) {
         const textMode = document.getElementById('text-mode');
@@ -669,24 +726,18 @@
         if (mode === 'file') {
             textMode.classList.add('hidden');
             fileMode.classList.remove('hidden');
-            tabFile.className = tabFile.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
-            tabText.className = tabText.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
+            tabFile.setAttribute('aria-pressed', 'true');
+            tabText.setAttribute('aria-pressed', 'false');
         } else {
             fileMode.classList.add('hidden');
             textMode.classList.remove('hidden');
-            tabText.className = tabText.className.replace('bg-gray-800 text-gray-400 hover:text-white', 'bg-brand-600 text-on-accent');
-            tabFile.className = tabFile.className.replace('bg-brand-600 text-on-accent', 'bg-gray-800 text-gray-400 hover:text-white');
+            tabText.setAttribute('aria-pressed', 'true');
+            tabFile.setAttribute('aria-pressed', 'false');
         }
+        syncSecretGenerator();
     }
 
     // onFileSelected, addFiles, formatSize are provided by crypto.js.
-
-    function onMaxViewsChanged() {
-        const sel = document.getElementById('max-views');
-        const custom = document.getElementById('max-views-custom');
-        if (!sel || !custom) return;
-        custom.classList.toggle('hidden', sel.value !== 'custom');
-    }
 
     // Drag and drop
     document.addEventListener('DOMContentLoaded', () => {

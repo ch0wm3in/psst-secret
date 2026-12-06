@@ -262,13 +262,10 @@ def test_confirmation_does_not_consume_a_view(page, create_whisper):
     expect(page.locator("#decrypted-content")).to_be_visible()
 
 
-@pytest.mark.parametrize("limit", ["3", "custom", "0"])
-def test_view_limits(page, create_whisper, limit):
-    fields = {"max_views": limit}
-    if limit == "custom":
-        fields["max_views_custom"] = 2
-    url = create_whisper(**fields)
-    max_views = 2 if limit == "custom" else int(limit)
+# 3 and 0 (unlimited) are slider stops; 2 is typed as an exact count.
+@pytest.mark.parametrize("max_views", [3, 2, 0])
+def test_view_limits(page, create_whisper, max_views):
+    url = create_whisper(max_views=max_views)
     reveals = max_views or 3
     for count in range(1, reveals + 1):
         _reveal(page, url)

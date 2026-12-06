@@ -509,6 +509,7 @@ class RevealWhisperView(APIView):
                 "reveal_url": request.path,
                 "password_protected": bool(crypto.get("salt")),
                 "legacy_reveal": not crypto.get("reveal_token_hash"),
+                "views_left": max(whisper.max_views - redis_store.get_view_count(whisper_id), 0),
                 **_receive_access_context(request, whisper),
             },
         )
