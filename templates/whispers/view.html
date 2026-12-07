@@ -3,120 +3,104 @@
 
 {% block title %}{{ brand_name }} — {% trans "View Whisper" %}{% endblock %}
 
+{% block extra_head %}{% include "whispers/reveal_transition.html" %}{% endblock %}
+
 {% block content %}
 {% settings_value "PSST_ENABLE_RICH_TEXT" as rich_text %}
-<div class="space-y-6">
-    <!-- Password prompt (shown when paste is password-protected) -->
-    <div id="password-prompt" class="hidden space-y-4">
-        <div class="rounded-lg bg-gray-800 border border-gray-700 p-6 space-y-4">
-            <h2 class="text-lg font-semibold text-brand-400">{% icon "key" %} {% trans "Password Required" %}</h2>
-            <p class="text-sm text-gray-400">{% trans "This whisper is password-protected. Enter the password to decrypt." %}</p>
-            <input type="password" id="view-password" autocomplete="off"
-                class="w-full rounded-lg bg-gray-900 border border-gray-600 text-gray-100 px-3 py-2 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
-                placeholder="{% trans "Enter password…" %}">
-            <button onclick="decryptWithPassword()"
-                class="px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent font-semibold transition">
-                {% trans "Decrypt" %}
-            </button>
-            <p id="password-error" class="hidden text-sm text-red-400"></p>
-        </div>
-    </div>
+<div class="psst-state !max-w-2xl" data-view-transition>
+    <!-- The same envelope as the confirmation: its strip is torn off and the window now holds the whisper. -->
+    <div class="psst-envelope overflow-hidden">
+        <div class="psst-envelope-pad pb-4">
+            <h1 id="view-heading" class="text-2xl sm:text-3xl font-bold text-white">{% trans "Decrypted Whisper" %}</h1>
+            {% if burn_after_read %}
+            <p id="burned-notice" class="mt-3 hidden items-start gap-2 leading-relaxed text-amber-300">{% icon "fire" class="mt-1 size-4 shrink-0" %} {% trans "This whisper has been burned — it can never be viewed again." %}</p>
+            {% endif %}
 
-    <!-- Decrypting spinner -->
-    <div id="decrypting" class="hidden text-center py-12 space-y-3">
-        <div class="inline-block h-8 w-8 animate-spin rounded-full border-4 border-brand-400 border-r-transparent"></div>
-        <p class="text-gray-400">{% trans "Decrypting…" %}</p>
-    </div>
+            <div id="reveal-window" class="psst-sealed-window mt-6">
+                <!-- Decrypting -->
+                <p id="decrypting" class="hidden psst-sealed-note">
+                    <span class="inline-block size-4 animate-spin rounded-full border-2 border-brand-400 border-r-transparent motion-reduce:animate-none" aria-hidden="true"></span>
+                    {% trans "Decrypting…" %}
+                </p>
 
-    <!-- Decrypted content (text) -->
-    <div id="decrypted-container" class="hidden space-y-4">
-        {% if burn_after_read %}
-        <div class="rounded-lg bg-amber-900/30 border border-amber-700 px-4 py-3 text-sm text-amber-300">
-            {% icon "fire" %} {% trans "This whisper has been burned — it can never be viewed again." %}
-        </div>
-        {% endif %}
-        <div id="view-count-banner-text" class="hidden rounded-lg bg-gray-800/60 border border-gray-700 px-4 py-2 text-xs text-gray-300"></div>
+                <!-- Password prompt (password-protected whispers) -->
+                <div id="password-prompt" class="hidden psst-window-panel" data-motion="open">
+                    <p class="flex items-start gap-2 text-sm text-gray-300">{% icon "key" class="mt-0.5 size-4 shrink-0 text-gray-400" %} {% trans "This whisper is password-protected. Enter the password to decrypt." %}</p>
+                    <div class="flex gap-2">
+                        <input type="password" id="view-password" autocomplete="off"
+                            aria-label="{% trans "Password" %}"
+                            class="psst-field min-w-0 flex-1"
+                            placeholder="{% trans "Enter password…" %}"
+                            onkeydown="if (event.key === 'Enter') decryptWithPassword()">
+                        <button onclick="decryptWithPassword()" class="psst-btn shrink-0">
+                            {% icon "lock-open" %} {% trans "Decrypt" %}
+                        </button>
+                    </div>
+                    <p id="password-error" role="alert" class="hidden text-sm text-red-400"></p>
+                </div>
 
-        <div>
-            <div class="flex items-center justify-between mb-2">
-                <h1 class="text-xl font-bold text-white">{% trans "Decrypted Whisper" %}</h1>
-                {% if rich_text %}
-                <div class="relative inline-flex rounded" role="group" x-data="{ open: false }"
-                    @click.outside="open = false" @keydown.escape.window="open = false">
-                    <button type="button" onclick="copyContent()" @click="open = false"
-                        class="text-xs px-3 py-1 rounded-l bg-gray-700 hover:bg-gray-600 text-gray-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:z-10">
-                        {% trans "Copy" %}
-                    </button>
-                    <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-haspopup="menu"
-                        aria-label="{% trans "Copy options" %}" title="{% trans "Copy options" %}"
-                        class="inline-flex items-center px-1.5 py-1 rounded-r border-l border-gray-600 bg-gray-700 hover:bg-gray-600 text-gray-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:z-10">
-                        {% icon "chevron-down" class="size-3.5" %}
-                    </button>
-                    <div x-show="open" x-transition role="menu" style="display: none;"
-                        class="absolute right-0 top-full mt-1 min-w-max rounded-lg border border-gray-700 bg-gray-800 py-1 shadow-xl z-50">
-                        <button type="button" role="menuitem" onclick="copyMarkdown()" @click="open = false"
-                            class="block w-full text-left px-3 py-1.5 text-xs text-gray-300 hover:bg-gray-700 hover:text-white transition whitespace-nowrap">
-                            {% trans "Copy as Markdown" %}
+                <!-- Decrypted text -->
+                <div id="decrypted-container" class="hidden" data-motion="open">
+                    <div class="flex items-center justify-between gap-3 border-b border-gray-700/70 px-4 py-2.5">
+                        <p id="view-count-banner-text" class="hidden min-w-0 text-xs tabular-nums text-gray-400"></p>
+                        {% if rich_text %}
+                        <div class="relative ml-auto inline-flex rounded" role="group" x-data="{ open: false }"
+                            @click.outside="open = false" @keydown.escape.window="open = false">
+                            <button type="button" onclick="copyContent()" @click="open = false"
+                                class="rounded-l-lg border border-gray-700 bg-gray-800 px-3.5 py-1.5 text-sm font-medium text-gray-100 transition hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:z-10">
+                                {% trans "Copy" %}
+                            </button>
+                            <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-haspopup="menu"
+                                aria-label="{% trans "Copy options" %}" title="{% trans "Copy options" %}"
+                                class="inline-flex items-center rounded-r-lg border border-l-0 border-gray-700 bg-gray-800 px-2 py-1.5 text-gray-300 transition hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:z-10">
+                                {% icon "chevron-down" class="size-3.5" %}
+                            </button>
+                            <div x-show="open" x-transition role="menu" style="display: none;"
+                                class="absolute right-0 top-full mt-1 min-w-max rounded-lg border border-gray-700 bg-gray-800 py-1 shadow-xl z-50">
+                                <button type="button" role="menuitem" onclick="copyMarkdown()" @click="open = false"
+                                    class="block w-full text-left px-3 py-1.5 text-xs text-gray-300 hover:bg-gray-700 hover:text-white transition whitespace-nowrap">
+                                    {% trans "Copy as Markdown" %}
+                                </button>
+                            </div>
+                        </div>
+                        {% else %}
+                        <button type="button" onclick="copyContent()" class="psst-btn-quiet psst-btn-sm ml-auto">
+                            {% trans "Copy" %}
+                        </button>
+                        {% endif %}
+                    </div>
+                    <div id="decrypted-rendered"
+                        class="hidden w-full px-5 py-4 text-sm text-gray-100 max-h-[60vh] overflow-y-auto"></div>
+                    <pre id="decrypted-content"
+                        class="w-full px-5 py-4 font-mono text-sm leading-relaxed text-gray-100 whitespace-pre-wrap break-words max-h-[60vh] overflow-y-auto"></pre>
+                </div>
+
+                <!-- Decrypted file(s) -->
+                <div id="file-container" class="hidden space-y-3 p-3 sm:p-4" data-motion="open">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-1">
+                        <p id="file-meta" class="text-sm text-gray-300"></p>
+                        <p id="view-count-banner-file" class="hidden text-xs tabular-nums text-gray-400"></p>
+                    </div>
+                    <ul id="decrypted-file-list" class="space-y-2"></ul>
+                    <div id="download-all-row" class="hidden">
+                        <button id="download-all-btn" onclick="downloadAllFiles()" class="psst-btn">
+                            {% icon "arrow-down-tray" %} {% trans "Download all" %}
                         </button>
                     </div>
                 </div>
-                {% else %}
-                <button type="button" onclick="copyContent()"
-                    class="text-xs px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-                    {% trans "Copy" %}
-                </button>
-                {% endif %}
-            </div>
-            <div id="decrypted-rendered"
-                class="hidden w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-4 py-4 text-sm max-h-[60vh] overflow-y-auto"></div>
-            <pre id="decrypted-content"
-                class="w-full rounded-lg bg-gray-800 border border-gray-700 text-gray-100 px-4 py-4 font-mono text-sm whitespace-pre-wrap break-words max-h-[60vh] overflow-y-auto"></pre>
-        </div>
 
-        <a href="{% url 'whispers:create' %}" class="inline-block text-sm text-brand-400 hover:text-brand-300 underline transition">
-            {% trans "← Create a new whisper" %}
-        </a>
-    </div>
-
-    <!-- Decrypted content (file(s)) -->
-    <div id="file-container" class="hidden space-y-4">
-        {% if burn_after_read %}
-        <div class="rounded-lg bg-amber-900/30 border border-amber-700 px-4 py-3 text-sm text-amber-300">
-            {% icon "fire" %} {% trans "This whisper has been burned — it can never be viewed again. Download it now." %}
-        </div>
-        {% endif %}
-        <div id="view-count-banner-file" class="hidden rounded-lg bg-gray-800/60 border border-gray-700 px-4 py-2 text-xs text-gray-300"></div>
-
-        <div class="rounded-lg bg-gray-800 border border-gray-700 p-6 space-y-4">
-            <div class="text-center space-y-1">
-                <div>{% icon "document" class="size-12 text-gray-400" %}</div>
-                <h1 id="file-heading" class="text-xl font-bold text-white">{% trans "Decrypted File" %}</h1>
-                <p id="file-meta" class="text-sm text-gray-400"></p>
-            </div>
-            <ul id="decrypted-file-list" class="space-y-2"></ul>
-            <div id="download-all-row" class="hidden text-center">
-                <button id="download-all-btn" onclick="downloadAllFiles()"
-                    class="px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent font-semibold transition">
-                    {% icon "arrow-down-tray" %} {% trans "Download all" %}
-                </button>
+                <!-- Error -->
+                <div id="error" class="hidden psst-window-panel" data-motion="open">
+                    <p id="error-message" class="flex items-start gap-2 text-sm leading-relaxed text-red-300">{% trans "The link may be incomplete or the whisper may have been tampered with." %}</p>
+                </div>
             </div>
         </div>
-
-        <a href="{% url 'whispers:create' %}" class="inline-block text-sm text-brand-400 hover:text-brand-300 underline transition">
-            {% trans "← Create a new whisper" %}
-        </a>
+        <div class="psst-torn-edge mx-4 mb-6 mt-2 sm:mx-7" aria-hidden="true"></div>
     </div>
 
-    <!-- Error -->
-    <div id="error" class="hidden space-y-4">
-        <div class="rounded-lg bg-red-900/30 border border-red-800 p-6 text-center space-y-2">
-            <h2 class="text-lg font-semibold text-red-400">{% trans "Decryption Failed" %}</h2>
-            <p id="error-message" class="text-sm text-red-300">{% trans "The link may be incomplete or the whisper may have been tampered with." %}</p>
-        </div>
-        <a href="{% url 'whispers:create' %}" class="inline-block text-sm text-brand-400 hover:text-brand-300 underline transition">
-            {% trans "← Create a new whisper" %}
-        </a>
-    </div>
+    <a href="{% url 'whispers:create' %}" class="psst-link mt-5 inline-block">
+        {% trans "← Create a new whisper" %}
+    </a>
 </div>
 
 {% include "whispers/receive_access.html" %}
@@ -162,7 +146,19 @@
     let decryptedMarkdown = "";
     let decryptedFiles = [];
 
+    // The heading names the window's state; the hatch lifts only once content is in it.
+    function setHeading(text) {
+        document.getElementById("view-heading").textContent = text;
+    }
+
+    function openWindow() {
+        document.getElementById("reveal-window").setAttribute("data-open", "");
+        const burned = document.getElementById("burned-notice");
+        if (burned) burned.classList.replace("hidden", "flex");
+    }
+
     function showError(msg) {
+        setHeading("{% trans "Decryption Failed" %}");
         document.getElementById("decrypting").classList.add("hidden");
         document.getElementById("password-prompt").classList.add("hidden");
         document.getElementById("error").classList.remove("hidden");
@@ -204,6 +200,8 @@
             raw.classList.add("hidden");
         }
         document.getElementById("decrypting").classList.add("hidden");
+        setHeading("{% trans "Decrypted Whisper" %}");
+        openWindow();
         document.getElementById("decrypted-container").classList.remove("hidden");
         renderViewCountBanner();
     }
@@ -228,7 +226,7 @@
             const size = Math.round(atob(f.data).length);
             totalBytes += size;
             const li = document.createElement('li');
-            li.className = 'flex items-center justify-between gap-3 rounded-lg bg-gray-900 border border-gray-700 px-4 py-3';
+            li.className = 'flex items-center justify-between gap-3 rounded-xl bg-gray-900 border border-gray-700 px-4 py-3';
             const meta = document.createElement('div');
             meta.className = 'flex items-center gap-3 min-w-0';
             const icon = document.getElementById('file-icon').content.firstElementChild.cloneNode(true);
@@ -246,7 +244,7 @@
             meta.appendChild(textBox);
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'shrink-0 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent text-sm font-medium transition';
+            btn.className = 'psst-btn psst-btn-sm shrink-0';
             btn.append(
                 document.getElementById('download-icon').content.firstElementChild.cloneNode(true),
                 ' {% trans "Download" %}',
@@ -257,19 +255,19 @@
             list.appendChild(li);
         });
 
-        const heading = document.getElementById('file-heading');
         const meta = document.getElementById('file-meta');
         if (decryptedFiles.length === 1) {
-            heading.textContent = '{% trans "Decrypted File" %}';
+            setHeading('{% trans "Decrypted File" %}');
             meta.textContent = '';
             document.getElementById('download-all-row').classList.add('hidden');
         } else {
-            heading.textContent = '{% trans "Decrypted Files" %}';
+            setHeading('{% trans "Decrypted Files" %}');
             meta.textContent = interpolate('{% trans "%s files — %s total" %}', [decryptedFiles.length, fmtSize(totalBytes)]);
             document.getElementById('download-all-row').classList.remove('hidden');
         }
 
         document.getElementById("decrypting").classList.add("hidden");
+        openWindow();
         document.getElementById("file-container").classList.remove("hidden");
         renderViewCountBanner();
     }
@@ -350,6 +348,7 @@
             }
 
             if (isPasswordProtected) {
+                setHeading("{% trans "Password Required" %}");
                 document.getElementById("password-prompt").classList.remove("hidden");
                 return;
             }

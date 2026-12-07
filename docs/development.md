@@ -28,8 +28,11 @@ Open <http://localhost:8000>. See [configuration.md](configuration.md) for all s
 
 ## Frontend assets
 
-Tailwind, Alpine.js, noble-post-quantum, Tiptap, Heroicons, and esbuild are locked in
-`theme/static_src/`. The build also minifies `static/js/` into `theme/static/js/`. Edit
+Tailwind, Alpine.js, GSAP, noble-post-quantum, Tiptap, Heroicons, the Schibsted Grotesk
+heading font (copied to `theme/static/fonts/`), and esbuild are locked in `theme/static_src/`. The build copies GSAP to `theme/static/js/gsap.min.js`, and
+`base.html` loads it on every page with `static/js/motion.js`, which plays the
+envelope motion (settle on load, print and tear the seal strip) and skips it under
+`prefers-reduced-motion`. The build also minifies `static/js/` into `theme/static/js/`. Edit
 the source files, never the generated assets. Nothing is loaded from a CDN at runtime.
 
 `static/js/crypto.js` holds the page logic and imports the format from the
@@ -37,7 +40,9 @@ the source files, never the generated assets. Nothing is loaded from a CDN at ru
 both, including noble-post-quantum, into `crypto.min.js`. Templates call package
 functions through `window.PsstCrypto`.
 
-The UI theme palettes live in `theme/static_src/src/themes.css`. Keep new components
+The UI theme palettes live in `theme/static_src/src/themes.css`, and the shared
+components (`psst-envelope`, `psst-strip`, `psst-seg`, `psst-field`, `psst-btn`, …) in
+`theme/static_src/src/styles.css`; see [DESIGN.md](../DESIGN.md). Keep new components
 on the shared color utilities so they follow the active palette. Use `text-on-accent`
 for text on solid `bg-brand-600` controls and `text-white` for headings and strong
 text on neutral surfaces. The theme preference script runs before the stylesheet

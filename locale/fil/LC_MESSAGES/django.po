@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 20:49+0000\n"
+"POT-Creation-Date: 2026-12-06 22:04+0000\n"
 "PO-Revision-Date: 2026-10-09 08:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: Filipino\n"
@@ -18,68 +18,72 @@ msgstr ""
 msgid "Page Not Found"
 msgstr "Hindi natagpuan ang pahina"
 
-#: templates/404.html:9
+#: templates/404.html:11
 msgid "Page not found"
 msgstr "Hindi natagpuan ang pahina"
 
-#: templates/404.html:10
+#: templates/404.html:12
 msgid "The page you're looking for doesn't exist or may have been removed."
 msgstr "Wala ang pahinang hinahanap mo o maaaring tinanggal na ito."
 
-#: templates/404.html:12
+#: templates/404.html:14
 msgid "Go to homepage"
 msgstr "Pumunta sa pangunahing pahina"
 
-#: templates/base/layout.html:17
-msgid "Zero-knowledge secret sharing"
-msgstr "Pagbabahagi ng lihim nang walang pagsilip"
+#: templates/base/layout.html:20
+msgid "Menu"
+msgstr "Menu"
 
-#: templates/base/layout.html:32 templates/whispers/about.html:4
+#: templates/base/layout.html:30
+msgid "Language"
+msgstr "Wika"
+
+#: templates/base/layout.html:37 templates/whispers/about.html:4
 msgid "About"
 msgstr "Tungkol"
 
-#: templates/base/layout.html:35 templates/whispers/stats.html:4
+#: templates/base/layout.html:40 templates/whispers/stats.html:4
 msgid "Statistics"
 msgstr "Estadistika"
 
-#: templates/base/layout.html:56 templates/whispers/api_tokens.html:4
+#: templates/base/layout.html:63 templates/whispers/api_tokens.html:4
 #: templates/whispers/api_tokens.html:9
 msgid "API tokens"
 msgstr "Mga API token"
 
-#: templates/base/layout.html:63
+#: templates/base/layout.html:70
 msgid "Sign out"
 msgstr "Mag-sign out"
 
-#: templates/base/layout.html:82
+#: templates/base/layout.html:89
 msgid "Psst! Don't tell anyone."
 msgstr "Psst! Huwag mong sabihin kahit kanino."
 
-#: templates/base/layout.html:88
+#: templates/base/layout.html:94
 msgid "GitHub repository"
 msgstr "Repository sa GitHub"
 
-#: templates/base/theme_selector.html:3
+#: templates/base/theme_selector.html:4 templates/base/theme_selector.html:7
 msgid "Theme"
 msgstr "Tema"
 
-#: templates/base/theme_selector.html:5
+#: templates/base/theme_selector.html:8
 msgid "Dark"
 msgstr "Madilim"
 
-#: templates/base/theme_selector.html:6
+#: templates/base/theme_selector.html:9
 msgid "Light"
 msgstr "Maliwanag"
 
-#: templates/base/theme_selector.html:7
+#: templates/base/theme_selector.html:10
 msgid "Terminal"
 msgstr "Terminal"
 
-#: templates/base/theme_selector.html:8
+#: templates/base/theme_selector.html:11
 msgid "High contrast"
 msgstr "Mataas na contrast"
 
-#: templates/base/theme_selector.html:9
+#: templates/base/theme_selector.html:12
 msgid "Dracula"
 msgstr "Dracula"
 
@@ -757,19 +761,25 @@ msgstr "Hindi pa nagagamit"
 msgid "Revoke"
 msgstr "Bawiin"
 
-#: templates/whispers/api_tokens.html:42
+#: templates/whispers/api_tokens.html:43
 msgid "You have no active API tokens."
 msgstr "Wala kang aktibong API token."
+
+#: templates/whispers/api_tokens.html:44
+msgid "Run <code>psst login</code> in the command-line tool to create one."
+msgstr ""
+"Patakbuhin ang <code>psst login</code> sa command-line tool para gumawa ng "
+"isa."
 
 #: templates/whispers/burned.html:4
 msgid "Whisper Burned"
 msgstr "Nabura ang whisper"
 
-#: templates/whispers/burned.html:9
+#: templates/whispers/burned.html:11
 msgid "This whisper has been burned"
 msgstr "Nabura na ang whisper na ito"
 
-#: templates/whispers/burned.html:10
+#: templates/whispers/burned.html:12
 msgid ""
 "This was a burn-after-reading whisper and has already been viewed. It no "
 "longer exists."
@@ -777,7 +787,7 @@ msgstr ""
 "Ang whisper na ito ay nakatakdang burahin pagkatapos basahin at natingnan "
 "na. Wala na ito."
 
-#: templates/whispers/burned.html:12 templates/whispers/expired.html:12
+#: templates/whispers/burned.html:15 templates/whispers/expired.html:15
 msgid "Create a new whisper"
 msgstr "Lumikha ng bagong whisper"
 
@@ -843,12 +853,12 @@ msgstr "Tanggihan"
 msgid "Approve"
 msgstr "Aprubahan"
 
-#: templates/whispers/cli_code.html:4 templates/whispers/cli_code.html:9
-#: templates/whispers/cli_code.html:11
+#: templates/whispers/cli_code.html:4 templates/whispers/cli_code.html:11
+#: templates/whispers/cli_code.html:13
 msgid "Sign-in code"
 msgstr "Code sa pag-sign in"
 
-#: templates/whispers/cli_code.html:10
+#: templates/whispers/cli_code.html:12
 msgid ""
 "Paste this code into the program that started the sign-in. It works once and "
 "expires in 5 minutes."
@@ -856,7 +866,7 @@ msgstr ""
 "I-paste ang code na ito sa program na nagsimula ng pag-sign in. Isang beses "
 "lang itong gagana at mag-e-expire sa loob ng 5 minuto."
 
-#: templates/whispers/cli_code.html:13
+#: templates/whispers/cli_code.html:15
 #, python-format
 msgid ""
 "Check that the program shows the state <code class=\"text-"
@@ -865,15 +875,15 @@ msgstr ""
 "Tiyaking ipinapakita ng program ang state na <code class=\"text-"
 "gray-300\">%(state)s</code>."
 
-#: templates/whispers/cli_code.html:14
+#: templates/whispers/cli_code.html:16
 msgid "Never share this code with anyone."
 msgstr "Huwag kailanman ibahagi ang code na ito kaninuman."
 
-#: templates/whispers/cli_error.html:4 templates/whispers/cli_error.html:9
+#: templates/whispers/cli_error.html:4 templates/whispers/cli_error.html:11
 msgid "Sign-in not completed"
 msgstr "Hindi natapos ang pag-sign in"
 
-#: templates/whispers/cli_error.html:11
+#: templates/whispers/cli_error.html:13
 msgid "Return to the program and start the sign-in again."
 msgstr "Bumalik sa program at simulan muli ang pag-sign in."
 
@@ -881,60 +891,95 @@ msgstr "Bumalik sa program at simulan muli ang pag-sign in."
 msgid "Reveal Whisper"
 msgstr "Ipakita ang whisper"
 
-#: templates/whispers/confirm.html:10
-msgid "Burn-after-reading whisper"
-msgstr "Whisper na buburahin pagkatapos basahin"
+#: templates/whispers/confirm.html:12
+msgid "Your requested whisper has arrived"
+msgstr "Dumating na ang whisper na hiniling mo"
 
-#: templates/whispers/confirm.html:11
-msgid ""
-"This whisper will be permanently destroyed after you view it. Click below "
-"when you are ready."
-msgstr ""
-"Permanenteng buburahin ang whisper na ito pagkatapos mong tingnan. Pindutin "
-"sa ibaba kapag handa ka na."
-
-#: templates/whispers/confirm.html:14 templates/whispers/confirm.html:18
-#: templates/whispers/view.html:4
-msgid "View Whisper"
-msgstr "Tingnan ang whisper"
+#: templates/whispers/confirm.html:12
+msgid "A whisper is waiting for you"
+msgstr "May whisper na naghihintay sa iyo"
 
 #: templates/whispers/confirm.html:15
-#, python-format
 msgid ""
-"This whisper can be viewed up to %(n)s times in total before it is "
-"destroyed. Click below to reveal it."
+"It opens once. Revealing it destroys it, so copy what you need before you "
+"leave the page."
 msgstr ""
-"Maaaring tingnan ang whisper na ito nang hanggang %(n)s beses sa kabuuan "
-"bago ito burahin. Pindutin sa ibaba upang ipakita ito."
+"Isang beses lang ito mabubuksan. Masisira ito kapag ipinakita mo, kaya "
+"kopyahin ang kailangan mo bago umalis sa pahina."
+
+#: templates/whispers/confirm.html:17
+#, python-format
+msgid "It can be opened %(left)s more time, then it is destroyed."
+msgid_plural "It can be opened %(left)s more times, then it is destroyed."
+msgstr[0] "Mabubuksan pa ito nang %(left)s beses, pagkatapos ay masisira ito."
+msgstr[1] "Mabubuksan pa ito nang %(left)s beses, pagkatapos ay masisira ito."
 
 #: templates/whispers/confirm.html:19
-msgid "Click below to decrypt and view this whisper."
-msgstr "Pindutin sa ibaba upang i-decrypt at tingnan ang whisper na ito."
+msgid "It can be opened as often as needed until it expires."
+msgstr ""
+"Mabubuksan ito nang ilang beses hangga't kailangan hanggang sa mag-expire "
+"ito."
 
-#: templates/whispers/confirm.html:27
+#: templates/whispers/confirm.html:23
+msgid "Decrypted in your browser. The server cannot read it."
+msgstr "Dine-decrypt sa iyong browser. Hindi ito mababasa ng server."
+
+#: templates/whispers/confirm.html:28
+msgid "Expires in"
+msgstr "Mag-e-expire sa loob ng"
+
+#: templates/whispers/confirm.html:33
+msgid "Views"
+msgstr "Mga view"
+
+#: templates/whispers/confirm.html:34
+#, python-format
+msgid "%(left)s of %(total)s left"
+msgstr "%(left)s sa %(total)s ang natitira"
+
+#: templates/whispers/confirm.html:34 templates/whispers/create.html:143
+msgid "Unlimited (time-based only)"
+msgstr "Walang limitasyon (batay lamang sa oras)"
+
+#: templates/whispers/confirm.html:38 templates/whispers/create.html:162
+#: templates/whispers/create.html:407 templates/whispers/login.html:45
+#: templates/whispers/view.html:31
+msgid "Password"
+msgstr "Password"
+
+#: templates/whispers/confirm.html:39 whispers/deployment.py:76
+msgid "Required"
+msgstr "Kailangan"
+
+#: templates/whispers/confirm.html:52
 msgid "Reveal whisper"
 msgstr "Ipakita ang whisper"
 
-#: templates/whispers/confirm.html:35 templates/whispers/view.html:358
+#: templates/whispers/confirm.html:55 templates/whispers/create.html:142
+#: templates/whispers/create.html:297
+msgid "1 view (burn)"
+msgstr "1 pagtingin (burahin)"
+
+#: templates/whispers/confirm.html:64 templates/whispers/view.html:357
 msgid "No decryption key found in URL. The link may be incomplete."
 msgstr ""
 "Walang susi para sa pag-decrypt sa URL. Maaaring hindi kumpleto ang link."
 
-#: templates/whispers/confirm.html:36 templates/whispers/view.html:348
+#: templates/whispers/confirm.html:65 templates/whispers/view.html:346
 msgid "This link uses an unsupported format version. Ask for a new link."
 msgstr ""
 "Gumagamit ang link ng bersyon ng format na hindi suportado. Humingi ng "
 "bagong link."
 
-#: templates/whispers/confirm.html:37 templates/whispers/forbidden.html:10
-#: whispers/views.py:613
+#: templates/whispers/confirm.html:66 templates/whispers/forbidden.html:12
+#: whispers/views.py:574
 msgid ""
 "The reveal authorization is missing or invalid. Use the complete view link."
 msgstr ""
 "Nawawala o hindi wasto ang awtorisasyon sa pagbubunyag. Gamitin ang "
 "kumpletong link sa pagtingin."
 
-#: templates/whispers/confirm.html:38
+#: templates/whispers/confirm.html:67
 msgid "Loading…"
 msgstr "Naglo-load…"
 
@@ -942,7 +987,7 @@ msgstr "Naglo-load…"
 msgid "New Whisper"
 msgstr "Bagong whisper"
 
-#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:134
+#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:128
 msgid "Share a whisper"
 msgstr "Magbahagi ng whisper"
 
@@ -954,68 +999,68 @@ msgstr ""
 "Ine-encrypt ang iyong nilalaman sa iyong browser bago ito makarating sa "
 "aming server. Hindi namin kailanman nakikita ang iyong plaintext."
 
-#: templates/whispers/create.html:17
+#: templates/whispers/create.html:19
 msgid "Send"
 msgstr "Magpadala"
 
-#: templates/whispers/create.html:21
+#: templates/whispers/create.html:22
 msgid "Receive"
 msgstr "Tumanggap"
 
-#: templates/whispers/create.html:30 templates/whispers/submit.html:18
+#: templates/whispers/create.html:28 templates/whispers/submit.html:18
 msgid "Text"
 msgstr "Teksto"
 
-#: templates/whispers/create.html:34 templates/whispers/submit.html:22
+#: templates/whispers/create.html:31 templates/whispers/submit.html:21
 msgid "File"
 msgstr "File"
 
-#: templates/whispers/create.html:41 templates/whispers/submit.html:28
-msgid "Whisper content"
-msgstr "Nilalaman ng whisper"
-
-#: templates/whispers/create.html:46
+#: templates/whispers/create.html:36 templates/whispers/create.html:39
 msgid "Generate secret"
 msgstr "Gumawa ng lihim"
 
-#: templates/whispers/create.html:49
+#: templates/whispers/create.html:42
 msgid "Secret generator options"
 msgstr "Mga opsiyon ng generator ng lihim"
 
-#: templates/whispers/create.html:59
+#: templates/whispers/create.html:51 templates/whispers/submit.html:27
+msgid "Whisper content"
+msgstr "Nilalaman ng whisper"
+
+#: templates/whispers/create.html:56
 msgid "Type your whisper here…"
 msgstr "I-type ang iyong whisper dito…"
 
-#: templates/whispers/create.html:64 templates/whispers/submit.html:38
+#: templates/whispers/create.html:61 templates/whispers/submit.html:37
 msgid "Whisper files"
 msgstr "Mga file ng whisper"
 
-#: templates/whispers/create.html:71 templates/whispers/submit.html:45
+#: templates/whispers/create.html:68 templates/whispers/submit.html:44
 msgid "Click to select files or drag & drop"
 msgstr "Pindutin upang pumili ng mga file o i-drag at i-drop ang mga ito"
 
-#: templates/whispers/create.html:72 templates/whispers/submit.html:46
+#: templates/whispers/create.html:69 templates/whispers/submit.html:45
 msgid "Any file type supported."
 msgstr "Sinusuportahan ang anumang uri ng file."
 
-#: templates/whispers/create.html:72 templates/whispers/submit.html:46
+#: templates/whispers/create.html:69 templates/whispers/submit.html:45
 #, python-format
 msgid "Max total upload size: %(max_size)s"
 msgstr "Pinakamalaking kabuuang laki ng upload: %(max_size)s"
 
-#: templates/whispers/create.html:74 templates/whispers/submit.html:48
+#: templates/whispers/create.html:71 templates/whispers/submit.html:47
 msgid "Click to add more files…"
 msgstr "Pindutin upang magdagdag pa ng mga file…"
 
-#: templates/whispers/create.html:83
+#: templates/whispers/create.html:80
 msgid "Receive mode"
 msgstr "Mode ng pagtanggap"
 
-#: templates/whispers/create.html:83
+#: templates/whispers/create.html:80
 msgid "create a request for someone to send you a whisper."
 msgstr "lumikha ng kahilingan upang may magpadala sa iyo ng whisper."
 
-#: templates/whispers/create.html:84
+#: templates/whispers/create.html:81
 msgid ""
 "You'll get two links: a <strong>submit link</strong> to share with the "
 "sender, and a <strong>view link</strong> for you to retrieve the whisper "
@@ -1025,25 +1070,25 @@ msgstr ""
 "strong> na ibabahagi sa nagpadala, at isang <strong>link para sa pagtingin</"
 "strong> upang makuha mo ang whisper kapag naisumite na ito."
 
-#: templates/whispers/create.html:93
+#: templates/whispers/create.html:90
 msgid "Label"
 msgstr "Label"
 
-#: templates/whispers/create.html:94 templates/whispers/create.html:165
-#: templates/whispers/create.html:212 templates/whispers/create.html:269
-#: templates/whispers/rich_editor.html:49
+#: templates/whispers/create.html:91 templates/whispers/create.html:163
+#: templates/whispers/create.html:213 templates/whispers/create.html:266
+#: templates/whispers/rich_editor.html:53
 msgid "optional"
 msgstr "opsiyonal"
 
-#: templates/whispers/create.html:98
+#: templates/whispers/create.html:95
 msgid "e.g. AWS credentials from Bob"
 msgstr "hal. AWS credentials mula kay Bob"
 
-#: templates/whispers/create.html:99
+#: templates/whispers/create.html:96
 msgid "Only stored in this browser to help you recognize the request."
 msgstr "Sa browser na ito lamang naka-imbak para makilala mo ang kahilingan."
 
-#: templates/whispers/create.html:100 templates/whispers/create.html:349
+#: templates/whispers/create.html:97 templates/whispers/create.html:373
 msgid "Manage saved receive requests"
 msgstr "Pamahalaan ang mga naka-save na kahilingan sa pagtanggap"
 
@@ -1051,29 +1096,26 @@ msgstr "Pamahalaan ang mga naka-save na kahilingan sa pagtanggap"
 msgid "Expires after"
 msgstr "Mag-e-expire pagkalipas ng"
 
-#: templates/whispers/create.html:112
-msgid "5 Minutes"
-msgstr "5 minuto"
-
-#: templates/whispers/create.html:113
-msgid "1 Hour"
-msgstr "1 oras"
-
-#: templates/whispers/create.html:114
+#: templates/whispers/create.html:110 templates/whispers/create.html:114
+#: templates/whispers/create.html:118
 msgid "1 Day"
 msgstr "1 araw"
 
-#: templates/whispers/create.html:115
+#: templates/whispers/create.html:116
+msgid "5 Minutes"
+msgstr "5 minuto"
+
+#: templates/whispers/create.html:117
+msgid "1 Hour"
+msgstr "1 oras"
+
+#: templates/whispers/create.html:119
 msgid "1 Week"
 msgstr "1 linggo"
 
-#: templates/whispers/create.html:116
+#: templates/whispers/create.html:120
 msgid "1 Month"
 msgstr "1 buwan"
-
-#: templates/whispers/create.html:123
-msgid "Destroy after"
-msgstr "Burahin pagkatapos ng"
 
 #: templates/whispers/create.html:127
 msgid ""
@@ -1086,68 +1128,35 @@ msgstr ""
 "ang hindi inaasahang pagkabura ay nangangahulugang natingnan ito nang mas "
 "maraming beses kaysa sa inaasahan mo."
 
-#: templates/whispers/create.html:134
-msgid "1 view (burn)"
-msgstr "1 pagtingin (burahin)"
+#: templates/whispers/create.html:130
+msgid "Destroy after"
+msgstr "Burahin pagkatapos ng"
 
 #: templates/whispers/create.html:135
-msgid "3 views"
-msgstr "3 pagtingin"
-
-#: templates/whispers/create.html:136
-msgid "5 views"
-msgstr "5 pagtingin"
-
-#: templates/whispers/create.html:137
-msgid "10 views"
-msgstr "10 pagtingin"
-
-#: templates/whispers/create.html:138
-msgid "Custom…"
-msgstr "Sariling bilang…"
-
-#: templates/whispers/create.html:139
-msgid "Unlimited (time-based only)"
-msgstr "Walang limitasyon (batay lamang sa oras)"
-
-#: templates/whispers/create.html:143
 msgid "Number of views (1–100)"
 msgstr "Bilang ng pagtingin (1–100)"
 
-#: templates/whispers/create.html:149
-msgid "Encrypt & Share"
-msgstr "I-encrypt at ibahagi"
-
-#: templates/whispers/create.html:152
-msgid "Create Request"
-msgstr "Lumikha ng kahilingan"
-
-#: templates/whispers/create.html:159
+#: templates/whispers/create.html:157 templates/whispers/create.html:278
 msgid "Advanced Options"
 msgstr "Mga karagdagang opsiyon"
 
-#: templates/whispers/create.html:164 templates/whispers/create.html:379
-#: templates/whispers/login.html:40
-msgid "Password"
-msgstr "Password"
-
-#: templates/whispers/create.html:170
+#: templates/whispers/create.html:168
 msgid "Use own password"
 msgstr "Gumamit ng sariling password"
 
-#: templates/whispers/create.html:172
+#: templates/whispers/create.html:170
 msgid "Show password"
 msgstr "Ipakita ang password"
 
-#: templates/whispers/create.html:172
+#: templates/whispers/create.html:170
 msgid "Hide password"
 msgstr "Itago ang password"
 
-#: templates/whispers/create.html:178
+#: templates/whispers/create.html:176
 msgid "Generate"
 msgstr "Gumawa"
 
-#: templates/whispers/create.html:181
+#: templates/whispers/create.html:179
 msgid ""
 "Use your own password for encryption instead of the randomly generated one "
 "in the url fragment. The recipient will need this password in addition to "
@@ -1157,40 +1166,40 @@ msgstr ""
 "na susi sa fragment ng URL. Kakailanganin ng tatanggap ang password na ito "
 "bukod sa link upang i-decrypt ang whisper."
 
-#: templates/whispers/create.html:183
+#: templates/whispers/create.html:182
 msgid "Password requirements"
 msgstr "Mga kinakailangan para sa password"
 
-#: templates/whispers/create.html:187
+#: templates/whispers/create.html:188
 msgid "At least 14 characters"
 msgstr "Hindi bababa sa 14 na karakter"
 
-#: templates/whispers/create.html:191
+#: templates/whispers/create.html:192
 msgid "At least one uppercase letter (A–Z)"
 msgstr "Hindi bababa sa isang malaking titik (A–Z)"
 
-#: templates/whispers/create.html:195
+#: templates/whispers/create.html:196
 msgid "At least one lowercase letter (a–z)"
 msgstr "Hindi bababa sa isang maliit na titik (a–z)"
 
-#: templates/whispers/create.html:199
+#: templates/whispers/create.html:200
 msgid "At least one digit (0–9)"
 msgstr "Hindi bababa sa isang numero (0–9)"
 
-#: templates/whispers/create.html:203
+#: templates/whispers/create.html:204
 #, python-format
 msgid "At least one special character (e.g. !@#$%%&*)"
 msgstr "Hindi bababa sa isang espesyal na karakter (hal. !@#$%%&*)"
 
-#: templates/whispers/create.html:211
+#: templates/whispers/create.html:212
 msgid "Restrict by IP"
 msgstr "Limitahan ayon sa IP"
 
-#: templates/whispers/create.html:216
+#: templates/whispers/create.html:217
 msgid "e.g. 203.0.113.5 or 10.0.0.0/24"
 msgstr "hal. 203.0.113.5 o 10.0.0.0/24"
 
-#: templates/whispers/create.html:217
+#: templates/whispers/create.html:218
 msgid ""
 "Only this IP/CIDR will be able to <strong>view</strong> the whisper. A bare "
 "IP is treated as /32."
@@ -1198,7 +1207,7 @@ msgstr ""
 "Ang IP/CIDR na ito lamang ang maaaring <strong>tumingin</strong> sa whisper. "
 "Itinuturing na /32 ang isang IP na walang prefix."
 
-#: templates/whispers/create.html:218
+#: templates/whispers/create.html:219
 msgid ""
 "Only this IP/CIDR will be able to <strong>submit</strong> a whisper. A bare "
 "IP is treated as /32."
@@ -1206,50 +1215,50 @@ msgstr ""
 "Ang IP/CIDR na ito lamang ang maaaring <strong>magsumite</strong> ng "
 "whisper. Itinuturing na /32 ang isang IP na walang prefix."
 
-#: templates/whispers/create.html:225
-msgid "Require authentication to view"
-msgstr "Kailangan ang pag-sign in upang tumingin"
-
-#: templates/whispers/create.html:229
+#: templates/whispers/create.html:224
 msgid "The person viewing this whisper must be signed in."
 msgstr "Kailangang naka-sign in ang taong titingin sa whisper na ito."
 
-#: templates/whispers/create.html:237
-msgid "Require authentication to submit"
-msgstr "Kailangan ang pag-sign in upang magsumite"
+#: templates/whispers/create.html:228
+msgid "Require authentication to view"
+msgstr "Kailangan ang pag-sign in upang tumingin"
 
-#: templates/whispers/create.html:241
+#: templates/whispers/create.html:234
 msgid "The person submitting a whisper to this request must be signed in."
 msgstr ""
 "Kailangang naka-sign in ang taong magsusumite ng whisper sa kahilingang ito."
 
-#: templates/whispers/create.html:251 templates/whispers/receive_access.html:8
-#: whispers/views.py:954
+#: templates/whispers/create.html:238
+msgid "Require authentication to submit"
+msgstr "Kailangan ang pag-sign in upang magsumite"
+
+#: templates/whispers/create.html:248 templates/whispers/receive_access.html:8
+#: whispers/views.py:884
 msgid "Restricted receive access is required."
 msgstr "Kinakailangan ang limitadong access sa pagtanggap."
 
-#: templates/whispers/create.html:254 templates/whispers/receive_access.html:10
+#: templates/whispers/create.html:251 templates/whispers/receive_access.html:10
 msgid "Only me and approved readers"
 msgstr "Ako lamang at mga aprubadong mambabasa"
 
-#: templates/whispers/create.html:257 templates/whispers/receive_access.html:13
+#: templates/whispers/create.html:254 templates/whispers/receive_access.html:13
 msgid "Additional readers (verified primary emails)"
 msgstr "Mga karagdagang mambabasa (beripikadong pangunahing email)"
 
-#: templates/whispers/create.html:260 templates/whispers/create.html:273
+#: templates/whispers/create.html:257 templates/whispers/create.html:270
 #: templates/whispers/receive_access.html:16
 msgid "recipient@example.com"
 msgstr "tatanggap@example.com"
 
-#: templates/whispers/create.html:267
+#: templates/whispers/create.html:264
 msgid "Notify recipient"
 msgstr "Abisuhan ang tatanggap"
 
-#: templates/whispers/create.html:268
+#: templates/whispers/create.html:265
 msgid "Notify me when submitted"
 msgstr "Abisuhan ako kapag naisumite na"
 
-#: templates/whispers/create.html:275
+#: templates/whispers/create.html:272
 msgid ""
 "The recipient will be emailed a notification that a whisper is waiting. "
 "<strong>The email will NOT contain the decryption key</strong> — you must "
@@ -1264,7 +1273,7 @@ msgstr ""
 "ang tatanggap kaysa kung direktang ipadadala ang link sa ibang paraan</"
 "strong>"
 
-#: templates/whispers/create.html:276
+#: templates/whispers/create.html:273
 msgid ""
 "You will be emailed when someone submits a whisper to your request. "
 "<strong>The email will NOT contain the decryption key</strong> — use the "
@@ -1275,11 +1284,19 @@ msgstr ""
 "gamitin ang link para sa pagtingin na itinago mo noong nilikha ang "
 "kahilingan."
 
-#: templates/whispers/create.html:286
+#: templates/whispers/create.html:299
+msgid "Encrypt & Share"
+msgstr "I-encrypt at ibahagi"
+
+#: templates/whispers/create.html:302
+msgid "Create Request"
+msgstr "Lumikha ng kahilingan"
+
+#: templates/whispers/create.html:311
 msgid "Whisper created!"
 msgstr "Nalikha na ang whisper!"
 
-#: templates/whispers/create.html:287
+#: templates/whispers/create.html:312
 msgid ""
 "Share this link. The decryption key is in the URL fragment and is "
 "<strong>never sent to the server</strong>."
@@ -1287,13 +1304,13 @@ msgstr ""
 "Ibahagi ang link na ito. Nasa fragment ng URL ang susi para sa pag-decrypt "
 "at <strong>hindi ito kailanman ipinapadala sa server</strong>."
 
-#: templates/whispers/create.html:293 templates/whispers/create.html:323
-#: templates/whispers/create.html:334 templates/whispers/create.html:660
-#: templates/whispers/view.html:48 templates/whispers/view.html:66
+#: templates/whispers/create.html:317 templates/whispers/create.html:350
+#: templates/whispers/create.html:360 templates/whispers/create.html:692
+#: templates/whispers/view.html:51 templates/whispers/view.html:68
 msgid "Copy"
 msgstr "Kopyahin"
 
-#: templates/whispers/create.html:297
+#: templates/whispers/create.html:321
 msgid ""
 "This whisper is password-protected. The recipient will need the password to "
 "decrypt it."
@@ -1301,19 +1318,19 @@ msgstr ""
 "Protektado ng password ang whisper na ito. Kakailanganin ng tatanggap ang "
 "password upang i-decrypt ito."
 
-#: templates/whispers/create.html:300
+#: templates/whispers/create.html:327
 msgid "This whisper will be destroyed after being viewed once."
 msgstr "Buburahin ang whisper na ito pagkatapos tingnan nang isang beses."
 
-#: templates/whispers/create.html:305 templates/whispers/create.html:355
+#: templates/whispers/create.html:332 templates/whispers/create.html:384
 msgid "Create another whisper"
 msgstr "Lumikha ng isa pang whisper"
 
-#: templates/whispers/create.html:312
+#: templates/whispers/create.html:340
 msgid "Request created!"
 msgstr "Nalikha na ang kahilingan!"
 
-#: templates/whispers/create.html:313
+#: templates/whispers/create.html:341
 msgid ""
 "Share the <strong>submit link</strong> with the person who should send you a "
 "whisper. Use the <strong>view link</strong> to retrieve it once they've "
@@ -1323,15 +1340,15 @@ msgstr ""
 "sa iyo ng whisper. Gamitin ang <strong>link para sa pagtingin</strong> upang "
 "makuha ito kapag naisumite na."
 
-#: templates/whispers/create.html:317
+#: templates/whispers/create.html:345
 msgid "Submit link — share this with the sender"
 msgstr "Link para sa pagsusumite — ibahagi ito sa nagpadala"
 
-#: templates/whispers/create.html:328
+#: templates/whispers/create.html:355
 msgid "View link — for you to retrieve the whisper"
 msgstr "Link para sa pagtingin — para makuha mo ang whisper"
 
-#: templates/whispers/create.html:341
+#: templates/whispers/create.html:367
 msgid ""
 "This request is password-protected. You will need the password to open the "
 "view link. Do not share it with the sender."
@@ -1339,19 +1356,19 @@ msgstr ""
 "Protektado ng password ang kahilingang ito. Kakailanganin mo ang password "
 "upang buksan ang link para sa pagtingin. Huwag itong ibahagi sa nagpadala."
 
-#: templates/whispers/create.html:344
-msgid "The whisper will be destroyed after you view it once."
-msgstr "Buburahin ang whisper pagkatapos mong tingnan nang isang beses."
-
-#: templates/whispers/create.html:348
+#: templates/whispers/create.html:372
 msgid "Saved in this browser."
 msgstr "Naka-save sa browser na ito."
 
-#: templates/whispers/create.html:369
+#: templates/whispers/create.html:379
+msgid "The whisper will be destroyed after you view it once."
+msgstr "Buburahin ang whisper pagkatapos mong tingnan nang isang beses."
+
+#: templates/whispers/create.html:398
 msgid "Secret generator"
 msgstr "Generator ng lihim"
 
-#: templates/whispers/create.html:370
+#: templates/whispers/create.html:399
 msgid ""
 "Generated in your browser with a cryptographically secure random number "
 "generator. Nothing is sent to the server until you encrypt your whisper."
@@ -1360,128 +1377,128 @@ msgstr ""
 "number generator. Walang ipinapadala sa server hangga't hindi mo ine-encrypt "
 "ang iyong whisper."
 
-#: templates/whispers/create.html:372 templates/whispers/rich_editor.html:37
+#: templates/whispers/create.html:401 templates/whispers/rich_editor.html:41
 msgid "Close"
 msgstr "Isara"
 
-#: templates/whispers/create.html:376
+#: templates/whispers/create.html:405
 msgid "Secret type"
 msgstr "Uri ng lihim"
 
-#: templates/whispers/create.html:383
+#: templates/whispers/create.html:410
 msgid "Passphrase"
 msgstr "Passphrase"
 
-#: templates/whispers/create.html:389
+#: templates/whispers/create.html:416
 msgid "Preview"
 msgstr "Preview"
 
-#: templates/whispers/create.html:391
+#: templates/whispers/create.html:418
 msgid "Regenerate"
 msgstr "Gumawa muli"
 
-#: templates/whispers/create.html:401 templates/whispers/create.html:404
+#: templates/whispers/create.html:428 templates/whispers/create.html:431
 msgid "Length"
 msgstr "Haba"
 
-#: templates/whispers/create.html:413
+#: templates/whispers/create.html:440
 msgid "Uppercase letters (A–Z)"
 msgstr "Malalaking titik (A–Z)"
 
-#: templates/whispers/create.html:416
+#: templates/whispers/create.html:443
 msgid "Minimum uppercase letters"
 msgstr "Pinakamababang bilang ng malalaking titik"
 
-#: templates/whispers/create.html:422
+#: templates/whispers/create.html:449
 msgid "Lowercase letters (a–z)"
 msgstr "Maliliit na titik (a–z)"
 
-#: templates/whispers/create.html:425
+#: templates/whispers/create.html:452
 msgid "Minimum lowercase letters"
 msgstr "Pinakamababang bilang ng maliliit na titik"
 
-#: templates/whispers/create.html:431
+#: templates/whispers/create.html:458
 msgid "Numbers (0–9)"
 msgstr "Mga numero (0–9)"
 
-#: templates/whispers/create.html:434
+#: templates/whispers/create.html:461
 msgid "Minimum numbers"
 msgstr "Pinakamababang bilang ng numero"
 
-#: templates/whispers/create.html:440
+#: templates/whispers/create.html:467
 msgid "Symbols (!#$&…)"
 msgstr "Mga simbolo (!#$&…)"
 
-#: templates/whispers/create.html:443
+#: templates/whispers/create.html:470
 msgid "Minimum symbols"
 msgstr "Pinakamababang bilang ng simbolo"
 
-#: templates/whispers/create.html:446
+#: templates/whispers/create.html:473
 msgid "Numbers on the right set the minimum count of each type."
 msgstr ""
 "Itinatakda ng mga numero sa kanan ang pinakamababang bilang ng bawat uri."
 
-#: templates/whispers/create.html:449
+#: templates/whispers/create.html:476
 msgid "Avoid ambiguous characters"
 msgstr "Iwasan ang mga karakter na madaling mapagkamalan"
 
-#: templates/whispers/create.html:457 templates/whispers/create.html:460
+#: templates/whispers/create.html:484 templates/whispers/create.html:487
 msgid "Number of words"
 msgstr "Bilang ng salita"
 
-#: templates/whispers/create.html:466
+#: templates/whispers/create.html:493
 msgid "Separator"
 msgstr "Panghiwalay"
 
-#: templates/whispers/create.html:469
+#: templates/whispers/create.html:496
 msgid "Hyphen"
 msgstr "Gitling"
 
-#: templates/whispers/create.html:470
+#: templates/whispers/create.html:497
 msgid "Space"
 msgstr "Espasyo"
 
-#: templates/whispers/create.html:471
+#: templates/whispers/create.html:498
 msgid "Period"
 msgstr "Tuldok"
 
-#: templates/whispers/create.html:472
+#: templates/whispers/create.html:499
 msgid "Underscore"
 msgstr "Underscore"
 
-#: templates/whispers/create.html:473
+#: templates/whispers/create.html:500
 msgid "Comma"
 msgstr "Kuwit"
 
-#: templates/whispers/create.html:474
+#: templates/whispers/create.html:501
 msgid "None"
 msgstr "Wala"
 
-#: templates/whispers/create.html:479
+#: templates/whispers/create.html:506
 msgid "Capitalize words"
 msgstr "Gawing malaking titik ang unang letra ng mga salita"
 
-#: templates/whispers/create.html:483
+#: templates/whispers/create.html:510
 msgid "Add a number to a random word"
 msgstr "Magdagdag ng numero sa isang random na salita"
 
-#: templates/whispers/create.html:487
+#: templates/whispers/create.html:514
 msgid "Symbols"
 msgstr "Mga simbolo"
 
-#: templates/whispers/create.html:492
+#: templates/whispers/create.html:519
 msgid "Symbol position"
 msgstr "Posisyon ng simbolo"
 
-#: templates/whispers/create.html:495
+#: templates/whispers/create.html:522
 msgid "Append to the end"
 msgstr "Idagdag sa dulo"
 
-#: templates/whispers/create.html:496
+#: templates/whispers/create.html:523
 msgid "Random positions"
 msgstr "Mga random na posisyon"
 
-#: templates/whispers/create.html:500
+#: templates/whispers/create.html:527
 msgid ""
 "Words are drawn from the <a href=\"https://www.eff.org/dice\" "
 "target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:text-"
@@ -1491,32 +1508,32 @@ msgstr ""
 "target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:text-"
 "gray-300\">malaking wordlist ng EFF</a> (7,776 na salitang English)."
 
-#: templates/whispers/create.html:506
+#: templates/whispers/create.html:533
 msgid "Reset to defaults"
 msgstr "Ibalik sa default"
 
-#: templates/whispers/create.html:511 templates/whispers/rich_editor.html:59
+#: templates/whispers/create.html:538 templates/whispers/rich_editor.html:63
 msgid "Cancel"
 msgstr "Kanselahin"
 
-#: templates/whispers/create.html:515
+#: templates/whispers/create.html:542
 msgid "Use this secret"
 msgstr "Gamitin ang lihim na ito"
 
-#: templates/whispers/create.html:531
+#: templates/whispers/create.html:555
 msgid "Leave blank to share without a password."
 msgstr "Iwanang blangko upang magbahagi nang walang password."
 
-#: templates/whispers/create.html:532
+#: templates/whispers/create.html:556
 msgid "Strong password — all requirements met."
 msgstr "Matibay na password — natugunan ang lahat ng kinakailangan."
 
-#: templates/whispers/create.html:533
+#: templates/whispers/create.html:557
 #, python-brace-format
 msgid "{count} of 5 requirements still missing."
 msgstr "May {count} sa 5 kinakailangan na hindi pa natutugunan."
 
-#: templates/whispers/create.html:659
+#: templates/whispers/create.html:692
 msgid "Copied!"
 msgstr "Nakopya na!"
 
@@ -1524,11 +1541,11 @@ msgstr "Nakopya na!"
 msgid "Whisper Expired"
 msgstr "Nag-expire na ang whisper"
 
-#: templates/whispers/expired.html:9
+#: templates/whispers/expired.html:11
 msgid "This whisper has expired"
 msgstr "Nag-expire na ang whisper na ito"
 
-#: templates/whispers/expired.html:10
+#: templates/whispers/expired.html:12
 msgid ""
 "The whisper you're looking for has passed its expiration time and has been "
 "permanently deleted."
@@ -1540,52 +1557,56 @@ msgstr ""
 msgid "Access Denied"
 msgstr "Hindi pinapayagan ang pag-access"
 
-#: templates/whispers/forbidden.html:9
+#: templates/whispers/forbidden.html:11
 msgid "Access denied"
 msgstr "Hindi pinapayagan ang pag-access"
 
-#: templates/whispers/forbidden.html:10 whispers/views.py:570
-#: whispers/views.py:721
+#: templates/whispers/forbidden.html:12 whispers/views.py:532
+#: whispers/views.py:677
 msgid "You do not have access to this whisper."
 msgstr "Wala kang access sa whisper na ito."
 
-#: templates/whispers/forbidden.html:10
+#: templates/whispers/forbidden.html:12
 msgid "Your IP address is not allowed to access this whisper."
 msgstr "Hindi pinapayagan ang iyong IP address na i-access ang whisper na ito."
 
-#: templates/whispers/forbidden.html:12 templates/whispers/submitted.html:12
+#: templates/whispers/forbidden.html:14 templates/whispers/submitted.html:15
 msgid "Create your own whisper"
 msgstr "Lumikha ng sarili mong whisper"
 
-#: templates/whispers/login.html:4 templates/whispers/login.html:47
+#: templates/whispers/help_tip.html:5
+msgid "More information"
+msgstr "Higit pang impormasyon"
+
+#: templates/whispers/login.html:4 templates/whispers/login.html:52
 msgid "Sign in"
 msgstr "Mag-sign in"
 
-#: templates/whispers/login.html:19
+#: templates/whispers/login.html:22
 msgid "Sign in to continue"
 msgstr "Mag-sign in upang magpatuloy"
 
-#: templates/whispers/login.html:34
+#: templates/whispers/login.html:39
 msgid "Username"
 msgstr "Username"
 
-#: templates/whispers/login.html:37
+#: templates/whispers/login.html:42
 msgid "Enter username…"
 msgstr "Ilagay ang username…"
 
-#: templates/whispers/login.html:43 templates/whispers/view.html:16
+#: templates/whispers/login.html:48 templates/whispers/view.html:33
 msgid "Enter password…"
 msgstr "Ilagay ang password…"
 
-#: templates/whispers/login.html:57
+#: templates/whispers/login.html:62
 msgid "or"
 msgstr "o"
 
-#: templates/whispers/login.html:66
+#: templates/whispers/login.html:71
 msgid "Sign in with"
 msgstr "Mag-sign in gamit ang"
 
-#: templates/whispers/login.html:73
+#: templates/whispers/login.html:78
 msgid "No sign-in methods configured."
 msgstr "Walang nakatakdang paraan ng pag-sign in."
 
@@ -1593,23 +1614,28 @@ msgstr "Walang nakatakdang paraan ng pag-sign in."
 msgid "Waiting for Whisper"
 msgstr "Naghihintay ng whisper"
 
-#: templates/whispers/pending.html:9
+#: templates/whispers/pending.html:12
 msgid "Waiting for whisper…"
 msgstr "Naghihintay ng whisper…"
 
-#: templates/whispers/pending.html:10
+#: templates/whispers/pending.html:13
 msgid ""
 "The whisper hasn't been submitted yet. This page will automatically refresh."
 msgstr ""
 "Hindi pa naisusumite ang whisper. Awtomatikong magre-refresh ang pahinang "
 "ito."
 
-#: templates/whispers/pending.html:12
+#: templates/whispers/pending.html:15
 #, python-format
 msgid "This request expires at %(expires_at)s."
 msgstr "Mag-e-expire ang kahilingang ito sa %(expires_at)s."
 
-#: templates/whispers/pending.html:15 templates/whispers/receives.html:34
+#: templates/whispers/pending.html:17
+#, python-format
+msgid "Last checked %%s"
+msgstr "Huling sinuri %%s"
+
+#: templates/whispers/pending.html:22 templates/whispers/receives.html:31
 msgid "← Back to home"
 msgstr "← Bumalik sa pangunahing pahina"
 
@@ -1623,7 +1649,7 @@ msgstr "I-save ang access"
 
 #: templates/whispers/receive_history_drawer.html:7
 #: templates/whispers/receives.html:4 templates/whispers/receives.html:9
-#: whispers/deployment.py:329 whispers/deployment.py:345
+#: whispers/deployment.py:316 whispers/deployment.py:332
 msgid "Saved receive requests"
 msgstr "Mga naka-save na kahilingan sa pagtanggap"
 
@@ -1666,19 +1692,19 @@ msgstr ""
 msgid "Filter receive requests"
 msgstr "I-filter ang mga kahilingan sa pagtanggap"
 
-#: templates/whispers/receives.html:18
+#: templates/whispers/receives.html:17
 msgid "All"
 msgstr "Lahat"
 
-#: templates/whispers/receives.html:20
+#: templates/whispers/receives.html:18
 msgid "Pending"
 msgstr "Naghihintay"
 
-#: templates/whispers/receives.html:22
+#: templates/whispers/receives.html:19
 msgid "Completed"
 msgstr "Tapos na"
 
-#: templates/whispers/receives.html:26
+#: templates/whispers/receives.html:23
 msgid "Clear all"
 msgstr "I-clear lahat"
 
@@ -1695,79 +1721,83 @@ msgid "Italic"
 msgstr "Pahilis"
 
 #: templates/whispers/rich_editor.html:11
-msgid "Strikethrough"
-msgstr "May guhit sa gitna"
-
-#: templates/whispers/rich_editor.html:12
 msgid "Inline code"
 msgstr "Code sa loob ng teksto"
 
-#: templates/whispers/rich_editor.html:13
+#: templates/whispers/rich_editor.html:12
 msgid "Link"
 msgstr "Link"
 
 #: templates/whispers/rich_editor.html:14
-#: templates/whispers/rich_editor.html:56
-msgid "Remove link"
-msgstr "Alisin ang link"
-
-#: templates/whispers/rich_editor.html:16
-msgid "Paragraph"
-msgstr "Talata"
-
-#: templates/whispers/rich_editor.html:17
-msgid "Heading 1"
-msgstr "Heading 1"
-
-#: templates/whispers/rich_editor.html:18
-msgid "Heading 2"
-msgstr "Heading 2"
-
-#: templates/whispers/rich_editor.html:19
-msgid "Heading 3"
-msgstr "Heading 3"
-
-#: templates/whispers/rich_editor.html:21
 msgid "Bulleted list"
 msgstr "Listahang may bullet"
 
-#: templates/whispers/rich_editor.html:22
+#: templates/whispers/rich_editor.html:15
 msgid "Numbered list"
 msgstr "Listahang may numero"
 
+#: templates/whispers/rich_editor.html:17
+msgid "More formatting"
+msgstr "Higit pang pag-format"
+
+#: templates/whispers/rich_editor.html:20
+msgid "Strikethrough"
+msgstr "May guhit sa gitna"
+
+#: templates/whispers/rich_editor.html:21
+#: templates/whispers/rich_editor.html:60
+msgid "Remove link"
+msgstr "Alisin ang link"
+
+#: templates/whispers/rich_editor.html:22
+msgid "Paragraph"
+msgstr "Talata"
+
 #: templates/whispers/rich_editor.html:23
+msgid "Heading 1"
+msgstr "Heading 1"
+
+#: templates/whispers/rich_editor.html:24
+msgid "Heading 2"
+msgstr "Heading 2"
+
+#: templates/whispers/rich_editor.html:25
+msgid "Heading 3"
+msgstr "Heading 3"
+
+#: templates/whispers/rich_editor.html:26
 msgid "Quote"
 msgstr "Sipi"
 
-#: templates/whispers/rich_editor.html:24
+#: templates/whispers/rich_editor.html:27
 msgid "Code block"
 msgstr "Bloke ng code"
 
-#: templates/whispers/rich_editor.html:26
+#: templates/whispers/rich_editor.html:30
 msgid "Write raw text without formatting"
 msgstr "Sumulat ng payak na teksto nang walang pag-format"
 
-#: templates/whispers/rich_editor.html:27
+#: templates/whispers/rich_editor.html:31
 msgid "Plain text"
 msgstr "Payak na teksto"
 
-#: templates/whispers/rich_editor.html:36
+#: templates/whispers/rich_editor.html:40
 msgid "Insert link"
 msgstr "Maglagay ng link"
 
-#: templates/whispers/rich_editor.html:41
+#: templates/whispers/rich_editor.html:45
 msgid "URL"
 msgstr "URL"
 
-#: templates/whispers/rich_editor.html:45
+#: templates/whispers/rich_editor.html:49
 msgid "Only http, https, and mailto links are allowed."
 msgstr "Mga http, https, at mailto na link lang ang pinapayagan."
 
-#: templates/whispers/rich_editor.html:49
+#: templates/whispers/rich_editor.html:53
 msgid "Link text"
 msgstr "Teksto ng link"
 
-#: templates/whispers/rich_editor.html:61
+#: templates/whispers/rich_editor.html:65
 msgid "Save link"
 msgstr "I-save ang link"
 
@@ -1785,15 +1815,15 @@ msgstr ""
 msgid "Time range"
 msgstr "Saklaw ng oras"
 
-#: templates/whispers/stats.html:16 whispers/stats.py:120
+#: templates/whispers/stats.html:16 whispers/stats.py:103
 msgid "1 day"
 msgstr "1 araw"
 
-#: templates/whispers/stats.html:17 whispers/stats.py:121
+#: templates/whispers/stats.html:17 whispers/stats.py:104
 msgid "1 week"
 msgstr "1 linggo"
 
-#: templates/whispers/stats.html:18 whispers/stats.py:122
+#: templates/whispers/stats.html:18 whispers/stats.py:105
 msgid "1 month"
 msgstr "1 buwan"
 
@@ -1833,57 +1863,57 @@ msgstr "Takbo ng mga pagsusumite"
 msgid "Weekly totals"
 msgstr "Mga lingguhang kabuuan"
 
-#: templates/whispers/stats.html:39 templates/whispers/stats.html:54
+#: templates/whispers/stats.html:39 templates/whispers/stats.html:67
 msgid "Daily totals"
 msgstr "Mga pang-araw-araw na kabuuan"
 
-#: templates/whispers/stats.html:51
+#: templates/whispers/stats.html:64
 msgid "No whispers submitted in this period."
 msgstr "Walang naisumiteng whisper sa panahong ito."
 
-#: templates/whispers/stats.html:57
+#: templates/whispers/stats.html:70
 msgid "Daily submissions in UTC; first and last days may be partial."
 msgstr ""
 "Pang-araw-araw na pagsusumite sa UTC; maaaring hindi kumpleto ang una at "
 "huling araw."
 
-#: templates/whispers/stats.html:58
+#: templates/whispers/stats.html:71
 msgid "Date"
 msgstr "Petsa"
 
-#: templates/whispers/stats.html:58
+#: templates/whispers/stats.html:71
 msgid "Submitted"
 msgstr "Naisumite"
 
-#: templates/whispers/stats.html:66
+#: templates/whispers/stats.html:79
 msgid "Daily average"
 msgstr "Pang-araw-araw na karaniwang bilang"
 
-#: templates/whispers/stats.html:67
+#: templates/whispers/stats.html:80
 msgid "Burn-after-read share"
 msgstr "Bahagi na binubura pagkatapos basahin"
 
-#: templates/whispers/stats.html:68
+#: templates/whispers/stats.html:81
 msgid "Busiest weekday"
 msgstr "Pinakaabalang araw ng linggo"
 
-#: templates/whispers/stats.html:68 templates/whispers/stats.html:69
+#: templates/whispers/stats.html:81 templates/whispers/stats.html:82
 msgid "No submissions"
 msgstr "Walang pagsusumite"
 
-#: templates/whispers/stats.html:69
+#: templates/whispers/stats.html:82
 msgid "Busiest day"
 msgstr "Pinakaabalang araw"
 
-#: templates/whispers/stats.html:74
+#: templates/whispers/stats.html:87
 msgid "Submissions by weekday"
 msgstr "Mga pagsusumite ayon sa araw ng linggo"
 
-#: templates/whispers/stats.html:82
+#: templates/whispers/stats.html:95
 msgid "Expiry choices"
 msgstr "Mga piniling panahon ng pag-expire"
 
-#: templates/whispers/stats.html:92
+#: templates/whispers/stats.html:105
 msgid ""
 "No whisper identifiers, content, IP addresses, or personal data are stored "
 "in statistics."
@@ -1891,7 +1921,7 @@ msgstr ""
 "Walang identifier ng whisper, nilalaman, IP address, o personal na datos na "
 "iniimbak sa estadistika."
 
-#: templates/whispers/stats.html:93
+#: templates/whispers/stats.html:106
 msgid ""
 "Receives count completed submissions, not pending requests. Reveals count "
 "ciphertext deliveries, not unique readers or confirmed decryptions."
@@ -1900,7 +1930,7 @@ msgstr ""
 "nakabinbing kahilingan. Binibilang ng mga pagtingin ang paghahatid ng "
 "ciphertext, hindi ang magkakaibang mambabasa o kumpirmadong pag-decrypt."
 
-#: templates/whispers/stats.html:94
+#: templates/whispers/stats.html:107
 msgid ""
 "The current hour and boundary days may be partial. Live totals can reveal "
 "aggregate activity on quiet instances."
@@ -1921,11 +1951,11 @@ msgstr ""
 "May humiling sa iyo na magbahagi ng whisper sa kanya. Ine-encrypt ang iyong "
 "nilalaman sa iyong browser bago ito makarating sa aming server."
 
-#: templates/whispers/submit.html:33
+#: templates/whispers/submit.html:32
 msgid "Enter the whisper here…"
 msgstr "Ilagay ang whisper dito…"
 
-#: templates/whispers/submit.html:57
+#: templates/whispers/submit.html:56
 msgid ""
 "This whisper will be destroyed after being viewed once by the requester."
 msgstr ""
@@ -1936,18 +1966,18 @@ msgstr ""
 msgid "Encrypt & Submit"
 msgstr "I-encrypt at isumite"
 
-#: templates/whispers/submit.html:72
+#: templates/whispers/submit.html:74
 msgid "Whisper submitted!"
 msgstr "Naisumite na ang whisper!"
 
-#: templates/whispers/submit.html:73
+#: templates/whispers/submit.html:75
 msgid ""
 "Your encrypted whisper has been submitted. The requester can now view it."
 msgstr ""
 "Naisumite na ang iyong naka-encrypt na whisper. Maaari na itong tingnan ng "
 "taong gumawa ng kahilingan."
 
-#: templates/whispers/submit.html:76
+#: templates/whispers/submit.html:80
 msgid "← Create your own whisper"
 msgstr "← Lumikha ng sarili mong whisper"
 
@@ -1955,11 +1985,11 @@ msgstr "← Lumikha ng sarili mong whisper"
 msgid "Already Submitted"
 msgstr "Naisumite na"
 
-#: templates/whispers/submitted.html:9
+#: templates/whispers/submitted.html:12
 msgid "Whisper already submitted"
 msgstr "Naisumite na ang whisper"
 
-#: templates/whispers/submitted.html:10
+#: templates/whispers/submitted.html:13
 msgid ""
 "A whisper has already been submitted for this request. Each request can only "
 "receive one submission."
@@ -1967,115 +1997,111 @@ msgstr ""
 "May naisumite nang whisper para sa kahilingang ito. Isang pagsusumite lamang "
 "ang maaaring matanggap ng bawat kahilingan."
 
-#: templates/whispers/view.html:12
-msgid "Password Required"
-msgstr "Kailangan ang password"
+#: templates/whispers/view.html:4
+msgid "View Whisper"
+msgstr "Tingnan ang whisper"
 
-#: templates/whispers/view.html:13
+#: templates/whispers/view.html:14 templates/whispers/view.html:203
+msgid "Decrypted Whisper"
+msgstr "Na-decrypt na whisper"
+
+#: templates/whispers/view.html:16
+msgid "This whisper has been burned — it can never be viewed again."
+msgstr "Nabura na ang whisper na ito — hindi na ito maaaring tingnan muli."
+
+#: templates/whispers/view.html:23
+msgid "Decrypting…"
+msgstr "Dine-decrypt…"
+
+#: templates/whispers/view.html:28
 msgid "This whisper is password-protected. Enter the password to decrypt."
 msgstr ""
 "Protektado ng password ang whisper na ito. Ilagay ang password upang i-"
 "decrypt ito."
 
-#: templates/whispers/view.html:19
+#: templates/whispers/view.html:36
 msgid "Decrypt"
 msgstr "I-decrypt"
 
-#: templates/whispers/view.html:28
-msgid "Decrypting…"
-msgstr "Dine-decrypt…"
-
-#: templates/whispers/view.html:35
-msgid "This whisper has been burned — it can never be viewed again."
-msgstr "Nabura na ang whisper na ito — hindi na ito maaaring tingnan muli."
-
-#: templates/whispers/view.html:42
-msgid "Decrypted Whisper"
-msgstr "Na-decrypt na whisper"
-
-#: templates/whispers/view.html:51
+#: templates/whispers/view.html:54
 msgid "Copy options"
 msgstr "Mga opsiyon sa pagkopya"
 
-#: templates/whispers/view.html:59
+#: templates/whispers/view.html:62
 msgid "Copy as Markdown"
 msgstr "Kopyahin bilang Markdown"
 
-#: templates/whispers/view.html:77 templates/whispers/view.html:106
-#: templates/whispers/view.html:117
-msgid "← Create a new whisper"
-msgstr "← Lumikha ng bagong whisper"
-
-#: templates/whispers/view.html:85
-msgid ""
-"This whisper has been burned — it can never be viewed again. Download it now."
-msgstr ""
-"Nabura na ang whisper na ito — hindi na ito maaaring tingnan muli. I-"
-"download ito ngayon."
-
-#: templates/whispers/view.html:93 templates/whispers/view.html:263
-msgid "Decrypted File"
-msgstr "Na-decrypt na file"
-
-#: templates/whispers/view.html:100
+#: templates/whispers/view.html:87
 msgid "Download all"
 msgstr "I-download lahat"
 
-#: templates/whispers/view.html:113
-msgid "Decryption Failed"
-msgstr "Hindi nagtagumpay ang pag-decrypt"
-
-#: templates/whispers/view.html:114
+#: templates/whispers/view.html:94
 msgid "The link may be incomplete or the whisper may have been tampered with."
 msgstr "Maaaring hindi kumpleto ang link o maaaring napakialaman ang whisper."
 
-#: templates/whispers/view.html:145
+#: templates/whispers/view.html:102
+msgid "← Create a new whisper"
+msgstr "← Lumikha ng bagong whisper"
+
+#: templates/whispers/view.html:129
 msgid "View"
 msgstr "Pagtingin"
 
-#: templates/whispers/view.html:145
+#: templates/whispers/view.html:129
 msgid "this whisper has unlimited views"
 msgstr "walang limitasyon ang pagtingin sa whisper na ito"
 
-#: templates/whispers/view.html:147
+#: templates/whispers/view.html:131
 msgid "Final view"
 msgstr "Huling pagtingin"
 
-#: templates/whispers/view.html:147
+#: templates/whispers/view.html:131
 msgid "this whisper has now been destroyed"
 msgstr "nabura na ang whisper na ito"
 
-#: templates/whispers/view.html:150
+#: templates/whispers/view.html:134
 msgid "Viewed"
 msgstr "Natingnan"
 
-#: templates/whispers/view.html:150
+#: templates/whispers/view.html:134
 msgid "view(s) remaining"
 msgstr "natitirang pagtingin"
 
-#: templates/whispers/view.html:252
+#: templates/whispers/view.html:161
+msgid "Decryption Failed"
+msgstr "Hindi nagtagumpay ang pag-decrypt"
+
+#: templates/whispers/view.html:250
 msgid "Download"
 msgstr "I-download"
 
-#: templates/whispers/view.html:267
+#: templates/whispers/view.html:260
+msgid "Decrypted File"
+msgstr "Na-decrypt na file"
+
+#: templates/whispers/view.html:264
 msgid "Decrypted Files"
 msgstr "Mga na-decrypt na file"
 
-#: templates/whispers/view.html:268
+#: templates/whispers/view.html:265
 #, python-format
 msgid "%%s files — %%s total"
 msgstr "%%s file — %%s sa kabuuan"
 
-#: templates/whispers/view.html:333
+#: templates/whispers/view.html:331
 msgid "Wrong password. Please try again."
 msgstr "Mali ang password. Pakisubukan muli."
 
-#: templates/whispers/view.html:340
+#: templates/whispers/view.html:338
 msgid "No encrypted data available. The psst may have already been viewed."
 msgstr ""
 "Walang naka-encrypt na datos na makukuha. Maaaring natingnan na ang whisper."
 
-#: templates/whispers/view.html:367
+#: templates/whispers/view.html:351
+msgid "Password Required"
+msgstr "Kailangan ang password"
+
+#: templates/whispers/view.html:366
 msgid "Decryption failed. The link may be incomplete or corrupted."
 msgstr ""
 "Hindi nagtagumpay ang pag-decrypt. Maaaring hindi kumpleto o sira ang link."
@@ -2093,7 +2119,7 @@ msgid "Create receive requests and manage their reader access"
 msgstr ""
 "Gumawa ng mga receive request at pamahalaan ang access ng mga reader nito"
 
-#: whispers/api_tokens.py:127
+#: whispers/api_tokens.py:117
 msgid ""
 "The redirect address must be a loopback address such as http://127.0.0.1:"
 "<port>/callback or http://[::1]:<port>/callback, or a browser extension "
@@ -2103,39 +2129,39 @@ msgstr ""
 "<port>/callback o http://[::1]:<port>/callback, o isang browser extension "
 "address na pinapayagan ng server na ito."
 
-#: whispers/api_tokens.py:143
+#: whispers/api_tokens.py:133
 msgid "Unsupported response type."
 msgstr "Hindi suportado ang uri ng response."
 
-#: whispers/api_tokens.py:149
+#: whispers/api_tokens.py:136
 msgid "The client must use the S256 code challenge method."
 msgstr "Dapat gamitin ng client ang S256 na paraan ng code challenge."
 
-#: whispers/api_tokens.py:153
+#: whispers/api_tokens.py:139
 msgid "The code challenge is missing or invalid."
 msgstr "Nawawala o hindi wasto ang code challenge."
 
-#: whispers/api_tokens.py:156
+#: whispers/api_tokens.py:142
 msgid "The state parameter is missing or invalid."
 msgstr "Nawawala o hindi wasto ang state parameter."
 
-#: whispers/api_tokens.py:159
+#: whispers/api_tokens.py:145
 msgid "The client name is invalid."
 msgstr "Hindi wasto ang pangalan ng client."
 
-#: whispers/api_tokens.py:162
+#: whispers/api_tokens.py:148
 msgid "The client requested an unknown scope."
 msgstr "Humiling ang client ng hindi kilalang scope."
 
-#: whispers/api_tokens.py:202
+#: whispers/api_tokens.py:188
 msgid "The authorization code is invalid or expired."
 msgstr "Hindi wasto o expired na ang authorization code."
 
-#: whispers/api_tokens.py:255
+#: whispers/api_tokens.py:235
 msgid "The code verifier is missing or invalid."
 msgstr "Nawawala o hindi wasto ang code verifier."
 
-#: whispers/api_tokens.py:315
+#: whispers/api_tokens.py:287
 msgid "This token does not have the required scope."
 msgstr "Walang kinakailangang scope ang token na ito."
 
@@ -2149,8 +2175,8 @@ msgid "Sign-in options: %(methods)s"
 msgstr "Mga opsyon sa pag-sign in: %(methods)s"
 
 #: whispers/deployment.py:57 whispers/deployment.py:75
-#: whispers/deployment.py:85 whispers/deployment.py:98
-#: whispers/deployment.py:111
+#: whispers/deployment.py:85 whispers/deployment.py:95
+#: whispers/deployment.py:105
 msgid "Sign-in"
 msgstr "Pag-sign in"
 
@@ -2166,19 +2192,15 @@ msgstr ""
 "Sinumang makaka-access sa site na ito ay makakagawa ng mga whisper. Ang link "
 "lamang ang kailangan para tumingin ng whisper o magsumite sa isang request."
 
-#: whispers/deployment.py:76
-msgid "Required"
-msgstr "Kailangan"
-
 #: whispers/deployment.py:78
 msgid "You must sign in to create whispers and requests."
 msgstr "Kailangan mong mag-sign in para gumawa ng mga whisper at request."
 
-#: whispers/deployment.py:86 whispers/deployment.py:99
+#: whispers/deployment.py:86 whispers/deployment.py:96
 msgid "Partly required"
 msgstr "Bahagyang kailangan"
 
-#: whispers/deployment.py:89
+#: whispers/deployment.py:88
 msgid ""
 "You must sign in to create whispers, but you can create receive requests "
 "without signing in."
@@ -2186,7 +2208,7 @@ msgstr ""
 "Kailangan mong mag-sign in para gumawa ng mga whisper, pero maaari kang "
 "gumawa ng mga receive request nang hindi nagsa-sign in."
 
-#: whispers/deployment.py:102
+#: whispers/deployment.py:98
 msgid ""
 "You can create whispers without signing in, but you must sign in to create "
 "receive requests."
@@ -2194,34 +2216,34 @@ msgstr ""
 "Maaari kang gumawa ng mga whisper nang hindi nagsa-sign in, pero kailangan "
 "mong mag-sign in para gumawa ng mga receive request."
 
-#: whispers/deployment.py:112 whispers/deployment.py:207
-#: whispers/deployment.py:330
+#: whispers/deployment.py:106 whispers/deployment.py:197
+#: whispers/deployment.py:317
 msgid "Optional"
 msgstr "Opsyonal"
 
-#: whispers/deployment.py:114
+#: whispers/deployment.py:108
 msgid "You can create whispers without signing in."
 msgstr "Maaari kang gumawa ng mga whisper nang hindi nagsa-sign in."
 
-#: whispers/deployment.py:124 whispers/deployment.py:133
+#: whispers/deployment.py:116 whispers/deployment.py:125
 msgid "Viewing whispers"
 msgstr "Pagtingin ng mga whisper"
 
-#: whispers/deployment.py:125 whispers/deployment.py:149
+#: whispers/deployment.py:117 whispers/deployment.py:139
 msgid "Sign-in required"
 msgstr "Kailangang mag-sign in"
 
-#: whispers/deployment.py:127
+#: whispers/deployment.py:119
 msgid "You must sign in to view any whisper, in addition to having its link."
 msgstr ""
 "Kailangan mong mag-sign in para tumingin ng anumang whisper, bukod pa sa "
 "pagkakaroon ng link nito."
 
-#: whispers/deployment.py:134 whispers/deployment.py:158
+#: whispers/deployment.py:126 whispers/deployment.py:148
 msgid "Link only"
 msgstr "Link lamang"
 
-#: whispers/deployment.py:137
+#: whispers/deployment.py:129
 msgid ""
 "Anyone with the full link can view a whisper without signing in, unless its "
 "creator requires sign-in for that whisper."
@@ -2230,17 +2252,17 @@ msgstr ""
 "maliban kung hinihingi ng gumawa nito ang pag-sign in para sa whisper na "
 "iyon."
 
-#: whispers/deployment.py:148 whispers/deployment.py:157
+#: whispers/deployment.py:138 whispers/deployment.py:147
 msgid "Submitting to requests"
 msgstr "Pagsusumite sa mga request"
 
-#: whispers/deployment.py:151
+#: whispers/deployment.py:141
 msgid "You must sign in to submit a whisper to a receive request."
 msgstr ""
 "Kailangan mong mag-sign in para magsumite ng whisper sa isang receive "
 "request."
 
-#: whispers/deployment.py:161
+#: whispers/deployment.py:151
 msgid ""
 "Anyone with a submit link can submit a whisper without signing in, unless "
 "the request's creator requires sign-in."
@@ -2248,27 +2270,27 @@ msgstr ""
 "Sinumang may submit link ay makakapagsumite ng whisper nang hindi nagsa-sign "
 "in, maliban kung hinihingi ng gumawa ng request ang pag-sign in."
 
-#: whispers/deployment.py:166
+#: whispers/deployment.py:156
 msgid "Restricted receive access"
 msgstr "Limitadong access sa pagtanggap"
 
-#: whispers/deployment.py:172 whispers/deployment.py:233
-#: whispers/deployment.py:264 whispers/deployment.py:291
-#: whispers/deployment.py:318 whispers/deployment.py:346
+#: whispers/deployment.py:162 whispers/deployment.py:220
+#: whispers/deployment.py:251 whispers/deployment.py:278
+#: whispers/deployment.py:305 whispers/deployment.py:333
 msgid "Off"
 msgstr "Naka-off"
 
-#: whispers/deployment.py:174
+#: whispers/deployment.py:164
 msgid "Receive requests cannot be limited to specific accounts."
 msgstr ""
 "Hindi maaaring limitahan ang mga receive request sa mga partikular na "
 "account."
 
-#: whispers/deployment.py:181
+#: whispers/deployment.py:171
 msgid "Always on"
 msgstr "Laging naka-on"
 
-#: whispers/deployment.py:184
+#: whispers/deployment.py:174
 msgid ""
 "New receive requests can only be read by their creator and the accounts they "
 "approve, and creators cannot turn this off when changing access. Existing "
@@ -2279,11 +2301,11 @@ msgstr ""
 "binabago ang access. Pinapanatili ng mga umiiral na request ang kanilang "
 "kasalukuyang setting ng access."
 
-#: whispers/deployment.py:195
+#: whispers/deployment.py:185
 msgid "On by default"
 msgstr "Naka-on bilang default"
 
-#: whispers/deployment.py:198
+#: whispers/deployment.py:188
 msgid ""
 "New receive requests are limited to their creator and approved accounts "
 "unless the creator turns this off."
@@ -2291,7 +2313,7 @@ msgstr ""
 "Ang mga bagong receive request ay limitado sa gumawa nito at sa mga "
 "aprubadong account maliban kung i-off ito ng gumawa."
 
-#: whispers/deployment.py:210
+#: whispers/deployment.py:199
 msgid ""
 "Creators can limit receive requests to themselves and the accounts they "
 "approve."
@@ -2299,15 +2321,15 @@ msgstr ""
 "Maaaring limitahan ng mga gumawa ang mga receive request sa kanilang sarili "
 "at sa mga account na inaprubahan nila."
 
-#: whispers/deployment.py:219 whispers/deployment.py:232
+#: whispers/deployment.py:206 whispers/deployment.py:219
 msgid "Command-line sign-in"
 msgstr "Pag-sign in mula sa command line"
 
-#: whispers/deployment.py:220 whispers/deployment.py:250
+#: whispers/deployment.py:207 whispers/deployment.py:237
 msgid "Available"
 msgstr "Available"
 
-#: whispers/deployment.py:223
+#: whispers/deployment.py:210
 msgid ""
 "Programs such as the command-line tool can sign in through this site after "
 "you approve them, and get a token that expires. You can revoke these tokens "
@@ -2318,17 +2340,17 @@ msgstr ""
 "expire. Maaari mong bawiin ang mga token na ito mula sa menu ng iyong "
 "account."
 
-#: whispers/deployment.py:235
+#: whispers/deployment.py:222
 msgid "Programs such as the command-line tool cannot sign in to this site."
 msgstr ""
 "Hindi makakapag-sign in sa site na ito ang mga program tulad ng command-line "
 "tool."
 
-#: whispers/deployment.py:249 whispers/deployment.py:263
+#: whispers/deployment.py:236 whispers/deployment.py:250
 msgid "Email notifications"
 msgstr "Mga abiso sa email"
 
-#: whispers/deployment.py:253
+#: whispers/deployment.py:240
 msgid ""
 "You can have an email sent when a whisper is created or submitted. The email "
 "never contains the decryption key."
@@ -2336,19 +2358,19 @@ msgstr ""
 "Maaari kang magpadala ng email kapag may whisper na ginawa o isinumite. "
 "Hindi kailanman naglalaman ang email ng decryption key."
 
-#: whispers/deployment.py:266
+#: whispers/deployment.py:253
 msgid "This site does not send email notifications."
 msgstr "Hindi nagpapadala ang site na ito ng mga abiso sa email."
 
-#: whispers/deployment.py:275 whispers/deployment.py:290
+#: whispers/deployment.py:262 whispers/deployment.py:277
 msgid "Usage statistics"
 msgstr "Estadistika ng paggamit"
 
-#: whispers/deployment.py:276 whispers/deployment.py:303
+#: whispers/deployment.py:263 whispers/deployment.py:290
 msgid "On"
 msgstr "Naka-on"
 
-#: whispers/deployment.py:279
+#: whispers/deployment.py:266
 msgid ""
 "Anonymous hourly counts of created and revealed whispers are kept for up to "
 "a year. No content, keys, identifiers, IP addresses, or accounts are "
@@ -2358,15 +2380,15 @@ msgstr ""
 "ginawa at ipinakitang whisper. Walang nilalaman, key, identifier, IP "
 "address, o account na itinatala."
 
-#: whispers/deployment.py:293
+#: whispers/deployment.py:280
 msgid "No usage statistics are collected."
 msgstr "Walang kinokolektang estadistika ng paggamit."
 
-#: whispers/deployment.py:302 whispers/deployment.py:317
+#: whispers/deployment.py:289 whispers/deployment.py:304
 msgid "Formatted text"
 msgstr "Naka-format na teksto"
 
-#: whispers/deployment.py:306
+#: whispers/deployment.py:293
 msgid ""
 "Whispers can use headings, lists, links, and code, written in a Markdown "
 "editor, or be written as plain text. Formatting stays inside the encrypted "
@@ -2376,11 +2398,11 @@ msgstr ""
 "isinulat sa isang Markdown editor, o isulat bilang payak na teksto. "
 "Nananatili ang pag-format sa loob ng naka-encrypt na whisper."
 
-#: whispers/deployment.py:320
+#: whispers/deployment.py:307
 msgid "Whispers are written and shown as plain text."
 msgstr "Isinusulat at ipinapakita ang mga whisper bilang payak na teksto."
 
-#: whispers/deployment.py:333
+#: whispers/deployment.py:320
 msgid ""
 "You can choose to keep your receive requests, with their view links and "
 "labels, in this browser. Anyone with access to the browser profile can then "
@@ -2391,7 +2413,7 @@ msgstr ""
 "ng sinumang may access sa browser profile ang mga whisper na iyon. Walang "
 "karagdagang ipinapadala sa server."
 
-#: whispers/deployment.py:349
+#: whispers/deployment.py:335
 msgid ""
 "Receive requests are not saved in your browser. Keep the view link somewhere "
 "safe yourself."
@@ -2399,24 +2421,24 @@ msgstr ""
 "Hindi sine-save sa iyong browser ang mga kahilingan sa pagtanggap. Ikaw "
 "mismo ang magtago ng link para sa pagtingin sa ligtas na lugar."
 
-#: whispers/deployment.py:359
+#: whispers/deployment.py:343
 msgid "File size limit"
 msgstr "Limitasyon sa laki ng file"
 
-#: whispers/deployment.py:362
+#: whispers/deployment.py:346
 msgid "Maximum total size of the files attached to a single whisper."
 msgstr ""
 "Pinakamalaking kabuuang laki ng mga file na nakalakip sa iisang whisper."
 
-#: whispers/deployment.py:371 whispers/deployment.py:385
+#: whispers/deployment.py:355 whispers/deployment.py:369
 msgid "Encrypted storage"
 msgstr "Naka-encrypt na imbakan"
 
-#: whispers/deployment.py:372
+#: whispers/deployment.py:356
 msgid "Saved to disk"
 msgstr "Naka-save sa disk"
 
-#: whispers/deployment.py:375
+#: whispers/deployment.py:359
 msgid ""
 "Encrypted whispers are stored in Redis with persistence enabled, so they "
 "survive server restarts until they expire."
@@ -2424,11 +2446,11 @@ msgstr ""
 "Iniimbak ang mga naka-encrypt na whisper sa Redis na may persistence, kaya "
 "nananatili ang mga ito kahit mag-restart ang server hanggang sa mag-expire."
 
-#: whispers/deployment.py:386
+#: whispers/deployment.py:370
 msgid "Memory only"
 msgstr "Sa memory lamang"
 
-#: whispers/deployment.py:389
+#: whispers/deployment.py:372
 msgid ""
 "Encrypted whispers live only in memory and are lost if the server restarts."
 msgstr ""
@@ -2439,76 +2461,119 @@ msgstr ""
 msgid "Authentication required"
 msgstr "Kailangang mag-sign in"
 
-#: whispers/middleware.py:102
+#: whispers/middleware.py:101
 msgid "The API token is invalid, expired or revoked."
 msgstr "Hindi wasto, expired, o binawi na ang API token."
 
-#: whispers/stats.py:92
+#: whispers/stats.py:75
 msgid "Monday"
 msgstr "Lunes"
 
-#: whispers/stats.py:93
+#: whispers/stats.py:76
 msgid "Tuesday"
 msgstr "Martes"
 
-#: whispers/stats.py:94
+#: whispers/stats.py:77
 msgid "Wednesday"
 msgstr "Miyerkules"
 
-#: whispers/stats.py:95
+#: whispers/stats.py:78
 msgid "Thursday"
 msgstr "Huwebes"
 
-#: whispers/stats.py:96
+#: whispers/stats.py:79
 msgid "Friday"
 msgstr "Biyernes"
 
-#: whispers/stats.py:97
+#: whispers/stats.py:80
 msgid "Saturday"
 msgstr "Sabado"
 
-#: whispers/stats.py:98
+#: whispers/stats.py:81
 msgid "Sunday"
 msgstr "Linggo"
 
-#: whispers/stats.py:118
+#: whispers/stats.py:101
 msgid "5 minutes"
 msgstr "5 minuto"
 
-#: whispers/stats.py:119
+#: whispers/stats.py:102
 msgid "1 hour"
 msgstr "1 oras"
 
-#: whispers/token_views.py:131
+#: whispers/token_views.py:121
 msgid "You denied access."
 msgstr "Tinanggihan mo ang access."
 
-#: whispers/token_views.py:228
+#: whispers/token_views.py:208
 msgid "Send the API token to revoke in the Authorization header."
 msgstr "Ipadala sa Authorization header ang API token na babawiin."
 
-#: whispers/views.py:75
+#: whispers/views.py:73
 msgid "Whisper storage is temporarily unavailable. Please try again later."
 msgstr ""
 "Pansamantalang hindi available ang storage ng whisper. Pakisubukang muli "
 "mamaya."
 
-#: whispers/views.py:206 whispers/views.py:864 whispers/views.py:969
+#: whispers/views.py:196 whispers/views.py:807 whispers/views.py:896
 msgid "Enter the verified primary email of each additional reader."
 msgstr ""
 "Ilagay ang beripikadong pangunahing email ng bawat karagdagang mambabasa."
 
-#: whispers/views.py:847
+#: whispers/views.py:795
 msgid "Receive reader restrictions are not enabled."
 msgstr "Hindi naka-enable ang mga limitasyon sa mambabasa sa pagtanggap."
 
-#: whispers/views.py:851
+#: whispers/views.py:797
 msgid "Sign in to manage reader access."
 msgstr "Mag-sign in upang pamahalaan ang access ng mambabasa."
 
-#: whispers/views.py:855 whispers/views.py:960
+#: whispers/views.py:800 whispers/views.py:889
 msgid "Enable restricted access before adding readers."
 msgstr "I-enable ang limitadong access bago magdagdag ng mga mambabasa."
+
+#~ msgid ""
+#~ "This whisper has been burned — it can never be viewed again. Download it "
+#~ "now."
+#~ msgstr ""
+#~ "Nabura na ang whisper na ito — hindi na ito maaaring tingnan muli. I-"
+#~ "download ito ngayon."
+
+#~ msgid "Zero-knowledge secret sharing"
+#~ msgstr "Pagbabahagi ng lihim nang walang pagsilip"
+
+#~ msgid "Burn-after-reading whisper"
+#~ msgstr "Whisper na buburahin pagkatapos basahin"
+
+#~ msgid ""
+#~ "This whisper will be permanently destroyed after you view it. Click below "
+#~ "when you are ready."
+#~ msgstr ""
+#~ "Permanenteng buburahin ang whisper na ito pagkatapos mong tingnan. "
+#~ "Pindutin sa ibaba kapag handa ka na."
+
+#, python-format
+#~ msgid ""
+#~ "This whisper can be viewed up to %(n)s times in total before it is "
+#~ "destroyed. Click below to reveal it."
+#~ msgstr ""
+#~ "Maaaring tingnan ang whisper na ito nang hanggang %(n)s beses sa kabuuan "
+#~ "bago ito burahin. Pindutin sa ibaba upang ipakita ito."
+
+#~ msgid "Click below to decrypt and view this whisper."
+#~ msgstr "Pindutin sa ibaba upang i-decrypt at tingnan ang whisper na ito."
+
+#~ msgid "3 views"
+#~ msgstr "3 pagtingin"
+
+#~ msgid "5 views"
+#~ msgstr "5 pagtingin"
+
+#~ msgid "10 views"
+#~ msgstr "10 pagtingin"
+
+#~ msgid "Custom…"
+#~ msgstr "Sariling bilang…"
 
 #~ msgid ""
 #~ "Receive requests can only be read by their creator and the accounts they "

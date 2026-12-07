@@ -3,30 +3,59 @@
 
 {% block title %}{{ brand_name }} — {% trans "Reveal Whisper" %}{% endblock %}
 
+{% block extra_head %}{% include "whispers/reveal_transition.html" %}{% endblock %}
+
 {% block content %}
-<div class="text-center py-16 space-y-4">
-    {% if whisper.burn_after_read %}
-    <div>{% icon "fire" class="size-12 text-amber-400" %}</div>
-    <h1 class="text-2xl font-bold text-white">{% trans "Burn-after-reading whisper" %}</h1>
-    <p class="text-gray-400 max-w-md mx-auto">{% trans "This whisper will be permanently destroyed after you view it. Click below when you are ready." %}</p>
-    {% elif whisper.max_views > 0 %}
-    <div>{% icon "eye" class="size-12 text-brand-400" %}</div>
-    <h1 class="text-2xl font-bold text-white">{% trans "View Whisper" %}</h1>
-    <p class="text-gray-400 max-w-md mx-auto">{% blocktrans with n=whisper.max_views %}This whisper can be viewed up to {{ n }} times in total before it is destroyed. Click below to reveal it.{% endblocktrans %}</p>
-    {% else %}
-    <div>{% icon "lock-closed" class="size-12 text-brand-400" %}</div>
-    <h1 class="text-2xl font-bold text-white">{% trans "View Whisper" %}</h1>
-    <p class="text-gray-400 max-w-md mx-auto">{% trans "Click below to decrypt and view this whisper." %}</p>
-    {% endif %}
-    <p id="reveal-error" role="alert" class="hidden text-red-400"></p>
-    <form id="reveal-form" method="post" action="{{ reveal_url }}?render=1" onsubmit="event.preventDefault(); if (prepareReveal()) this.submit()">
-        {% csrf_token %}
-        <input id="reveal-token" type="hidden" name="reveal_token">
-        <button id="reveal-btn" type="submit"
-            class="inline-block mt-4 px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent font-semibold transition">
-            {% icon "lock-open" %} {% trans "Reveal whisper" %}
-        </button>
-    </form>
+<div class="psst-state !max-w-2xl" data-view-transition>
+    <div class="psst-envelope overflow-hidden" data-settle>
+        <div class="psst-envelope-pad pb-4" data-flap>
+            <h1 class="text-2xl sm:text-3xl font-bold text-white">{% if whisper.mode == "receive" %}{% trans "Your requested whisper has arrived" %}{% else %}{% trans "A whisper is waiting for you" %}{% endif %}</h1>
+            <p class="mt-3 max-w-prose leading-relaxed text-gray-300">
+                {% if whisper.burn_after_read %}
+                {% trans "It opens once. Revealing it destroys it, so copy what you need before you leave the page." %}
+                {% elif whisper.max_views > 0 %}
+                {% blocktrans count left=views_left %}It can be opened {{ left }} more time, then it is destroyed.{% plural %}It can be opened {{ left }} more times, then it is destroyed.{% endblocktrans %}
+                {% else %}
+                {% trans "It can be opened as often as needed until it expires." %}
+                {% endif %}
+            </p>
+            <div class="psst-sealed-window mt-6">
+                <span class="psst-sealed-note">{% icon "lock-closed" class="size-4" %} {% trans "Decrypted in your browser. The server cannot read it." %}</span>
+            </div>
+            <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-gray-700/70 pt-4 sm:grid-cols-3">
+                {% if whisper.expires_at %}
+                <div>
+                    <dt class="psst-label !mb-0.5">{% trans "Expires in" %}</dt>
+                    <dd class="text-sm text-white">{{ whisper.expires_at|timeuntil }}</dd>
+                </div>
+                {% endif %}
+                <div>
+                    <dt class="psst-label !mb-0.5">{% trans "Views" %}</dt>
+                    <dd class="text-sm text-white">{% if whisper.max_views > 0 %}{% blocktrans with left=views_left total=whisper.max_views %}{{ left }} of {{ total }} left{% endblocktrans %}{% else %}{% trans "Unlimited (time-based only)" %}{% endif %}</dd>
+                </div>
+                {% if password_protected %}
+                <div>
+                    <dt class="psst-label !mb-0.5">{% trans "Password" %}</dt>
+                    <dd class="text-sm text-white">{% trans "Required" %}</dd>
+                </div>
+                {% endif %}
+            </dl>
+        </div>
+        <div class="psst-envelope-pad !pt-0 !pb-2">
+            <p id="reveal-error" role="alert" class="hidden psst-notice psst-notice-error"></p>
+        </div>
+        <form id="reveal-form" method="post" action="{{ reveal_url }}?render=1" onsubmit="event.preventDefault(); if (prepareReveal()) { const form = this; (window.PsstMotion ? PsstMotion.tear(form.closest('.psst-envelope')) : Promise.resolve()).then(() => form.submit()); }"
+            class="psst-strip mx-4 mb-6 justify-between gap-3 sm:mx-7">
+            {% csrf_token %}
+            <input id="reveal-token" type="hidden" name="reveal_token">
+            <button id="reveal-btn" type="submit" class="psst-btn ml-2 whitespace-nowrap sm:ml-4">
+                {% icon "lock-open" %} {% trans "Reveal whisper" %}
+            </button>
+            {% if whisper.burn_after_read %}
+            <span class="psst-seal-tab mr-2 hidden sm:mr-4 sm:inline-flex">{% icon "fire" class="size-3.5" %} {% trans "1 view (burn)" %}</span>
+            {% endif %}
+        </form>
+    </div>
 </div>
 
 {% include "whispers/receive_access.html" %}
@@ -60,6 +89,7 @@
         document.getElementById('reveal-token').value = fragment.token;
         const btn = document.getElementById('reveal-btn');
         btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
         btn.textContent = '{{ loading_label|escapejs }}';
         const form = document.getElementById('reveal-form');
         const url = new URL(form.action, window.location.href);

@@ -117,6 +117,7 @@ def stats_report(preset="1w", now=None):
             weekday_names[index] for index, count in enumerate(weekdays) if weekday_peak and count == weekday_peak
         ],
         "trend": trend,
+        "trend_peak": trend_peak,
         "weekly_trend": group_size == 7,
         "daily": [{"day": day, "count": count} for day, count in daily.items()],
         "weekdays": [

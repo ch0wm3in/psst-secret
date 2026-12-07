@@ -26,7 +26,10 @@
         select.closest('label').hidden = false;
 
         select.addEventListener('change', () => {
-            root.dataset.theme = select.value;
+            const apply = () => { root.dataset.theme = select.value; };
+            const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (document.startViewTransition && !still) document.startViewTransition(apply);
+            else apply();
             try {
                 localStorage.setItem(key, select.value);
             } catch (error) {

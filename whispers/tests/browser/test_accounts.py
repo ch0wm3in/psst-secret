@@ -188,3 +188,23 @@ def test_session_cookie_is_http_only(page, verified_user, sign_in):
     session = next(cookie for cookie in page.context.cookies() if cookie["name"] == "sessionid")
     assert session["httpOnly"]
     assert "sessionid" not in page.evaluate("document.cookie")
+
+
+def test_advanced_summary_reflects_and_opens_settings(page, app_url, verified_user, sign_in, settings):
+    settings.PSST_FORCE_AUTH_SUBMIT = True
+    sign_in(verified_user())
+
+    def chip(name):
+        return page.locator(f'[data-adv-chip="{name}"]')
+
+    expect(chip("sign-in")).to_have_text("Anyone with the link")
+    chip("sign-in").click()
+    expect(page.locator("#require-auth-view")).to_be_focused()
+    page.locator("#require-auth-view").check()
+    page.locator("#allowed-cidr").fill("10.0.0.0/24")
+    page.locator("#advanced-options summary").click()
+    expect(chip("sign-in")).to_have_text("Signed-in viewers only")
+    expect(chip("network")).to_have_text("Only 10.0.0.0/24")
+
+    page.locator("#tab-receive").click()
+    expect(chip("sign-in")).to_have_text("Signed-in senders only")

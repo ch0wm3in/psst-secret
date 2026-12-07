@@ -4,12 +4,17 @@
 {% block title %}{{ brand_name }} — {% trans "Whisper Expired" %}{% endblock %}
 
 {% block content %}
-<div class="text-center py-16 space-y-4" data-whisper-gone>
-    <div>{% icon "clock" class="size-12 text-gray-400" %}</div>
-    <h1 class="text-2xl font-bold text-white">{% trans "This whisper has expired" %}</h1>
-    <p class="text-gray-400 max-w-md mx-auto">{% trans "The whisper you're looking for has passed its expiration time and has been permanently deleted." %}</p>
-    <a href="{% url 'whispers:create' %}" class="inline-block mt-4 px-6 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-on-accent font-semibold transition">
-        {% trans "Create a new whisper" %}
-    </a>
+<div class="psst-state !max-w-2xl" data-whisper-gone>
+    <!-- An opened envelope whose window is empty: nothing is left inside. -->
+    <div class="psst-envelope psst-envelope-open overflow-hidden" data-settle>
+        <div class="psst-envelope-pad">
+            <h1 class="text-2xl sm:text-3xl font-bold text-white">{% trans "This whisper has expired" %}</h1>
+            <p class="mt-3 text-gray-400 leading-relaxed">{% trans "The whisper you're looking for has passed its expiration time and has been permanently deleted." %}</p>
+            <div class="psst-empty-window mt-6" aria-hidden="true">{% icon "clock" %}</div>
+            <a href="{% url 'whispers:create' %}" class="psst-btn mt-6">
+                {% trans "Create a new whisper" %}
+            </a>
+        </div>
+    </div>
 </div>
 {% endblock %}

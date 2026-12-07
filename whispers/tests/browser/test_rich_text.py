@@ -38,6 +38,7 @@ def test_markdown_whisper_round_trip(page, app_url, browser_name):
     expect(page.locator("[data-rich-editor-count]")).to_have_text("0 characters")
     _editor(page).click()
     expect(_editor(page)).to_be_focused()
+    page.get_by_role("button", name="More formatting").click()
     h1 = page.get_by_role("button", name="Heading 1")
     h1.click()
     expect(h1).to_have_attribute("aria-pressed", "true")

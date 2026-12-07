@@ -627,11 +627,6 @@
             filters.forEach(node => {
                 const active = node.dataset.receiveFilter === filter;
                 node.setAttribute('aria-pressed', String(active));
-                node.classList.toggle('bg-brand-600', active);
-                node.classList.toggle('text-on-accent', active);
-                node.classList.toggle('bg-gray-800', !active);
-                node.classList.toggle('text-gray-400', !active);
-                node.classList.toggle('hover:text-white', !active);
             });
             clearButton.disabled = all.length === 0;
             empty.classList.toggle('hidden', shown.length > 0);

@@ -852,6 +852,8 @@ class ViewWhisperTests(TestCase):
             self.assertEqual(data["max_views"], 3)
             self.assertEqual(data["remaining_views"], 3 - expected_count)
             self.assertTrue(Whisper.objects.filter(id=w.id).exists())
+            confirm = self.client.get(f"/whisper/{w.id}")
+            self.assertEqual(confirm.context["views_left"], 3 - expected_count)
         # Third reveal is the final one — still returns content, then destroys.
         resp = self.client.post(
             f"/whisper/{w.id}",

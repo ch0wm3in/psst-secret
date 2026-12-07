@@ -7,7 +7,7 @@ psst-secret is a Django 6 app for zero-knowledge sharing of encrypted secrets, w
 - `whispers/`: main app with models, views, the Redis store, statistics, middleware, management commands, and tests.
 - `templates/`: Django templates using Tailwind classes. Pages extend `base/layout.html`.
 - `static/js/`: client-side cryptography and helpers. `crypto.js` uses the Web Crypto API with `gettext()` for translations.
-- `theme/static_src/`: locked Tailwind, Alpine.js, and noble-post-quantum builds. Never edit `theme/static/` or `staticfiles/` by hand.
+- `theme/static_src/`: locked Tailwind, Alpine.js, GSAP, the self-hosted Schibsted Grotesk heading font, and noble-post-quantum builds. Never edit `theme/static/` or `staticfiles/` by hand.
 - `locale/da/LC_MESSAGES/`, `locale/cs/LC_MESSAGES/`, `locale/sv/LC_MESSAGES/`, and `locale/fil/LC_MESSAGES/`: Danish, Czech, Swedish, and Filipino (Tagalog) translations for `django.po` and `djangojs.po`, plus compiled `.mo` files.
 
 ## Commands
@@ -47,7 +47,7 @@ Whenever user-facing strings are added or changed in templates, Python, or JavaS
 - There's a 120-character maximum line length enforced by the linter.
 - Read settings through `django.conf.settings`; do not import `psst_secret.settings` directly.
 - Tests use Django `TestCase` in `whispers/tests/`. Use `_patch_redis()` for fakeredis. `pytest.ini` sets `ENABLE_AUTH=True`, so tests without auth must remove `LoginRequiredMiddleware` with `_BASE_MIDDLEWARE` or an override. Clear the cache in tests that call throttled APIs.
-- Templates use the existing dark theme: `bg-gray-950/900/800`, `border-gray-700/800`, `text-gray-*`, and `brand-*`. Do not add CDNs or frontend dependencies.
+- Templates use the existing dark theme: `bg-gray-950/900/800`, `border-gray-700/800`, `text-gray-*`, and `brand-*`. Do not add CDNs or new frontend dependencies; use GSAP (`js/gsap.min.js`) for animations and respect `prefers-reduced-motion`.
 - When new functionality is added, make sure to write playwright tests to cover it. Browser tests are split into `smoke` (`@pytest.mark.smoke`, run in PR CI with `--browser-smoke`) and `complementary` (all other browser tests, run locally with `--browser-complementary` or together with smoke via `--browser-tests`). Mark only fast, core end-to-end flows with `@pytest.mark.smoke`.
 - We only run playwright tests with the browsers `chromium`, `webkit`. `firefox` is not used in the test suite, as it is too unstable.
 - Only add tests that would catch a real regression in behaviour: security/crypto guarantees, auth and permissions, API contracts, email content, end-to-end user flows, or a specific bug fix. Don't write tests that only assert markup or copy, such as a div, id, class, data-attribute, script/link tag, icon or heading, or that restate templates, settings, constants or defaults. Don't duplicate coverage across the Django and Playwright layers; keep whichever test is cheaper. Selectors are fine for driving user actions, but don't make them the thing under test.

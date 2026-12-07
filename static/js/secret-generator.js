@@ -415,11 +415,6 @@
             tabs.forEach(function (tab) {
                 var active = tab.getAttribute('data-sg-tab') === draft.mode;
                 tab.setAttribute('aria-selected', active ? 'true' : 'false');
-                tab.classList.toggle('bg-brand-600', active);
-                tab.classList.toggle('text-on-accent', active);
-                tab.classList.toggle('bg-gray-800', !active);
-                tab.classList.toggle('text-gray-400', !active);
-                tab.classList.toggle('hover:text-white', !active);
             });
             panels.forEach(function (panel) {
                 panel.classList.toggle('hidden', panel.getAttribute('data-sg-panel') !== draft.mode);

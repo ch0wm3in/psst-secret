@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 20:49+0000\n"
+"POT-Creation-Date: 2026-12-06 15:01+0000\n"
 "PO-Revision-Date: 2026-10-07 15:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: Danish\n"
@@ -31,82 +31,82 @@ msgstr "I alt: %s / %s"
 msgid "Skipped (would exceed %s total): %s"
 msgstr "Sprunget over (ville overskride %s i alt): %s"
 
-#: static/js/crypto.js:225 static/js/crypto.js:490
+#: static/js/crypto.js:228 static/js/crypto.js:510
 msgid "Please enter some content or select a file to encrypt."
 msgstr "Indtast noget indhold, eller vælg en fil, der skal krypteres."
 
-#: static/js/crypto.js:231 static/js/crypto.js:496
+#: static/js/crypto.js:234 static/js/crypto.js:516
 #, javascript-format
 msgid "Selected files exceed the maximum total size of %s."
 msgstr "De valgte filer overskrider den maksimale samlede størrelse på %s."
 
-#: static/js/crypto.js:237 static/js/crypto.js:502
+#: static/js/crypto.js:241 static/js/crypto.js:523
 msgid "Encrypting…"
 msgstr "Krypterer…"
 
-#: static/js/crypto.js:250 static/js/crypto.js:369
+#: static/js/crypto.js:254 static/js/crypto.js:387
 msgid ""
 "Passphrase does not meet the strength requirements shown below the field."
 msgstr "Adgangskoden opfylder ikke kravene, der vises under feltet."
 
-#: static/js/crypto.js:293 static/js/crypto.js:417 static/js/crypto.js:543
+#: static/js/crypto.js:297 static/js/crypto.js:435 static/js/crypto.js:564
 #, javascript-format
 msgid "Server error (%s)"
 msgstr "Serverfejl (%s)"
 
-#: static/js/crypto.js:311
+#: static/js/crypto.js:315
 msgid "This whisper will be destroyed after being viewed once."
 msgstr "Denne whisper bliver slettet, når den er blevet vist én gang."
 
-#: static/js/crypto.js:313
+#: static/js/crypto.js:317
 #, javascript-format
 msgid "This whisper will be destroyed after %s views."
 msgstr "Denne whisper bliver slettet efter %s visninger."
 
-#: static/js/crypto.js:322 static/js/crypto.js:465 static/js/crypto.js:551
+#: static/js/crypto.js:327 static/js/crypto.js:484 static/js/crypto.js:572
 #, javascript-format
 msgid "Error: %s"
 msgstr "Fejl: %s"
 
-#: static/js/crypto.js:326
+#: static/js/crypto.js:332
 msgid "Encrypt & Share"
 msgstr "Krypter og del"
 
-#: static/js/crypto.js:337 static/js/receive-history.js:380
+#: static/js/crypto.js:356 static/js/receive-history.js:380
 msgid "Copied!"
 msgstr "Kopieret!"
 
-#: static/js/crypto.js:338
+#: static/js/crypto.js:356
 msgid "Copy"
 msgstr "Kopiér"
 
-#: static/js/crypto.js:356
+#: static/js/crypto.js:374
 msgid "Creating…"
 msgstr "Opretter…"
 
-#: static/js/crypto.js:454
+#: static/js/crypto.js:472
 msgid "The whisper will be destroyed after you view it once."
 msgstr "Whisperen bliver slettet, efter du har set den én gang."
 
-#: static/js/crypto.js:456
+#: static/js/crypto.js:474
 #, javascript-format
 msgid "The whisper will be destroyed after %s views."
 msgstr "Whisperen bliver slettet efter %s visninger."
 
-#: static/js/crypto.js:469
+#: static/js/crypto.js:489
 msgid "Create Request"
 msgstr "Opret forespørgsel"
 
-#: static/js/crypto.js:507
+#: static/js/crypto.js:528
 msgid "This link uses an unsupported format version. Ask for a new link."
 msgstr ""
 "Linket bruger en formatversion, der ikke understøttes. Bed om et nyt link."
 
-#: static/js/crypto.js:510
+#: static/js/crypto.js:531
 msgid "No encryption key found in URL. The link may be incomplete."
 msgstr "Ingen krypteringsnøgle fundet i URL'en. Linket kan være ufuldstændigt."
 
-#: static/js/crypto.js:526
+#: static/js/crypto.js:547
 msgid ""
 "The request key does not match the link. The link may be incomplete or "
 "tampered with."
@@ -114,7 +114,7 @@ msgstr ""
 "Forespørgslens nøgle matcher ikke linket. Linket kan være ufuldstændigt "
 "eller manipuleret."
 
-#: static/js/crypto.js:555
+#: static/js/crypto.js:577
 msgid "Encrypt & Submit"
 msgstr "Krypter og indsend"
 
@@ -211,7 +211,7 @@ msgid_plural "%s views remaining"
 msgstr[0] "%s visning tilbage"
 msgstr[1] "%s visninger tilbage"
 
-#: static/js/receive-history.js:587
+#: static/js/receive-history.js:587 static/js/whisper-options.js:31
 msgid "Unlimited views"
 msgstr "Ubegrænsede visninger"
 
@@ -235,11 +235,11 @@ msgstr "Vis whisper"
 msgid "Edit label"
 msgstr "Redigér etiket"
 
-#: static/js/receive-history.js:639
+#: static/js/receive-history.js:634
 msgid "No saved receive requests in this browser."
 msgstr "Ingen gemte modtag-forespørgsler i denne browser."
 
-#: static/js/receive-history.js:640
+#: static/js/receive-history.js:635
 msgid "No receive requests match this filter."
 msgstr "Ingen modtag-forespørgsler matcher dette filter."
 
@@ -271,9 +271,72 @@ msgstr "De mindste antal giver tilsammen mere end længden."
 msgid "The word list could not be loaded."
 msgstr "Ordlisten kunne ikke indlæses."
 
-#: static/js/secret-generator.js:451
+#: static/js/secret-generator.js:446
 msgid "Estimated strength: ≈ %(bits)s bits"
 msgstr "Anslået styrke: ≈ %(bits)s bit"
+
+#: static/js/whisper-options.js:31
+msgid "view"
+msgid_plural "views"
+msgstr[0] "visning"
+msgstr[1] "visninger"
+
+#: static/js/whisper-options.js:35
+#, javascript-format
+msgid "%s view"
+msgid_plural "%s views"
+msgstr[0] "%s visning"
+msgstr[1] "%s visninger"
+
+#: static/js/whisper-options.js:92
+msgid "Password set"
+msgstr "Adgangskode angivet"
+
+#: static/js/whisper-options.js:93
+msgid "No password"
+msgstr "Ingen adgangskode"
+
+#: static/js/whisper-options.js:95
+#, javascript-format
+msgid "Only %s"
+msgstr "Kun %s"
+
+#: static/js/whisper-options.js:96
+msgid "Any network"
+msgstr "Alle netværk"
+
+#: static/js/whisper-options.js:103
+msgid "Signed-in senders only"
+msgstr "Kun indloggede afsendere"
+
+#: static/js/whisper-options.js:103
+msgid "Anyone can submit"
+msgstr "Alle kan indsende"
+
+#: static/js/whisper-options.js:104
+msgid "Signed-in viewers only"
+msgstr "Kun indloggede modtagere"
+
+#: static/js/whisper-options.js:104
+msgid "Anyone with the link"
+msgstr "Alle med linket"
+
+#: static/js/whisper-options.js:109
+msgid "Only me and approved readers"
+msgstr "Kun mig og godkendte læsere"
+
+#: static/js/whisper-options.js:110
+msgid "Anyone with the view link"
+msgstr "Alle med visningslinket"
+
+#: static/js/whisper-options.js:113
+#, javascript-format
+msgid "Notify %s"
+msgstr "Giv besked til %s"
+
+#: static/js/whisper-options.js:114
+msgid "No email"
+msgstr "Ingen e-mail"
 
 #~ msgid "Post-quantum crypto module failed to load."
 #~ msgstr "Post-kvante-kryptomodulet kunne ikke indlæses."

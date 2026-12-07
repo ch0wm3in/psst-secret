@@ -1,29 +1,33 @@
 {% load i18n whispers_extras %}
 {% comment %}Markdown editor for the #whisper textarea; rich-text.js reveals it and moves the textarea inside for plain-text mode.{% endcomment %}
 <div data-rich-editor="whisper"
-    class="hidden rounded-lg bg-gray-800 border border-gray-700 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-transparent">
+    class="hidden rounded-xl border border-gray-700 bg-gray-950 transition hover:border-gray-600 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/30">
     <div role="toolbar" aria-label="{% trans "Formatting" %}"
         class="psst-toolbar flex items-center gap-2 border-b border-gray-700 px-2 py-1.5">
-        <div data-rich-editor-formatting class="flex flex-wrap items-center gap-0.5">
+        <div data-rich-editor-formatting class="flex min-w-0 flex-wrap items-center gap-0.5" x-data="{ more: false }">
         <button type="button" data-command="bold" aria-pressed="false" aria-label="{% trans "Bold" %}" title="{% trans "Bold" %}">{% icon "bold" class="size-4" %}</button>
         <button type="button" data-command="italic" aria-pressed="false" aria-label="{% trans "Italic" %}" title="{% trans "Italic" %}">{% icon "italic" class="size-4" %}</button>
-        <button type="button" data-command="strike" aria-pressed="false" aria-label="{% trans "Strikethrough" %}" title="{% trans "Strikethrough" %}">{% icon "strikethrough" class="size-4" %}</button>
         <button type="button" data-command="code" aria-pressed="false" aria-label="{% trans "Inline code" %}" title="{% trans "Inline code" %}">{% icon "code-bracket" class="size-4" %}</button>
         <button type="button" data-command="link" aria-pressed="false" aria-label="{% trans "Link" %}" title="{% trans "Link" %}">{% icon "link" class="size-4" %}</button>
-        <button type="button" data-command="unlink" disabled aria-label="{% trans "Remove link" %}" title="{% trans "Remove link" %}">{% icon "link-slash" class="size-4" %}</button>
-        <span class="mx-1 h-5 w-px bg-gray-700" aria-hidden="true"></span>
-        <button type="button" data-command="paragraph" aria-pressed="false" aria-label="{% trans "Paragraph" %}" title="{% trans "Paragraph" %}">{% icon "bars-3-bottom-left" class="size-4" %}</button>
-        <button type="button" data-command="h1" aria-pressed="false" aria-label="{% trans "Heading 1" %}" title="{% trans "Heading 1" %}">{% icon "h1" class="size-4" %}</button>
-        <button type="button" data-command="h2" aria-pressed="false" aria-label="{% trans "Heading 2" %}" title="{% trans "Heading 2" %}">{% icon "h2" class="size-4" %}</button>
-        <button type="button" data-command="h3" aria-pressed="false" aria-label="{% trans "Heading 3" %}" title="{% trans "Heading 3" %}">{% icon "h3" class="size-4" %}</button>
         <span class="mx-1 h-5 w-px bg-gray-700" aria-hidden="true"></span>
         <button type="button" data-command="bulletList" aria-pressed="false" aria-label="{% trans "Bulleted list" %}" title="{% trans "Bulleted list" %}">{% icon "list-bullet" class="size-4" %}</button>
         <button type="button" data-command="orderedList" aria-pressed="false" aria-label="{% trans "Numbered list" %}" title="{% trans "Numbered list" %}">{% icon "numbered-list" class="size-4" %}</button>
-        <button type="button" data-command="blockquote" aria-pressed="false" aria-label="{% trans "Quote" %}" title="{% trans "Quote" %}">{% icon "chat-bubble-bottom-center-text" class="size-4" %}</button>
-        <button type="button" data-command="codeBlock" aria-pressed="false" aria-label="{% trans "Code block" %}" title="{% trans "Code block" %}">{% icon "code-bracket-square" class="size-4" %}</button>
+        <button type="button" data-more-toggle @click="more = !more" :aria-expanded="more.toString()" aria-expanded="false" aria-controls="{{ editor_id|default:'whisper' }}-more-formatting"
+            aria-label="{% trans "More formatting" %}" title="{% trans "More formatting" %}" class="relative">{% icon "ellipsis-horizontal" class="size-4" %}</button>
+        <div id="{{ editor_id|default:'whisper' }}-more-formatting" data-more-formatting x-show="more" x-cloak class="flex flex-wrap items-center gap-0.5">
+        <span class="mx-1 h-5 w-px bg-gray-700" aria-hidden="true"></span>
+            <button type="button" data-command="strike" aria-pressed="false" aria-label="{% trans "Strikethrough" %}" title="{% trans "Strikethrough" %}">{% icon "strikethrough" class="size-4" %}</button>
+            <button type="button" data-command="unlink" disabled aria-label="{% trans "Remove link" %}" title="{% trans "Remove link" %}">{% icon "link-slash" class="size-4" %}</button>
+            <button type="button" data-command="paragraph" aria-pressed="false" aria-label="{% trans "Paragraph" %}" title="{% trans "Paragraph" %}">{% icon "bars-3-bottom-left" class="size-4" %}</button>
+            <button type="button" data-command="h1" aria-pressed="false" aria-label="{% trans "Heading 1" %}" title="{% trans "Heading 1" %}">{% icon "h1" class="size-4" %}</button>
+            <button type="button" data-command="h2" aria-pressed="false" aria-label="{% trans "Heading 2" %}" title="{% trans "Heading 2" %}">{% icon "h2" class="size-4" %}</button>
+            <button type="button" data-command="h3" aria-pressed="false" aria-label="{% trans "Heading 3" %}" title="{% trans "Heading 3" %}">{% icon "h3" class="size-4" %}</button>
+            <button type="button" data-command="blockquote" aria-pressed="false" aria-label="{% trans "Quote" %}" title="{% trans "Quote" %}">{% icon "chat-bubble-bottom-center-text" class="size-4" %}</button>
+            <button type="button" data-command="codeBlock" aria-pressed="false" aria-label="{% trans "Code block" %}" title="{% trans "Code block" %}">{% icon "code-bracket-square" class="size-4" %}</button>
+        </div>
         </div>
         <button type="button" data-editor-mode-toggle aria-pressed="false" title="{% trans "Write raw text without formatting" %}"
-            class="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-medium">{% icon "document-text" class="size-4" %}<span>{% trans "Plain text" %}</span></button>
+            class="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-medium">{% icon "document-text" class="size-4" %}<span class="max-sm:sr-only">{% trans "Plain text" %}</span></button>
     </div>
     <div data-rich-editor-content></div>
     <p data-rich-editor-count class="px-3 pb-2 text-right font-mono text-xs text-gray-500"></p>

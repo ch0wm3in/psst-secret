@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psst-secret\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 20:49+0000\n"
+"POT-Creation-Date: 2026-12-06 22:04+0000\n"
 "PO-Revision-Date: 2026-10-09 07:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
@@ -17,68 +17,72 @@ msgstr ""
 msgid "Page Not Found"
 msgstr "Sidan hittades inte"
 
-#: templates/404.html:9
+#: templates/404.html:11
 msgid "Page not found"
 msgstr "Sidan hittades inte"
 
-#: templates/404.html:10
+#: templates/404.html:12
 msgid "The page you're looking for doesn't exist or may have been removed."
 msgstr "Sidan du söker finns inte eller kan ha tagits bort."
 
-#: templates/404.html:12
+#: templates/404.html:14
 msgid "Go to homepage"
 msgstr "Gå till startsidan"
 
-#: templates/base/layout.html:17
-msgid "Zero-knowledge secret sharing"
-msgstr "Dela hemligheter utan insyn"
+#: templates/base/layout.html:20
+msgid "Menu"
+msgstr "Meny"
 
-#: templates/base/layout.html:32 templates/whispers/about.html:4
+#: templates/base/layout.html:30
+msgid "Language"
+msgstr "Språk"
+
+#: templates/base/layout.html:37 templates/whispers/about.html:4
 msgid "About"
 msgstr "Om"
 
-#: templates/base/layout.html:35 templates/whispers/stats.html:4
+#: templates/base/layout.html:40 templates/whispers/stats.html:4
 msgid "Statistics"
 msgstr "Statistik"
 
-#: templates/base/layout.html:56 templates/whispers/api_tokens.html:4
+#: templates/base/layout.html:63 templates/whispers/api_tokens.html:4
 #: templates/whispers/api_tokens.html:9
 msgid "API tokens"
 msgstr "API-token"
 
-#: templates/base/layout.html:63
+#: templates/base/layout.html:70
 msgid "Sign out"
 msgstr "Logga ut"
 
-#: templates/base/layout.html:82
+#: templates/base/layout.html:89
 msgid "Psst! Don't tell anyone."
 msgstr "Psst! Berätta inte för någon."
 
-#: templates/base/layout.html:88
+#: templates/base/layout.html:94
 msgid "GitHub repository"
 msgstr "Kodarkiv på GitHub"
 
-#: templates/base/theme_selector.html:3
+#: templates/base/theme_selector.html:4 templates/base/theme_selector.html:7
 msgid "Theme"
 msgstr "Tema"
 
-#: templates/base/theme_selector.html:5
+#: templates/base/theme_selector.html:8
 msgid "Dark"
 msgstr "Mörkt"
 
-#: templates/base/theme_selector.html:6
+#: templates/base/theme_selector.html:9
 msgid "Light"
 msgstr "Ljust"
 
-#: templates/base/theme_selector.html:7
+#: templates/base/theme_selector.html:10
 msgid "Terminal"
 msgstr "Terminal"
 
-#: templates/base/theme_selector.html:8
+#: templates/base/theme_selector.html:11
 msgid "High contrast"
 msgstr "Hög kontrast"
 
-#: templates/base/theme_selector.html:9
+#: templates/base/theme_selector.html:12
 msgid "Dracula"
 msgstr "Dracula"
 
@@ -734,19 +738,23 @@ msgstr "Aldrig använd"
 msgid "Revoke"
 msgstr "Återkalla"
 
-#: templates/whispers/api_tokens.html:42
+#: templates/whispers/api_tokens.html:43
 msgid "You have no active API tokens."
 msgstr "Du har inga aktiva API-token."
+
+#: templates/whispers/api_tokens.html:44
+msgid "Run <code>psst login</code> in the command-line tool to create one."
+msgstr "Kör <code>psst login</code> i kommandoradsverktyget för att skapa en."
 
 #: templates/whispers/burned.html:4
 msgid "Whisper Burned"
 msgstr "Whisper raderad"
 
-#: templates/whispers/burned.html:9
+#: templates/whispers/burned.html:11
 msgid "This whisper has been burned"
 msgstr "Denna whisper har raderats"
 
-#: templates/whispers/burned.html:10
+#: templates/whispers/burned.html:12
 msgid ""
 "This was a burn-after-reading whisper and has already been viewed. It no "
 "longer exists."
@@ -754,7 +762,7 @@ msgstr ""
 "Denna whisper skulle raderas efter läsning och har redan visats. Den finns "
 "inte längre."
 
-#: templates/whispers/burned.html:12 templates/whispers/expired.html:12
+#: templates/whispers/burned.html:15 templates/whispers/expired.html:15
 msgid "Create a new whisper"
 msgstr "Skapa en ny whisper"
 
@@ -817,12 +825,12 @@ msgstr "Neka"
 msgid "Approve"
 msgstr "Godkänn"
 
-#: templates/whispers/cli_code.html:4 templates/whispers/cli_code.html:9
-#: templates/whispers/cli_code.html:11
+#: templates/whispers/cli_code.html:4 templates/whispers/cli_code.html:11
+#: templates/whispers/cli_code.html:13
 msgid "Sign-in code"
 msgstr "Inloggningskod"
 
-#: templates/whispers/cli_code.html:10
+#: templates/whispers/cli_code.html:12
 msgid ""
 "Paste this code into the program that started the sign-in. It works once and "
 "expires in 5 minutes."
@@ -830,7 +838,7 @@ msgstr ""
 "Klistra in den här koden i programmet som startade inloggningen. Den "
 "fungerar en gång och upphör om 5 minuter."
 
-#: templates/whispers/cli_code.html:13
+#: templates/whispers/cli_code.html:15
 #, python-format
 msgid ""
 "Check that the program shows the state <code class=\"text-"
@@ -839,15 +847,15 @@ msgstr ""
 "Kontrollera att programmet visar tillståndet <code class=\"text-"
 "gray-300\">%(state)s</code>."
 
-#: templates/whispers/cli_code.html:14
+#: templates/whispers/cli_code.html:16
 msgid "Never share this code with anyone."
 msgstr "Dela aldrig den här koden med någon."
 
-#: templates/whispers/cli_error.html:4 templates/whispers/cli_error.html:9
+#: templates/whispers/cli_error.html:4 templates/whispers/cli_error.html:11
 msgid "Sign-in not completed"
 msgstr "Inloggningen slutfördes inte"
 
-#: templates/whispers/cli_error.html:11
+#: templates/whispers/cli_error.html:13
 msgid "Return to the program and start the sign-in again."
 msgstr "Gå tillbaka till programmet och starta inloggningen igen."
 
@@ -855,58 +863,91 @@ msgstr "Gå tillbaka till programmet och starta inloggningen igen."
 msgid "Reveal Whisper"
 msgstr "Visa whisper"
 
-#: templates/whispers/confirm.html:10
-msgid "Burn-after-reading whisper"
-msgstr "Whisper som raderas efter läsning"
+#: templates/whispers/confirm.html:12
+msgid "Your requested whisper has arrived"
+msgstr "Din begärda whisper har kommit"
 
-#: templates/whispers/confirm.html:11
-msgid ""
-"This whisper will be permanently destroyed after you view it. Click below "
-"when you are ready."
-msgstr ""
-"Denna whisper raderas permanent när du har visat den. Klicka nedan när du är "
-"redo."
-
-#: templates/whispers/confirm.html:14 templates/whispers/confirm.html:18
-#: templates/whispers/view.html:4
-msgid "View Whisper"
-msgstr "Visa whisper"
+#: templates/whispers/confirm.html:12
+msgid "A whisper is waiting for you"
+msgstr "En whisper väntar på dig"
 
 #: templates/whispers/confirm.html:15
-#, python-format
 msgid ""
-"This whisper can be viewed up to %(n)s times in total before it is "
-"destroyed. Click below to reveal it."
+"It opens once. Revealing it destroys it, so copy what you need before you "
+"leave the page."
 msgstr ""
-"Denna whisper kan visas upp till %(n)s gånger totalt innan den raderas. "
-"Klicka nedan för att visa den."
+"Den kan öppnas en gång. När du visar den förstörs den, så kopiera det du "
+"behöver innan du lämnar sidan."
+
+#: templates/whispers/confirm.html:17
+#, python-format
+msgid "It can be opened %(left)s more time, then it is destroyed."
+msgid_plural "It can be opened %(left)s more times, then it is destroyed."
+msgstr[0] "Den kan öppnas %(left)s gång till, sedan förstörs den."
+msgstr[1] "Den kan öppnas %(left)s gånger till, sedan förstörs den."
 
 #: templates/whispers/confirm.html:19
-msgid "Click below to decrypt and view this whisper."
-msgstr "Klicka nedan för att dekryptera och visa denna whisper."
+msgid "It can be opened as often as needed until it expires."
+msgstr "Den kan öppnas så många gånger som behövs tills den går ut."
 
-#: templates/whispers/confirm.html:27
+#: templates/whispers/confirm.html:23
+msgid "Decrypted in your browser. The server cannot read it."
+msgstr "Dekrypteras i din webbläsare. Servern kan inte läsa den."
+
+#: templates/whispers/confirm.html:28
+msgid "Expires in"
+msgstr "Upphör om"
+
+#: templates/whispers/confirm.html:33
+msgid "Views"
+msgstr "Visningar"
+
+#: templates/whispers/confirm.html:34
+#, python-format
+msgid "%(left)s of %(total)s left"
+msgstr "%(left)s av %(total)s kvar"
+
+#: templates/whispers/confirm.html:34 templates/whispers/create.html:143
+msgid "Unlimited (time-based only)"
+msgstr "Obegränsat (endast tidsbaserat)"
+
+#: templates/whispers/confirm.html:38 templates/whispers/create.html:162
+#: templates/whispers/create.html:407 templates/whispers/login.html:45
+#: templates/whispers/view.html:31
+msgid "Password"
+msgstr "Lösenord"
+
+#: templates/whispers/confirm.html:39 whispers/deployment.py:76
+msgid "Required"
+msgstr "Krävs"
+
+#: templates/whispers/confirm.html:52
 msgid "Reveal whisper"
 msgstr "Visa whisper"
 
-#: templates/whispers/confirm.html:35 templates/whispers/view.html:358
+#: templates/whispers/confirm.html:55 templates/whispers/create.html:142
+#: templates/whispers/create.html:297
+msgid "1 view (burn)"
+msgstr "1 visning (radera)"
+
+#: templates/whispers/confirm.html:64 templates/whispers/view.html:357
 msgid "No decryption key found in URL. The link may be incomplete."
 msgstr ""
 "Ingen dekrypteringsnyckel hittades i URL:en. Länken kan vara ofullständig."
 
-#: templates/whispers/confirm.html:36 templates/whispers/view.html:348
+#: templates/whispers/confirm.html:65 templates/whispers/view.html:346
 msgid "This link uses an unsupported format version. Ask for a new link."
 msgstr "Länken använder en formatversion som inte stöds. Be om en ny länk."
 
-#: templates/whispers/confirm.html:37 templates/whispers/forbidden.html:10
-#: whispers/views.py:613
+#: templates/whispers/confirm.html:66 templates/whispers/forbidden.html:12
+#: whispers/views.py:574
 msgid ""
 "The reveal authorization is missing or invalid. Use the complete view link."
 msgstr ""
 "Behörigheten att avslöja saknas eller är ogiltig. Använd den fullständiga "
 "visningslänken."
 
-#: templates/whispers/confirm.html:38
+#: templates/whispers/confirm.html:67
 msgid "Loading…"
 msgstr "Laddar…"
 
@@ -914,7 +955,7 @@ msgstr "Laddar…"
 msgid "New Whisper"
 msgstr "Ny whisper"
 
-#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:134
+#: templates/whispers/create.html:9 whispers/tests/browser/test_pages.py:128
 msgid "Share a whisper"
 msgstr "Dela en whisper"
 
@@ -926,68 +967,68 @@ msgstr ""
 "Ditt innehåll krypteras i din webbläsare innan det når vår server. Vi ser "
 "aldrig din klartext."
 
-#: templates/whispers/create.html:17
+#: templates/whispers/create.html:19
 msgid "Send"
 msgstr "Skicka"
 
-#: templates/whispers/create.html:21
+#: templates/whispers/create.html:22
 msgid "Receive"
 msgstr "Ta emot"
 
-#: templates/whispers/create.html:30 templates/whispers/submit.html:18
+#: templates/whispers/create.html:28 templates/whispers/submit.html:18
 msgid "Text"
 msgstr "Text"
 
-#: templates/whispers/create.html:34 templates/whispers/submit.html:22
+#: templates/whispers/create.html:31 templates/whispers/submit.html:21
 msgid "File"
 msgstr "Fil"
 
-#: templates/whispers/create.html:41 templates/whispers/submit.html:28
-msgid "Whisper content"
-msgstr "Whisper-innehåll"
-
-#: templates/whispers/create.html:46
+#: templates/whispers/create.html:36 templates/whispers/create.html:39
 msgid "Generate secret"
 msgstr "Generera hemlighet"
 
-#: templates/whispers/create.html:49
+#: templates/whispers/create.html:42
 msgid "Secret generator options"
 msgstr "Inställningar för hemlighetsgeneratorn"
 
-#: templates/whispers/create.html:59
+#: templates/whispers/create.html:51 templates/whispers/submit.html:27
+msgid "Whisper content"
+msgstr "Whisper-innehåll"
+
+#: templates/whispers/create.html:56
 msgid "Type your whisper here…"
 msgstr "Skriv din whisper här…"
 
-#: templates/whispers/create.html:64 templates/whispers/submit.html:38
+#: templates/whispers/create.html:61 templates/whispers/submit.html:37
 msgid "Whisper files"
 msgstr "Whisper-filer"
 
-#: templates/whispers/create.html:71 templates/whispers/submit.html:45
+#: templates/whispers/create.html:68 templates/whispers/submit.html:44
 msgid "Click to select files or drag & drop"
 msgstr "Klicka för att välja filer eller dra och släpp"
 
-#: templates/whispers/create.html:72 templates/whispers/submit.html:46
+#: templates/whispers/create.html:69 templates/whispers/submit.html:45
 msgid "Any file type supported."
 msgstr "Alla filtyper stöds."
 
-#: templates/whispers/create.html:72 templates/whispers/submit.html:46
+#: templates/whispers/create.html:69 templates/whispers/submit.html:45
 #, python-format
 msgid "Max total upload size: %(max_size)s"
 msgstr "Maximal sammanlagd uppladdningsstorlek: %(max_size)s"
 
-#: templates/whispers/create.html:74 templates/whispers/submit.html:48
+#: templates/whispers/create.html:71 templates/whispers/submit.html:47
 msgid "Click to add more files…"
 msgstr "Klicka för att lägga till fler filer…"
 
-#: templates/whispers/create.html:83
+#: templates/whispers/create.html:80
 msgid "Receive mode"
 msgstr "Mottagningsläge"
 
-#: templates/whispers/create.html:83
+#: templates/whispers/create.html:80
 msgid "create a request for someone to send you a whisper."
 msgstr "skapa en förfrågan så att någon kan skicka dig en whisper."
 
-#: templates/whispers/create.html:84
+#: templates/whispers/create.html:81
 msgid ""
 "You'll get two links: a <strong>submit link</strong> to share with the "
 "sender, and a <strong>view link</strong> for you to retrieve the whisper "
@@ -997,25 +1038,25 @@ msgstr ""
 "avsändaren och en <strong>visningslänk</strong> för att hämta whispern när "
 "den har skickats in."
 
-#: templates/whispers/create.html:93
+#: templates/whispers/create.html:90
 msgid "Label"
 msgstr "Etikett"
 
-#: templates/whispers/create.html:94 templates/whispers/create.html:165
-#: templates/whispers/create.html:212 templates/whispers/create.html:269
-#: templates/whispers/rich_editor.html:49
+#: templates/whispers/create.html:91 templates/whispers/create.html:163
+#: templates/whispers/create.html:213 templates/whispers/create.html:266
+#: templates/whispers/rich_editor.html:53
 msgid "optional"
 msgstr "valfritt"
 
-#: templates/whispers/create.html:98
+#: templates/whispers/create.html:95
 msgid "e.g. AWS credentials from Bob"
 msgstr "t.ex. AWS-inloggningsuppgifter från Bob"
 
-#: templates/whispers/create.html:99
+#: templates/whispers/create.html:96
 msgid "Only stored in this browser to help you recognize the request."
 msgstr "Sparas bara i den här webbläsaren så att du känner igen förfrågan."
 
-#: templates/whispers/create.html:100 templates/whispers/create.html:349
+#: templates/whispers/create.html:97 templates/whispers/create.html:373
 msgid "Manage saved receive requests"
 msgstr "Hantera sparade mottagningsförfrågningar"
 
@@ -1023,29 +1064,26 @@ msgstr "Hantera sparade mottagningsförfrågningar"
 msgid "Expires after"
 msgstr "Giltig i"
 
-#: templates/whispers/create.html:112
-msgid "5 Minutes"
-msgstr "5 minuter"
-
-#: templates/whispers/create.html:113
-msgid "1 Hour"
-msgstr "1 timme"
-
-#: templates/whispers/create.html:114
+#: templates/whispers/create.html:110 templates/whispers/create.html:114
+#: templates/whispers/create.html:118
 msgid "1 Day"
 msgstr "1 dag"
 
-#: templates/whispers/create.html:115
+#: templates/whispers/create.html:116
+msgid "5 Minutes"
+msgstr "5 minuter"
+
+#: templates/whispers/create.html:117
+msgid "1 Hour"
+msgstr "1 timme"
+
+#: templates/whispers/create.html:119
 msgid "1 Week"
 msgstr "1 vecka"
 
-#: templates/whispers/create.html:116
+#: templates/whispers/create.html:120
 msgid "1 Month"
 msgstr "1 månad"
-
-#: templates/whispers/create.html:123
-msgid "Destroy after"
-msgstr "Radera efter"
 
 #: templates/whispers/create.html:127
 msgid ""
@@ -1057,68 +1095,35 @@ msgstr ""
 "till att upptäcka läckta länkar: en oväntad radering innebär att den visats "
 "fler gånger än du förväntade dig."
 
-#: templates/whispers/create.html:134
-msgid "1 view (burn)"
-msgstr "1 visning (radera)"
+#: templates/whispers/create.html:130
+msgid "Destroy after"
+msgstr "Radera efter"
 
 #: templates/whispers/create.html:135
-msgid "3 views"
-msgstr "3 visningar"
-
-#: templates/whispers/create.html:136
-msgid "5 views"
-msgstr "5 visningar"
-
-#: templates/whispers/create.html:137
-msgid "10 views"
-msgstr "10 visningar"
-
-#: templates/whispers/create.html:138
-msgid "Custom…"
-msgstr "Anpassat…"
-
-#: templates/whispers/create.html:139
-msgid "Unlimited (time-based only)"
-msgstr "Obegränsat (endast tidsbaserat)"
-
-#: templates/whispers/create.html:143
 msgid "Number of views (1–100)"
 msgstr "Antal visningar (1–100)"
 
-#: templates/whispers/create.html:149
-msgid "Encrypt & Share"
-msgstr "Kryptera och dela"
-
-#: templates/whispers/create.html:152
-msgid "Create Request"
-msgstr "Skapa förfrågan"
-
-#: templates/whispers/create.html:159
+#: templates/whispers/create.html:157 templates/whispers/create.html:278
 msgid "Advanced Options"
 msgstr "Avancerade alternativ"
 
-#: templates/whispers/create.html:164 templates/whispers/create.html:379
-#: templates/whispers/login.html:40
-msgid "Password"
-msgstr "Lösenord"
-
-#: templates/whispers/create.html:170
+#: templates/whispers/create.html:168
 msgid "Use own password"
 msgstr "Använd eget lösenord"
 
-#: templates/whispers/create.html:172
+#: templates/whispers/create.html:170
 msgid "Show password"
 msgstr "Visa lösenord"
 
-#: templates/whispers/create.html:172
+#: templates/whispers/create.html:170
 msgid "Hide password"
 msgstr "Dölj lösenord"
 
-#: templates/whispers/create.html:178
+#: templates/whispers/create.html:176
 msgid "Generate"
 msgstr "Generera"
 
-#: templates/whispers/create.html:181
+#: templates/whispers/create.html:179
 msgid ""
 "Use your own password for encryption instead of the randomly generated one "
 "in the url fragment. The recipient will need this password in addition to "
@@ -1128,40 +1133,40 @@ msgstr ""
 "genererade nyckeln i URL-fragmentet. Mottagaren behöver detta lösenord "
 "utöver länken för att dekryptera whispern."
 
-#: templates/whispers/create.html:183
+#: templates/whispers/create.html:182
 msgid "Password requirements"
 msgstr "Lösenordskrav"
 
-#: templates/whispers/create.html:187
+#: templates/whispers/create.html:188
 msgid "At least 14 characters"
 msgstr "Minst 14 tecken"
 
-#: templates/whispers/create.html:191
+#: templates/whispers/create.html:192
 msgid "At least one uppercase letter (A–Z)"
 msgstr "Minst en stor bokstav (A–Z)"
 
-#: templates/whispers/create.html:195
+#: templates/whispers/create.html:196
 msgid "At least one lowercase letter (a–z)"
 msgstr "Minst en liten bokstav (a–z)"
 
-#: templates/whispers/create.html:199
+#: templates/whispers/create.html:200
 msgid "At least one digit (0–9)"
 msgstr "Minst en siffra (0–9)"
 
-#: templates/whispers/create.html:203
+#: templates/whispers/create.html:204
 #, python-format
 msgid "At least one special character (e.g. !@#$%%&*)"
 msgstr "Minst ett specialtecken (t.ex. !@#$%%&*)"
 
-#: templates/whispers/create.html:211
+#: templates/whispers/create.html:212
 msgid "Restrict by IP"
 msgstr "Begränsa efter IP"
 
-#: templates/whispers/create.html:216
+#: templates/whispers/create.html:217
 msgid "e.g. 203.0.113.5 or 10.0.0.0/24"
 msgstr "t.ex. 203.0.113.5 eller 10.0.0.0/24"
 
-#: templates/whispers/create.html:217
+#: templates/whispers/create.html:218
 msgid ""
 "Only this IP/CIDR will be able to <strong>view</strong> the whisper. A bare "
 "IP is treated as /32."
@@ -1169,7 +1174,7 @@ msgstr ""
 "Endast denna IP-adress eller detta CIDR-nät kan <strong>visa</strong> "
 "whispern. En enskild IP-adress behandlas som /32."
 
-#: templates/whispers/create.html:218
+#: templates/whispers/create.html:219
 msgid ""
 "Only this IP/CIDR will be able to <strong>submit</strong> a whisper. A bare "
 "IP is treated as /32."
@@ -1177,50 +1182,50 @@ msgstr ""
 "Endast denna IP-adress eller detta CIDR-nät kan <strong>skicka in</strong> "
 "en whisper. En enskild IP-adress behandlas som /32."
 
-#: templates/whispers/create.html:225
-msgid "Require authentication to view"
-msgstr "Kräv inloggning för att visa"
-
-#: templates/whispers/create.html:229
+#: templates/whispers/create.html:224
 msgid "The person viewing this whisper must be signed in."
 msgstr "Den som visar denna whisper måste vara inloggad."
 
-#: templates/whispers/create.html:237
-msgid "Require authentication to submit"
-msgstr "Kräv inloggning för att skicka in"
+#: templates/whispers/create.html:228
+msgid "Require authentication to view"
+msgstr "Kräv inloggning för att visa"
 
-#: templates/whispers/create.html:241
+#: templates/whispers/create.html:234
 msgid "The person submitting a whisper to this request must be signed in."
 msgstr ""
 "Den som skickar in en whisper till denna förfrågan måste vara inloggad."
 
-#: templates/whispers/create.html:251 templates/whispers/receive_access.html:8
-#: whispers/views.py:954
+#: templates/whispers/create.html:238
+msgid "Require authentication to submit"
+msgstr "Kräv inloggning för att skicka in"
+
+#: templates/whispers/create.html:248 templates/whispers/receive_access.html:8
+#: whispers/views.py:884
 msgid "Restricted receive access is required."
 msgstr "Begränsad läsåtkomst för mottagning krävs."
 
-#: templates/whispers/create.html:254 templates/whispers/receive_access.html:10
+#: templates/whispers/create.html:251 templates/whispers/receive_access.html:10
 msgid "Only me and approved readers"
 msgstr "Bara jag och godkända läsare"
 
-#: templates/whispers/create.html:257 templates/whispers/receive_access.html:13
+#: templates/whispers/create.html:254 templates/whispers/receive_access.html:13
 msgid "Additional readers (verified primary emails)"
 msgstr "Ytterligare läsare (verifierade primära e-postadresser)"
 
-#: templates/whispers/create.html:260 templates/whispers/create.html:273
+#: templates/whispers/create.html:257 templates/whispers/create.html:270
 #: templates/whispers/receive_access.html:16
 msgid "recipient@example.com"
 msgstr "mottagare@example.com"
 
-#: templates/whispers/create.html:267
+#: templates/whispers/create.html:264
 msgid "Notify recipient"
 msgstr "Avisera mottagaren"
 
-#: templates/whispers/create.html:268
+#: templates/whispers/create.html:265
 msgid "Notify me when submitted"
 msgstr "Avisera mig vid inlämning"
 
-#: templates/whispers/create.html:275
+#: templates/whispers/create.html:272
 msgid ""
 "The recipient will be emailed a notification that a whisper is waiting. "
 "<strong>The email will NOT contain the decryption key</strong> — you must "
@@ -1234,7 +1239,7 @@ msgstr ""
 "rekommenderas inte, eftersom det sannolikt förvirrar mottagaren mer än att "
 "skicka länken direkt via andra kanaler</strong>"
 
-#: templates/whispers/create.html:276
+#: templates/whispers/create.html:273
 msgid ""
 "You will be emailed when someone submits a whisper to your request. "
 "<strong>The email will NOT contain the decryption key</strong> — use the "
@@ -1244,11 +1249,19 @@ msgstr ""
 "förfrågan. <strong>E-postmeddelandet innehåller INTE dekrypteringsnyckeln</"
 "strong> — använd visningslänken som du sparade när du skapade förfrågan."
 
-#: templates/whispers/create.html:286
+#: templates/whispers/create.html:299
+msgid "Encrypt & Share"
+msgstr "Kryptera och dela"
+
+#: templates/whispers/create.html:302
+msgid "Create Request"
+msgstr "Skapa förfrågan"
+
+#: templates/whispers/create.html:311
 msgid "Whisper created!"
 msgstr "Whisper skapad!"
 
-#: templates/whispers/create.html:287
+#: templates/whispers/create.html:312
 msgid ""
 "Share this link. The decryption key is in the URL fragment and is "
 "<strong>never sent to the server</strong>."
@@ -1256,13 +1269,13 @@ msgstr ""
 "Dela denna länk. Dekrypteringsnyckeln finns i URL-fragmentet och "
 "<strong>skickas aldrig till servern</strong>."
 
-#: templates/whispers/create.html:293 templates/whispers/create.html:323
-#: templates/whispers/create.html:334 templates/whispers/create.html:660
-#: templates/whispers/view.html:48 templates/whispers/view.html:66
+#: templates/whispers/create.html:317 templates/whispers/create.html:350
+#: templates/whispers/create.html:360 templates/whispers/create.html:692
+#: templates/whispers/view.html:51 templates/whispers/view.html:68
 msgid "Copy"
 msgstr "Kopiera"
 
-#: templates/whispers/create.html:297
+#: templates/whispers/create.html:321
 msgid ""
 "This whisper is password-protected. The recipient will need the password to "
 "decrypt it."
@@ -1270,19 +1283,19 @@ msgstr ""
 "Denna whisper är lösenordsskyddad. Mottagaren behöver lösenordet för att "
 "dekryptera den."
 
-#: templates/whispers/create.html:300
+#: templates/whispers/create.html:327
 msgid "This whisper will be destroyed after being viewed once."
 msgstr "Denna whisper raderas efter att ha visats en gång."
 
-#: templates/whispers/create.html:305 templates/whispers/create.html:355
+#: templates/whispers/create.html:332 templates/whispers/create.html:384
 msgid "Create another whisper"
 msgstr "Skapa en till whisper"
 
-#: templates/whispers/create.html:312
+#: templates/whispers/create.html:340
 msgid "Request created!"
 msgstr "Förfrågan skapad!"
 
-#: templates/whispers/create.html:313
+#: templates/whispers/create.html:341
 msgid ""
 "Share the <strong>submit link</strong> with the person who should send you a "
 "whisper. Use the <strong>view link</strong> to retrieve it once they've "
@@ -1292,15 +1305,15 @@ msgstr ""
 "whisper. Använd <strong>visningslänken</strong> för att hämta den när den "
 "har skickats in."
 
-#: templates/whispers/create.html:317
+#: templates/whispers/create.html:345
 msgid "Submit link — share this with the sender"
 msgstr "Inlämningslänk — dela denna med avsändaren"
 
-#: templates/whispers/create.html:328
+#: templates/whispers/create.html:355
 msgid "View link — for you to retrieve the whisper"
 msgstr "Visningslänk — för att hämta din whisper"
 
-#: templates/whispers/create.html:341
+#: templates/whispers/create.html:367
 msgid ""
 "This request is password-protected. You will need the password to open the "
 "view link. Do not share it with the sender."
@@ -1308,19 +1321,19 @@ msgstr ""
 "Denna förfrågan är lösenordsskyddad. Du behöver lösenordet för att öppna "
 "visningslänken. Dela det inte med avsändaren."
 
-#: templates/whispers/create.html:344
-msgid "The whisper will be destroyed after you view it once."
-msgstr "Whispern raderas när du har visat den en gång."
-
-#: templates/whispers/create.html:348
+#: templates/whispers/create.html:372
 msgid "Saved in this browser."
 msgstr "Sparad i den här webbläsaren."
 
-#: templates/whispers/create.html:369
+#: templates/whispers/create.html:379
+msgid "The whisper will be destroyed after you view it once."
+msgstr "Whispern raderas när du har visat den en gång."
+
+#: templates/whispers/create.html:398
 msgid "Secret generator"
 msgstr "Hemlighetsgenerator"
 
-#: templates/whispers/create.html:370
+#: templates/whispers/create.html:399
 msgid ""
 "Generated in your browser with a cryptographically secure random number "
 "generator. Nothing is sent to the server until you encrypt your whisper."
@@ -1328,127 +1341,127 @@ msgstr ""
 "Genereras i din webbläsare med en kryptografiskt säker slumptalsgenerator. "
 "Inget skickas till servern förrän du krypterar din whisper."
 
-#: templates/whispers/create.html:372 templates/whispers/rich_editor.html:37
+#: templates/whispers/create.html:401 templates/whispers/rich_editor.html:41
 msgid "Close"
 msgstr "Stäng"
 
-#: templates/whispers/create.html:376
+#: templates/whispers/create.html:405
 msgid "Secret type"
 msgstr "Typ av hemlighet"
 
-#: templates/whispers/create.html:383
+#: templates/whispers/create.html:410
 msgid "Passphrase"
 msgstr "Lösenfras"
 
-#: templates/whispers/create.html:389
+#: templates/whispers/create.html:416
 msgid "Preview"
 msgstr "Förhandsvisning"
 
-#: templates/whispers/create.html:391
+#: templates/whispers/create.html:418
 msgid "Regenerate"
 msgstr "Generera igen"
 
-#: templates/whispers/create.html:401 templates/whispers/create.html:404
+#: templates/whispers/create.html:428 templates/whispers/create.html:431
 msgid "Length"
 msgstr "Längd"
 
-#: templates/whispers/create.html:413
+#: templates/whispers/create.html:440
 msgid "Uppercase letters (A–Z)"
 msgstr "Versaler (A–Z)"
 
-#: templates/whispers/create.html:416
+#: templates/whispers/create.html:443
 msgid "Minimum uppercase letters"
 msgstr "Minsta antal versaler"
 
-#: templates/whispers/create.html:422
+#: templates/whispers/create.html:449
 msgid "Lowercase letters (a–z)"
 msgstr "Gemener (a–z)"
 
-#: templates/whispers/create.html:425
+#: templates/whispers/create.html:452
 msgid "Minimum lowercase letters"
 msgstr "Minsta antal gemener"
 
-#: templates/whispers/create.html:431
+#: templates/whispers/create.html:458
 msgid "Numbers (0–9)"
 msgstr "Siffror (0–9)"
 
-#: templates/whispers/create.html:434
+#: templates/whispers/create.html:461
 msgid "Minimum numbers"
 msgstr "Minsta antal siffror"
 
-#: templates/whispers/create.html:440
+#: templates/whispers/create.html:467
 msgid "Symbols (!#$&…)"
 msgstr "Symboler (!#$&…)"
 
-#: templates/whispers/create.html:443
+#: templates/whispers/create.html:470
 msgid "Minimum symbols"
 msgstr "Minsta antal symboler"
 
-#: templates/whispers/create.html:446
+#: templates/whispers/create.html:473
 msgid "Numbers on the right set the minimum count of each type."
 msgstr "Talen till höger anger minsta antal av varje typ."
 
-#: templates/whispers/create.html:449
+#: templates/whispers/create.html:476
 msgid "Avoid ambiguous characters"
 msgstr "Undvik tecken som kan förväxlas"
 
-#: templates/whispers/create.html:457 templates/whispers/create.html:460
+#: templates/whispers/create.html:484 templates/whispers/create.html:487
 msgid "Number of words"
 msgstr "Antal ord"
 
-#: templates/whispers/create.html:466
+#: templates/whispers/create.html:493
 msgid "Separator"
 msgstr "Avgränsare"
 
-#: templates/whispers/create.html:469
+#: templates/whispers/create.html:496
 msgid "Hyphen"
 msgstr "Bindestreck"
 
-#: templates/whispers/create.html:470
+#: templates/whispers/create.html:497
 msgid "Space"
 msgstr "Mellanslag"
 
-#: templates/whispers/create.html:471
+#: templates/whispers/create.html:498
 msgid "Period"
 msgstr "Punkt"
 
-#: templates/whispers/create.html:472
+#: templates/whispers/create.html:499
 msgid "Underscore"
 msgstr "Understreck"
 
-#: templates/whispers/create.html:473
+#: templates/whispers/create.html:500
 msgid "Comma"
 msgstr "Kommatecken"
 
-#: templates/whispers/create.html:474
+#: templates/whispers/create.html:501
 msgid "None"
 msgstr "Ingen"
 
-#: templates/whispers/create.html:479
+#: templates/whispers/create.html:506
 msgid "Capitalize words"
 msgstr "Versal i början av varje ord"
 
-#: templates/whispers/create.html:483
+#: templates/whispers/create.html:510
 msgid "Add a number to a random word"
 msgstr "Lägg till en siffra i ett slumpmässigt ord"
 
-#: templates/whispers/create.html:487
+#: templates/whispers/create.html:514
 msgid "Symbols"
 msgstr "Symboler"
 
-#: templates/whispers/create.html:492
+#: templates/whispers/create.html:519
 msgid "Symbol position"
 msgstr "Symbolplacering"
 
-#: templates/whispers/create.html:495
+#: templates/whispers/create.html:522
 msgid "Append to the end"
 msgstr "Lägg till i slutet"
 
-#: templates/whispers/create.html:496
+#: templates/whispers/create.html:523
 msgid "Random positions"
 msgstr "Slumpmässiga positioner"
 
-#: templates/whispers/create.html:500
+#: templates/whispers/create.html:527
 msgid ""
 "Words are drawn from the <a href=\"https://www.eff.org/dice\" "
 "target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:text-"
@@ -1458,32 +1471,32 @@ msgstr ""
 "rel=\"noopener noreferrer\" class=\"underline hover:text-gray-300\">EFF:s "
 "stora ordlista</a> (7 776 engelska ord)."
 
-#: templates/whispers/create.html:506
+#: templates/whispers/create.html:533
 msgid "Reset to defaults"
 msgstr "Återställ standardvärden"
 
-#: templates/whispers/create.html:511 templates/whispers/rich_editor.html:59
+#: templates/whispers/create.html:538 templates/whispers/rich_editor.html:63
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: templates/whispers/create.html:515
+#: templates/whispers/create.html:542
 msgid "Use this secret"
 msgstr "Använd den här hemligheten"
 
-#: templates/whispers/create.html:531
+#: templates/whispers/create.html:555
 msgid "Leave blank to share without a password."
 msgstr "Lämna tomt för att dela utan lösenord."
 
-#: templates/whispers/create.html:532
+#: templates/whispers/create.html:556
 msgid "Strong password — all requirements met."
 msgstr "Starkt lösenord — alla krav är uppfyllda."
 
-#: templates/whispers/create.html:533
+#: templates/whispers/create.html:557
 #, python-brace-format
 msgid "{count} of 5 requirements still missing."
 msgstr "Återstående krav: {count} av 5."
 
-#: templates/whispers/create.html:659
+#: templates/whispers/create.html:692
 msgid "Copied!"
 msgstr "Kopierat!"
 
@@ -1491,11 +1504,11 @@ msgstr "Kopierat!"
 msgid "Whisper Expired"
 msgstr "Whisperns giltighetstid har löpt ut"
 
-#: templates/whispers/expired.html:9
+#: templates/whispers/expired.html:11
 msgid "This whisper has expired"
 msgstr "Denna whisper är inte längre giltig"
 
-#: templates/whispers/expired.html:10
+#: templates/whispers/expired.html:12
 msgid ""
 "The whisper you're looking for has passed its expiration time and has been "
 "permanently deleted."
@@ -1506,52 +1519,56 @@ msgstr ""
 msgid "Access Denied"
 msgstr "Åtkomst nekad"
 
-#: templates/whispers/forbidden.html:9
+#: templates/whispers/forbidden.html:11
 msgid "Access denied"
 msgstr "Åtkomst nekad"
 
-#: templates/whispers/forbidden.html:10 whispers/views.py:570
-#: whispers/views.py:721
+#: templates/whispers/forbidden.html:12 whispers/views.py:532
+#: whispers/views.py:677
 msgid "You do not have access to this whisper."
 msgstr "Du har inte åtkomst till denna whisper."
 
-#: templates/whispers/forbidden.html:10
+#: templates/whispers/forbidden.html:12
 msgid "Your IP address is not allowed to access this whisper."
 msgstr "Din IP-adress har inte tillåtelse att komma åt denna whisper."
 
-#: templates/whispers/forbidden.html:12 templates/whispers/submitted.html:12
+#: templates/whispers/forbidden.html:14 templates/whispers/submitted.html:15
 msgid "Create your own whisper"
 msgstr "Skapa din egen whisper"
 
-#: templates/whispers/login.html:4 templates/whispers/login.html:47
+#: templates/whispers/help_tip.html:5
+msgid "More information"
+msgstr "Mer information"
+
+#: templates/whispers/login.html:4 templates/whispers/login.html:52
 msgid "Sign in"
 msgstr "Logga in"
 
-#: templates/whispers/login.html:19
+#: templates/whispers/login.html:22
 msgid "Sign in to continue"
 msgstr "Logga in för att fortsätta"
 
-#: templates/whispers/login.html:34
+#: templates/whispers/login.html:39
 msgid "Username"
 msgstr "Användarnamn"
 
-#: templates/whispers/login.html:37
+#: templates/whispers/login.html:42
 msgid "Enter username…"
 msgstr "Ange användarnamn…"
 
-#: templates/whispers/login.html:43 templates/whispers/view.html:16
+#: templates/whispers/login.html:48 templates/whispers/view.html:33
 msgid "Enter password…"
 msgstr "Ange lösenord…"
 
-#: templates/whispers/login.html:57
+#: templates/whispers/login.html:62
 msgid "or"
 msgstr "eller"
 
-#: templates/whispers/login.html:66
+#: templates/whispers/login.html:71
 msgid "Sign in with"
 msgstr "Logga in med"
 
-#: templates/whispers/login.html:73
+#: templates/whispers/login.html:78
 msgid "No sign-in methods configured."
 msgstr "Inga inloggningsmetoder har konfigurerats."
 
@@ -1559,21 +1576,26 @@ msgstr "Inga inloggningsmetoder har konfigurerats."
 msgid "Waiting for Whisper"
 msgstr "Väntar på whisper"
 
-#: templates/whispers/pending.html:9
+#: templates/whispers/pending.html:12
 msgid "Waiting for whisper…"
 msgstr "Väntar på whisper…"
 
-#: templates/whispers/pending.html:10
+#: templates/whispers/pending.html:13
 msgid ""
 "The whisper hasn't been submitted yet. This page will automatically refresh."
 msgstr "Whispern har inte skickats in ännu. Sidan uppdateras automatiskt."
 
-#: templates/whispers/pending.html:12
+#: templates/whispers/pending.html:15
 #, python-format
 msgid "This request expires at %(expires_at)s."
 msgstr "Denna förfrågan löper ut %(expires_at)s."
 
-#: templates/whispers/pending.html:15 templates/whispers/receives.html:34
+#: templates/whispers/pending.html:17
+#, python-format
+msgid "Last checked %%s"
+msgstr "Senast kontrollerad %%s"
+
+#: templates/whispers/pending.html:22 templates/whispers/receives.html:31
 msgid "← Back to home"
 msgstr "← Tillbaka till startsidan"
 
@@ -1587,7 +1609,7 @@ msgstr "Spara åtkomst"
 
 #: templates/whispers/receive_history_drawer.html:7
 #: templates/whispers/receives.html:4 templates/whispers/receives.html:9
-#: whispers/deployment.py:329 whispers/deployment.py:345
+#: whispers/deployment.py:316 whispers/deployment.py:332
 msgid "Saved receive requests"
 msgstr "Sparade mottagningsförfrågningar"
 
@@ -1628,19 +1650,19 @@ msgstr ""
 msgid "Filter receive requests"
 msgstr "Filtrera mottagningsförfrågningar"
 
-#: templates/whispers/receives.html:18
+#: templates/whispers/receives.html:17
 msgid "All"
 msgstr "Alla"
 
-#: templates/whispers/receives.html:20
+#: templates/whispers/receives.html:18
 msgid "Pending"
 msgstr "Väntande"
 
-#: templates/whispers/receives.html:22
+#: templates/whispers/receives.html:19
 msgid "Completed"
 msgstr "Klara"
 
-#: templates/whispers/receives.html:26
+#: templates/whispers/receives.html:23
 msgid "Clear all"
 msgstr "Rensa alla"
 
@@ -1657,79 +1679,83 @@ msgid "Italic"
 msgstr "Kursiv"
 
 #: templates/whispers/rich_editor.html:11
-msgid "Strikethrough"
-msgstr "Genomstruken"
-
-#: templates/whispers/rich_editor.html:12
 msgid "Inline code"
 msgstr "Kod i text"
 
-#: templates/whispers/rich_editor.html:13
+#: templates/whispers/rich_editor.html:12
 msgid "Link"
 msgstr "Länk"
 
 #: templates/whispers/rich_editor.html:14
-#: templates/whispers/rich_editor.html:56
-msgid "Remove link"
-msgstr "Ta bort länk"
-
-#: templates/whispers/rich_editor.html:16
-msgid "Paragraph"
-msgstr "Stycke"
-
-#: templates/whispers/rich_editor.html:17
-msgid "Heading 1"
-msgstr "Rubrik 1"
-
-#: templates/whispers/rich_editor.html:18
-msgid "Heading 2"
-msgstr "Rubrik 2"
-
-#: templates/whispers/rich_editor.html:19
-msgid "Heading 3"
-msgstr "Rubrik 3"
-
-#: templates/whispers/rich_editor.html:21
 msgid "Bulleted list"
 msgstr "Punktlista"
 
-#: templates/whispers/rich_editor.html:22
+#: templates/whispers/rich_editor.html:15
 msgid "Numbered list"
 msgstr "Numrerad lista"
 
+#: templates/whispers/rich_editor.html:17
+msgid "More formatting"
+msgstr "Mer formatering"
+
+#: templates/whispers/rich_editor.html:20
+msgid "Strikethrough"
+msgstr "Genomstruken"
+
+#: templates/whispers/rich_editor.html:21
+#: templates/whispers/rich_editor.html:60
+msgid "Remove link"
+msgstr "Ta bort länk"
+
+#: templates/whispers/rich_editor.html:22
+msgid "Paragraph"
+msgstr "Stycke"
+
 #: templates/whispers/rich_editor.html:23
+msgid "Heading 1"
+msgstr "Rubrik 1"
+
+#: templates/whispers/rich_editor.html:24
+msgid "Heading 2"
+msgstr "Rubrik 2"
+
+#: templates/whispers/rich_editor.html:25
+msgid "Heading 3"
+msgstr "Rubrik 3"
+
+#: templates/whispers/rich_editor.html:26
 msgid "Quote"
 msgstr "Citat"
 
-#: templates/whispers/rich_editor.html:24
+#: templates/whispers/rich_editor.html:27
 msgid "Code block"
 msgstr "Kodblock"
 
-#: templates/whispers/rich_editor.html:26
+#: templates/whispers/rich_editor.html:30
 msgid "Write raw text without formatting"
 msgstr "Skriv rå text utan formatering"
 
-#: templates/whispers/rich_editor.html:27
+#: templates/whispers/rich_editor.html:31
 msgid "Plain text"
 msgstr "Vanlig text"
 
-#: templates/whispers/rich_editor.html:36
+#: templates/whispers/rich_editor.html:40
 msgid "Insert link"
 msgstr "Infoga länk"
 
-#: templates/whispers/rich_editor.html:41
+#: templates/whispers/rich_editor.html:45
 msgid "URL"
 msgstr "URL"
 
-#: templates/whispers/rich_editor.html:45
+#: templates/whispers/rich_editor.html:49
 msgid "Only http, https, and mailto links are allowed."
 msgstr "Endast http-, https- och mailto-länkar är tillåtna."
 
-#: templates/whispers/rich_editor.html:49
+#: templates/whispers/rich_editor.html:53
 msgid "Link text"
 msgstr "Länktext"
 
-#: templates/whispers/rich_editor.html:61
+#: templates/whispers/rich_editor.html:65
 msgid "Save link"
 msgstr "Spara länk"
 
@@ -1746,15 +1772,15 @@ msgstr ""
 msgid "Time range"
 msgstr "Tidsperiod"
 
-#: templates/whispers/stats.html:16 whispers/stats.py:120
+#: templates/whispers/stats.html:16 whispers/stats.py:103
 msgid "1 day"
 msgstr "1 dag"
 
-#: templates/whispers/stats.html:17 whispers/stats.py:121
+#: templates/whispers/stats.html:17 whispers/stats.py:104
 msgid "1 week"
 msgstr "1 vecka"
 
-#: templates/whispers/stats.html:18 whispers/stats.py:122
+#: templates/whispers/stats.html:18 whispers/stats.py:105
 msgid "1 month"
 msgstr "1 månad"
 
@@ -1794,56 +1820,56 @@ msgstr "Inlämningstrend"
 msgid "Weekly totals"
 msgstr "Veckosummor"
 
-#: templates/whispers/stats.html:39 templates/whispers/stats.html:54
+#: templates/whispers/stats.html:39 templates/whispers/stats.html:67
 msgid "Daily totals"
 msgstr "Dagssummor"
 
-#: templates/whispers/stats.html:51
+#: templates/whispers/stats.html:64
 msgid "No whispers submitted in this period."
 msgstr "Inga whispers har skickats in under denna period."
 
-#: templates/whispers/stats.html:57
+#: templates/whispers/stats.html:70
 msgid "Daily submissions in UTC; first and last days may be partial."
 msgstr ""
 "Dagliga inlämningar i UTC; första och sista dagen kan vara ofullständiga."
 
-#: templates/whispers/stats.html:58
+#: templates/whispers/stats.html:71
 msgid "Date"
 msgstr "Datum"
 
-#: templates/whispers/stats.html:58
+#: templates/whispers/stats.html:71
 msgid "Submitted"
 msgstr "Inskickat"
 
-#: templates/whispers/stats.html:66
+#: templates/whispers/stats.html:79
 msgid "Daily average"
 msgstr "Dagsgenomsnitt"
 
-#: templates/whispers/stats.html:67
+#: templates/whispers/stats.html:80
 msgid "Burn-after-read share"
 msgstr "Andel som raderas efter läsning"
 
-#: templates/whispers/stats.html:68
+#: templates/whispers/stats.html:81
 msgid "Busiest weekday"
 msgstr "Mest aktiva veckodag"
 
-#: templates/whispers/stats.html:68 templates/whispers/stats.html:69
+#: templates/whispers/stats.html:81 templates/whispers/stats.html:82
 msgid "No submissions"
 msgstr "Inga inlämningar"
 
-#: templates/whispers/stats.html:69
+#: templates/whispers/stats.html:82
 msgid "Busiest day"
 msgstr "Mest aktiva dag"
 
-#: templates/whispers/stats.html:74
+#: templates/whispers/stats.html:87
 msgid "Submissions by weekday"
 msgstr "Inlämningar per veckodag"
 
-#: templates/whispers/stats.html:82
+#: templates/whispers/stats.html:95
 msgid "Expiry choices"
 msgstr "Valda giltighetstider"
 
-#: templates/whispers/stats.html:92
+#: templates/whispers/stats.html:105
 msgid ""
 "No whisper identifiers, content, IP addresses, or personal data are stored "
 "in statistics."
@@ -1851,7 +1877,7 @@ msgstr ""
 "Inga whisper-identifierare, inget innehåll, inga IP-adresser och inga "
 "personuppgifter lagras i statistiken."
 
-#: templates/whispers/stats.html:93
+#: templates/whispers/stats.html:106
 msgid ""
 "Receives count completed submissions, not pending requests. Reveals count "
 "ciphertext deliveries, not unique readers or confirmed decryptions."
@@ -1860,7 +1886,7 @@ msgstr ""
 "Visningar räknar leveranser av chiffertext, inte unika läsare eller "
 "bekräftade dekrypteringar."
 
-#: templates/whispers/stats.html:94
+#: templates/whispers/stats.html:107
 msgid ""
 "The current hour and boundary days may be partial. Live totals can reveal "
 "aggregate activity on quiet instances."
@@ -1881,11 +1907,11 @@ msgstr ""
 "Någon har bett dig att dela en whisper med dem. Ditt innehåll krypteras i "
 "din webbläsare innan det når vår server."
 
-#: templates/whispers/submit.html:33
+#: templates/whispers/submit.html:32
 msgid "Enter the whisper here…"
 msgstr "Skriv din whisper här…"
 
-#: templates/whispers/submit.html:57
+#: templates/whispers/submit.html:56
 msgid ""
 "This whisper will be destroyed after being viewed once by the requester."
 msgstr ""
@@ -1895,18 +1921,18 @@ msgstr ""
 msgid "Encrypt & Submit"
 msgstr "Kryptera och skicka in"
 
-#: templates/whispers/submit.html:72
+#: templates/whispers/submit.html:74
 msgid "Whisper submitted!"
 msgstr "Whisper inskickad!"
 
-#: templates/whispers/submit.html:73
+#: templates/whispers/submit.html:75
 msgid ""
 "Your encrypted whisper has been submitted. The requester can now view it."
 msgstr ""
 "Din krypterade whisper har skickats in. Den som skapade förfrågan kan nu "
 "visa den."
 
-#: templates/whispers/submit.html:76
+#: templates/whispers/submit.html:80
 msgid "← Create your own whisper"
 msgstr "← Skapa din egen whisper"
 
@@ -1914,11 +1940,11 @@ msgstr "← Skapa din egen whisper"
 msgid "Already Submitted"
 msgstr "Redan inskickad"
 
-#: templates/whispers/submitted.html:9
+#: templates/whispers/submitted.html:12
 msgid "Whisper already submitted"
 msgstr "Whisper redan inskickad"
 
-#: templates/whispers/submitted.html:10
+#: templates/whispers/submitted.html:13
 msgid ""
 "A whisper has already been submitted for this request. Each request can only "
 "receive one submission."
@@ -1926,111 +1952,108 @@ msgstr ""
 "En whisper har redan skickats in till denna förfrågan. Varje förfrågan kan "
 "bara ta emot en inlämning."
 
-#: templates/whispers/view.html:12
-msgid "Password Required"
-msgstr "Lösenord krävs"
+#: templates/whispers/view.html:4
+msgid "View Whisper"
+msgstr "Visa whisper"
 
-#: templates/whispers/view.html:13
-msgid "This whisper is password-protected. Enter the password to decrypt."
-msgstr "Denna whisper är lösenordsskyddad. Ange lösenordet för att dekryptera."
-
-#: templates/whispers/view.html:19
-msgid "Decrypt"
-msgstr "Dekryptera"
-
-#: templates/whispers/view.html:28
-msgid "Decrypting…"
-msgstr "Dekrypterar…"
-
-#: templates/whispers/view.html:35
-msgid "This whisper has been burned — it can never be viewed again."
-msgstr "Denna whisper har raderats — den kan aldrig visas igen."
-
-#: templates/whispers/view.html:42
+#: templates/whispers/view.html:14 templates/whispers/view.html:203
 msgid "Decrypted Whisper"
 msgstr "Dekrypterad whisper"
 
-#: templates/whispers/view.html:51
+#: templates/whispers/view.html:16
+msgid "This whisper has been burned — it can never be viewed again."
+msgstr "Denna whisper har raderats — den kan aldrig visas igen."
+
+#: templates/whispers/view.html:23
+msgid "Decrypting…"
+msgstr "Dekrypterar…"
+
+#: templates/whispers/view.html:28
+msgid "This whisper is password-protected. Enter the password to decrypt."
+msgstr "Denna whisper är lösenordsskyddad. Ange lösenordet för att dekryptera."
+
+#: templates/whispers/view.html:36
+msgid "Decrypt"
+msgstr "Dekryptera"
+
+#: templates/whispers/view.html:54
 msgid "Copy options"
 msgstr "Kopieringsalternativ"
 
-#: templates/whispers/view.html:59
+#: templates/whispers/view.html:62
 msgid "Copy as Markdown"
 msgstr "Kopiera som Markdown"
 
-#: templates/whispers/view.html:77 templates/whispers/view.html:106
-#: templates/whispers/view.html:117
-msgid "← Create a new whisper"
-msgstr "← Skapa en ny whisper"
-
-#: templates/whispers/view.html:85
-msgid ""
-"This whisper has been burned — it can never be viewed again. Download it now."
-msgstr ""
-"Denna whisper har raderats — den kan aldrig visas igen. Ladda ner den nu."
-
-#: templates/whispers/view.html:93 templates/whispers/view.html:263
-msgid "Decrypted File"
-msgstr "Dekrypterad fil"
-
-#: templates/whispers/view.html:100
+#: templates/whispers/view.html:87
 msgid "Download all"
 msgstr "Ladda ner alla"
 
-#: templates/whispers/view.html:113
-msgid "Decryption Failed"
-msgstr "Dekrypteringen misslyckades"
-
-#: templates/whispers/view.html:114
+#: templates/whispers/view.html:94
 msgid "The link may be incomplete or the whisper may have been tampered with."
 msgstr "Länken kan vara ofullständig eller whispern kan ha manipulerats."
 
-#: templates/whispers/view.html:145
+#: templates/whispers/view.html:102
+msgid "← Create a new whisper"
+msgstr "← Skapa en ny whisper"
+
+#: templates/whispers/view.html:129
 msgid "View"
 msgstr "Visning"
 
-#: templates/whispers/view.html:145
+#: templates/whispers/view.html:129
 msgid "this whisper has unlimited views"
 msgstr "denna whisper har obegränsat antal visningar"
 
-#: templates/whispers/view.html:147
+#: templates/whispers/view.html:131
 msgid "Final view"
 msgstr "Sista visningen"
 
-#: templates/whispers/view.html:147
+#: templates/whispers/view.html:131
 msgid "this whisper has now been destroyed"
 msgstr "denna whisper har nu raderats"
 
-#: templates/whispers/view.html:150
+#: templates/whispers/view.html:134
 msgid "Viewed"
 msgstr "Visad"
 
-#: templates/whispers/view.html:150
+#: templates/whispers/view.html:134
 msgid "view(s) remaining"
 msgstr "visningar kvar"
 
-#: templates/whispers/view.html:252
+#: templates/whispers/view.html:161
+msgid "Decryption Failed"
+msgstr "Dekrypteringen misslyckades"
+
+#: templates/whispers/view.html:250
 msgid "Download"
 msgstr "Ladda ner"
 
-#: templates/whispers/view.html:267
+#: templates/whispers/view.html:260
+msgid "Decrypted File"
+msgstr "Dekrypterad fil"
+
+#: templates/whispers/view.html:264
 msgid "Decrypted Files"
 msgstr "Dekrypterade filer"
 
-#: templates/whispers/view.html:268
+#: templates/whispers/view.html:265
 #, python-format
 msgid "%%s files — %%s total"
 msgstr "%%s filer — %%s totalt"
 
-#: templates/whispers/view.html:333
+#: templates/whispers/view.html:331
 msgid "Wrong password. Please try again."
 msgstr "Fel lösenord. Försök igen."
 
-#: templates/whispers/view.html:340
+#: templates/whispers/view.html:338
 msgid "No encrypted data available. The psst may have already been viewed."
 msgstr "Inga krypterade data finns tillgängliga. Whispern kan redan ha visats."
 
-#: templates/whispers/view.html:367
+#: templates/whispers/view.html:351
+msgid "Password Required"
+msgstr "Lösenord krävs"
+
+#: templates/whispers/view.html:366
 msgid "Decryption failed. The link may be incomplete or corrupted."
 msgstr ""
 "Dekrypteringen misslyckades. Länken kan vara ofullständig eller skadad."
@@ -2047,7 +2070,7 @@ msgstr "Visa whispers"
 msgid "Create receive requests and manage their reader access"
 msgstr "Skapa mottagningsbegäranden och hantera deras läsåtkomst"
 
-#: whispers/api_tokens.py:127
+#: whispers/api_tokens.py:117
 msgid ""
 "The redirect address must be a loopback address such as http://127.0.0.1:"
 "<port>/callback or http://[::1]:<port>/callback, or a browser extension "
@@ -2057,39 +2080,39 @@ msgstr ""
 "<port>/callback eller http://[::1]:<port>/callback, eller en adress för ett "
 "webbläsartillägg som den här servern tillåter."
 
-#: whispers/api_tokens.py:143
+#: whispers/api_tokens.py:133
 msgid "Unsupported response type."
 msgstr "Svarstypen stöds inte."
 
-#: whispers/api_tokens.py:149
+#: whispers/api_tokens.py:136
 msgid "The client must use the S256 code challenge method."
 msgstr "Klienten måste använda S256-metoden för code challenge."
 
-#: whispers/api_tokens.py:153
+#: whispers/api_tokens.py:139
 msgid "The code challenge is missing or invalid."
 msgstr "Code challenge saknas eller är ogiltig."
 
-#: whispers/api_tokens.py:156
+#: whispers/api_tokens.py:142
 msgid "The state parameter is missing or invalid."
 msgstr "State-parametern saknas eller är ogiltig."
 
-#: whispers/api_tokens.py:159
+#: whispers/api_tokens.py:145
 msgid "The client name is invalid."
 msgstr "Klientnamnet är ogiltigt."
 
-#: whispers/api_tokens.py:162
+#: whispers/api_tokens.py:148
 msgid "The client requested an unknown scope."
 msgstr "Klienten begärde ett okänt scope."
 
-#: whispers/api_tokens.py:202
+#: whispers/api_tokens.py:188
 msgid "The authorization code is invalid or expired."
 msgstr "Auktoriseringskoden är ogiltig eller har upphört."
 
-#: whispers/api_tokens.py:255
+#: whispers/api_tokens.py:235
 msgid "The code verifier is missing or invalid."
 msgstr "Code verifier saknas eller är ogiltig."
 
-#: whispers/api_tokens.py:315
+#: whispers/api_tokens.py:287
 msgid "This token does not have the required scope."
 msgstr "Den här token har inte det scope som krävs."
 
@@ -2103,8 +2126,8 @@ msgid "Sign-in options: %(methods)s"
 msgstr "Inloggningsalternativ: %(methods)s"
 
 #: whispers/deployment.py:57 whispers/deployment.py:75
-#: whispers/deployment.py:85 whispers/deployment.py:98
-#: whispers/deployment.py:111
+#: whispers/deployment.py:85 whispers/deployment.py:95
+#: whispers/deployment.py:105
 msgid "Sign-in"
 msgstr "Inloggning"
 
@@ -2120,19 +2143,15 @@ msgstr ""
 "Alla som kan nå den här webbplatsen kan skapa whispers. För att visa en "
 "whisper eller skicka in till en begäran behövs bara länken."
 
-#: whispers/deployment.py:76
-msgid "Required"
-msgstr "Krävs"
-
 #: whispers/deployment.py:78
 msgid "You must sign in to create whispers and requests."
 msgstr "Du måste logga in för att skapa whispers och begäranden."
 
-#: whispers/deployment.py:86 whispers/deployment.py:99
+#: whispers/deployment.py:86 whispers/deployment.py:96
 msgid "Partly required"
 msgstr "Delvis krävs"
 
-#: whispers/deployment.py:89
+#: whispers/deployment.py:88
 msgid ""
 "You must sign in to create whispers, but you can create receive requests "
 "without signing in."
@@ -2140,7 +2159,7 @@ msgstr ""
 "Du måste logga in för att skapa whispers, men du kan skapa "
 "mottagningsbegäranden utan att logga in."
 
-#: whispers/deployment.py:102
+#: whispers/deployment.py:98
 msgid ""
 "You can create whispers without signing in, but you must sign in to create "
 "receive requests."
@@ -2148,32 +2167,32 @@ msgstr ""
 "Du kan skapa whispers utan att logga in, men du måste logga in för att skapa "
 "mottagningsbegäranden."
 
-#: whispers/deployment.py:112 whispers/deployment.py:207
-#: whispers/deployment.py:330
+#: whispers/deployment.py:106 whispers/deployment.py:197
+#: whispers/deployment.py:317
 msgid "Optional"
 msgstr "Valfritt"
 
-#: whispers/deployment.py:114
+#: whispers/deployment.py:108
 msgid "You can create whispers without signing in."
 msgstr "Du kan skapa whispers utan att logga in."
 
-#: whispers/deployment.py:124 whispers/deployment.py:133
+#: whispers/deployment.py:116 whispers/deployment.py:125
 msgid "Viewing whispers"
 msgstr "Visa whispers"
 
-#: whispers/deployment.py:125 whispers/deployment.py:149
+#: whispers/deployment.py:117 whispers/deployment.py:139
 msgid "Sign-in required"
 msgstr "Inloggning krävs"
 
-#: whispers/deployment.py:127
+#: whispers/deployment.py:119
 msgid "You must sign in to view any whisper, in addition to having its link."
 msgstr "Du måste logga in för att visa en whisper, utöver att ha dess länk."
 
-#: whispers/deployment.py:134 whispers/deployment.py:158
+#: whispers/deployment.py:126 whispers/deployment.py:148
 msgid "Link only"
 msgstr "Endast länk"
 
-#: whispers/deployment.py:137
+#: whispers/deployment.py:129
 msgid ""
 "Anyone with the full link can view a whisper without signing in, unless its "
 "creator requires sign-in for that whisper."
@@ -2181,16 +2200,16 @@ msgstr ""
 "Alla med den fullständiga länken kan visa en whisper utan att logga in, om "
 "inte skaparen kräver inloggning för just den whispern."
 
-#: whispers/deployment.py:148 whispers/deployment.py:157
+#: whispers/deployment.py:138 whispers/deployment.py:147
 msgid "Submitting to requests"
 msgstr "Skicka in till begäranden"
 
-#: whispers/deployment.py:151
+#: whispers/deployment.py:141
 msgid "You must sign in to submit a whisper to a receive request."
 msgstr ""
 "Du måste logga in för att skicka in en whisper till en mottagningsbegäran."
 
-#: whispers/deployment.py:161
+#: whispers/deployment.py:151
 msgid ""
 "Anyone with a submit link can submit a whisper without signing in, unless "
 "the request's creator requires sign-in."
@@ -2198,25 +2217,25 @@ msgstr ""
 "Alla med en inskickningslänk kan skicka in en whisper utan att logga in, om "
 "inte begärans skapare kräver inloggning."
 
-#: whispers/deployment.py:166
+#: whispers/deployment.py:156
 msgid "Restricted receive access"
 msgstr "Begränsad läsåtkomst för mottagning"
 
-#: whispers/deployment.py:172 whispers/deployment.py:233
-#: whispers/deployment.py:264 whispers/deployment.py:291
-#: whispers/deployment.py:318 whispers/deployment.py:346
+#: whispers/deployment.py:162 whispers/deployment.py:220
+#: whispers/deployment.py:251 whispers/deployment.py:278
+#: whispers/deployment.py:305 whispers/deployment.py:333
 msgid "Off"
 msgstr "Av"
 
-#: whispers/deployment.py:174
+#: whispers/deployment.py:164
 msgid "Receive requests cannot be limited to specific accounts."
 msgstr "Mottagningsbegäranden kan inte begränsas till specifika konton."
 
-#: whispers/deployment.py:181
+#: whispers/deployment.py:171
 msgid "Always on"
 msgstr "Alltid på"
 
-#: whispers/deployment.py:184
+#: whispers/deployment.py:174
 msgid ""
 "New receive requests can only be read by their creator and the accounts they "
 "approve, and creators cannot turn this off when changing access. Existing "
@@ -2226,11 +2245,11 @@ msgstr ""
 "skaparen godkänner, och skapare kan inte stänga av det när åtkomsten ändras. "
 "Befintliga begäranden behåller sin nuvarande åtkomstinställning."
 
-#: whispers/deployment.py:195
+#: whispers/deployment.py:185
 msgid "On by default"
 msgstr "På som standard"
 
-#: whispers/deployment.py:198
+#: whispers/deployment.py:188
 msgid ""
 "New receive requests are limited to their creator and approved accounts "
 "unless the creator turns this off."
@@ -2238,7 +2257,7 @@ msgstr ""
 "Nya mottagningsbegäranden begränsas till sin skapare och godkända konton om "
 "inte skaparen stänger av det."
 
-#: whispers/deployment.py:210
+#: whispers/deployment.py:199
 msgid ""
 "Creators can limit receive requests to themselves and the accounts they "
 "approve."
@@ -2246,15 +2265,15 @@ msgstr ""
 "Skapare kan begränsa mottagningsbegäranden till sig själva och de konton de "
 "godkänner."
 
-#: whispers/deployment.py:219 whispers/deployment.py:232
+#: whispers/deployment.py:206 whispers/deployment.py:219
 msgid "Command-line sign-in"
 msgstr "Inloggning från kommandoraden"
 
-#: whispers/deployment.py:220 whispers/deployment.py:250
+#: whispers/deployment.py:207 whispers/deployment.py:237
 msgid "Available"
 msgstr "Tillgänglig"
 
-#: whispers/deployment.py:223
+#: whispers/deployment.py:210
 msgid ""
 "Programs such as the command-line tool can sign in through this site after "
 "you approve them, and get a token that expires. You can revoke these tokens "
@@ -2264,16 +2283,16 @@ msgstr ""
 "du har godkänt dem och får en token som upphör. Du kan återkalla dessa token "
 "från din kontomeny."
 
-#: whispers/deployment.py:235
+#: whispers/deployment.py:222
 msgid "Programs such as the command-line tool cannot sign in to this site."
 msgstr ""
 "Program som kommandoradsverktyget kan inte logga in på den här webbplatsen."
 
-#: whispers/deployment.py:249 whispers/deployment.py:263
+#: whispers/deployment.py:236 whispers/deployment.py:250
 msgid "Email notifications"
 msgstr "E-postaviseringar"
 
-#: whispers/deployment.py:253
+#: whispers/deployment.py:240
 msgid ""
 "You can have an email sent when a whisper is created or submitted. The email "
 "never contains the decryption key."
@@ -2281,19 +2300,19 @@ msgstr ""
 "Du kan få ett e-postmeddelande skickat när en whisper skapas eller skickas "
 "in. E-postmeddelandet innehåller aldrig dekrypteringsnyckeln."
 
-#: whispers/deployment.py:266
+#: whispers/deployment.py:253
 msgid "This site does not send email notifications."
 msgstr "Den här webbplatsen skickar inga e-postaviseringar."
 
-#: whispers/deployment.py:275 whispers/deployment.py:290
+#: whispers/deployment.py:262 whispers/deployment.py:277
 msgid "Usage statistics"
 msgstr "Användningsstatistik"
 
-#: whispers/deployment.py:276 whispers/deployment.py:303
+#: whispers/deployment.py:263 whispers/deployment.py:290
 msgid "On"
 msgstr "På"
 
-#: whispers/deployment.py:279
+#: whispers/deployment.py:266
 msgid ""
 "Anonymous hourly counts of created and revealed whispers are kept for up to "
 "a year. No content, keys, identifiers, IP addresses, or accounts are "
@@ -2303,15 +2322,15 @@ msgstr ""
 "ett år. Inget innehåll och inga nycklar, identifierare, IP-adresser eller "
 "konton registreras."
 
-#: whispers/deployment.py:293
+#: whispers/deployment.py:280
 msgid "No usage statistics are collected."
 msgstr "Ingen användningsstatistik samlas in."
 
-#: whispers/deployment.py:302 whispers/deployment.py:317
+#: whispers/deployment.py:289 whispers/deployment.py:304
 msgid "Formatted text"
 msgstr "Formaterad text"
 
-#: whispers/deployment.py:306
+#: whispers/deployment.py:293
 msgid ""
 "Whispers can use headings, lists, links, and code, written in a Markdown "
 "editor, or be written as plain text. Formatting stays inside the encrypted "
@@ -2321,11 +2340,11 @@ msgstr ""
 "Markdown-redigerare, eller skrivas som vanlig text. Formateringen stannar "
 "inuti den krypterade whispern."
 
-#: whispers/deployment.py:320
+#: whispers/deployment.py:307
 msgid "Whispers are written and shown as plain text."
 msgstr "Whispers skrivs och visas som vanlig text."
 
-#: whispers/deployment.py:333
+#: whispers/deployment.py:320
 msgid ""
 "You can choose to keep your receive requests, with their view links and "
 "labels, in this browser. Anyone with access to the browser profile can then "
@@ -2335,7 +2354,7 @@ msgstr ""
 "etiketter, i den här webbläsaren. Alla med åtkomst till webbläsarprofilen "
 "kan då öppna dessa whisper. Inget extra skickas till servern."
 
-#: whispers/deployment.py:349
+#: whispers/deployment.py:335
 msgid ""
 "Receive requests are not saved in your browser. Keep the view link somewhere "
 "safe yourself."
@@ -2343,23 +2362,23 @@ msgstr ""
 "Mottagningsförfrågningar sparas inte i din webbläsare. Förvara själv "
 "visningslänken på ett säkert ställe."
 
-#: whispers/deployment.py:359
+#: whispers/deployment.py:343
 msgid "File size limit"
 msgstr "Gräns för filstorlek"
 
-#: whispers/deployment.py:362
+#: whispers/deployment.py:346
 msgid "Maximum total size of the files attached to a single whisper."
 msgstr "Största totala storlek på filerna som bifogas en enskild whisper."
 
-#: whispers/deployment.py:371 whispers/deployment.py:385
+#: whispers/deployment.py:355 whispers/deployment.py:369
 msgid "Encrypted storage"
 msgstr "Krypterad lagring"
 
-#: whispers/deployment.py:372
+#: whispers/deployment.py:356
 msgid "Saved to disk"
 msgstr "Sparas på disk"
 
-#: whispers/deployment.py:375
+#: whispers/deployment.py:359
 msgid ""
 "Encrypted whispers are stored in Redis with persistence enabled, so they "
 "survive server restarts until they expire."
@@ -2367,11 +2386,11 @@ msgstr ""
 "Krypterade whispers lagras i Redis med beständig lagring aktiverad, så de "
 "överlever omstarter av servern tills de upphör att gälla."
 
-#: whispers/deployment.py:386
+#: whispers/deployment.py:370
 msgid "Memory only"
 msgstr "Endast i minnet"
 
-#: whispers/deployment.py:389
+#: whispers/deployment.py:372
 msgid ""
 "Encrypted whispers live only in memory and are lost if the server restarts."
 msgstr ""
@@ -2382,74 +2401,116 @@ msgstr ""
 msgid "Authentication required"
 msgstr "Inloggning krävs"
 
-#: whispers/middleware.py:102
+#: whispers/middleware.py:101
 msgid "The API token is invalid, expired or revoked."
 msgstr "API-token är ogiltig, har upphört eller har återkallats."
 
-#: whispers/stats.py:92
+#: whispers/stats.py:75
 msgid "Monday"
 msgstr "Måndag"
 
-#: whispers/stats.py:93
+#: whispers/stats.py:76
 msgid "Tuesday"
 msgstr "Tisdag"
 
-#: whispers/stats.py:94
+#: whispers/stats.py:77
 msgid "Wednesday"
 msgstr "Onsdag"
 
-#: whispers/stats.py:95
+#: whispers/stats.py:78
 msgid "Thursday"
 msgstr "Torsdag"
 
-#: whispers/stats.py:96
+#: whispers/stats.py:79
 msgid "Friday"
 msgstr "Fredag"
 
-#: whispers/stats.py:97
+#: whispers/stats.py:80
 msgid "Saturday"
 msgstr "Lördag"
 
-#: whispers/stats.py:98
+#: whispers/stats.py:81
 msgid "Sunday"
 msgstr "Söndag"
 
-#: whispers/stats.py:118
+#: whispers/stats.py:101
 msgid "5 minutes"
 msgstr "5 minuter"
 
-#: whispers/stats.py:119
+#: whispers/stats.py:102
 msgid "1 hour"
 msgstr "1 timme"
 
-#: whispers/token_views.py:131
+#: whispers/token_views.py:121
 msgid "You denied access."
 msgstr "Du nekade åtkomst."
 
-#: whispers/token_views.py:228
+#: whispers/token_views.py:208
 msgid "Send the API token to revoke in the Authorization header."
 msgstr "Skicka den API-token som ska återkallas i Authorization-headern."
 
-#: whispers/views.py:75
+#: whispers/views.py:73
 msgid "Whisper storage is temporarily unavailable. Please try again later."
 msgstr ""
 "Lagringen för whispers är tillfälligt otillgänglig. Försök igen senare."
 
-#: whispers/views.py:206 whispers/views.py:864 whispers/views.py:969
+#: whispers/views.py:196 whispers/views.py:807 whispers/views.py:896
 msgid "Enter the verified primary email of each additional reader."
 msgstr "Ange varje ytterligare läsares verifierade primära e-postadress."
 
-#: whispers/views.py:847
+#: whispers/views.py:795
 msgid "Receive reader restrictions are not enabled."
 msgstr "Läsarbegränsningar för mottagning är inte aktiverade."
 
-#: whispers/views.py:851
+#: whispers/views.py:797
 msgid "Sign in to manage reader access."
 msgstr "Logga in för att hantera läsåtkomst."
 
-#: whispers/views.py:855 whispers/views.py:960
+#: whispers/views.py:800 whispers/views.py:889
 msgid "Enable restricted access before adding readers."
 msgstr "Aktivera begränsad åtkomst innan du lägger till läsare."
+
+#~ msgid ""
+#~ "This whisper has been burned — it can never be viewed again. Download it "
+#~ "now."
+#~ msgstr ""
+#~ "Denna whisper har raderats — den kan aldrig visas igen. Ladda ner den nu."
+
+#~ msgid "Zero-knowledge secret sharing"
+#~ msgstr "Dela hemligheter utan insyn"
+
+#~ msgid "Burn-after-reading whisper"
+#~ msgstr "Whisper som raderas efter läsning"
+
+#~ msgid ""
+#~ "This whisper will be permanently destroyed after you view it. Click below "
+#~ "when you are ready."
+#~ msgstr ""
+#~ "Denna whisper raderas permanent när du har visat den. Klicka nedan när du "
+#~ "är redo."
+
+#, python-format
+#~ msgid ""
+#~ "This whisper can be viewed up to %(n)s times in total before it is "
+#~ "destroyed. Click below to reveal it."
+#~ msgstr ""
+#~ "Denna whisper kan visas upp till %(n)s gånger totalt innan den raderas. "
+#~ "Klicka nedan för att visa den."
+
+#~ msgid "Click below to decrypt and view this whisper."
+#~ msgstr "Klicka nedan för att dekryptera och visa denna whisper."
+
+#~ msgid "3 views"
+#~ msgstr "3 visningar"
+
+#~ msgid "5 views"
+#~ msgstr "5 visningar"
+
+#~ msgid "10 views"
+#~ msgstr "10 visningar"
+
+#~ msgid "Custom…"
+#~ msgstr "Anpassat…"
 
 #~ msgid ""
 #~ "Receive requests can only be read by their creator and the accounts they "

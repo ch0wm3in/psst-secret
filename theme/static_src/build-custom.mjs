@@ -38,6 +38,8 @@ await build({
         scripts('receive-history.js'),
         scripts('rich-text.js'),
         scripts('secret-generator.js'),
+        scripts('motion.js'),
+        scripts('whisper-options.js'),
         scripts('theme-preference.js'),
         scripts('wordlist-en.js'),
     ],

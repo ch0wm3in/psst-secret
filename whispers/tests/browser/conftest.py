@@ -117,6 +117,20 @@ def page(page):
     return page
 
 
+EXPIRY_STOPS = ["5m", "1h", "1d", "1w", "1M"]
+MAX_VIEWS_STOPS = [1, 3, 5, 10, 0]
+
+
+def set_whisper_option(page, name, value):
+    """Set expiry or max views on the create page's sliders; other view counts are typed."""
+    if name == "expiry":
+        page.locator("#expiry").fill(str(EXPIRY_STOPS.index(value)))
+    elif int(value) in MAX_VIEWS_STOPS:
+        page.locator("#max-views").fill(str(MAX_VIEWS_STOPS.index(int(value))))
+    else:
+        page.locator("#max-views-custom").fill(str(value))
+
+
 @pytest.fixture
 def create_whisper(page, app_url):
     def create(kind="send", content="A private browser-only whisper", files=None, **fields):
@@ -129,13 +143,13 @@ def create_whisper(page, app_url):
         else:
             page.locator("#whisper").fill(content)
         for name, value in fields.items():
-            if name not in ("expiry", "max_views", "max_views_custom"):
-                page.locator("#advanced-options").evaluate("element => element.open = true")
+            if name in ("expiry", "max_views"):
+                set_whisper_option(page, name, value)
+                continue
+            page.locator("#advanced-options").evaluate("element => element.open = true")
             field = page.locator("#" + name.replace("_", "-"))
             if isinstance(value, bool):
                 field.set_checked(value)
-            elif name in ("expiry", "max_views"):
-                field.select_option(str(value))
             else:
                 field.fill(str(value))
         if kind == "receive":

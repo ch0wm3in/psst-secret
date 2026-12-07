@@ -1,11 +1,15 @@
 {% load i18n %}
-<label hidden class="inline-flex items-center gap-2 text-xs text-gray-400">
-    {% trans "Theme" %}
-    <select id="theme-selector" class="rounded border border-gray-700 bg-gray-800 px-2 py-1 text-gray-300 focus-visible:ring-2 focus-visible:ring-brand-500">
+{# Compact (swatch only) in the header from sm and on sign-in; full width with its name in the phone menu. #}
+<label hidden class="psst-theme-pick{% if compact %} psst-theme-pick-compact{% endif %}">
+    <span class="psst-theme-pick-label">{% trans "Theme" %}</span>
+    <span class="psst-chip">
+    <span class="psst-swatch" aria-hidden="true"></span>
+    <select id="theme-selector" title="{% trans "Theme" %}">
         <option value="dark">{% trans "Dark" %}</option>
         <option value="light">{% trans "Light" %}</option>
         <option value="terminal">{% trans "Terminal" %}</option>
         <option value="high-contrast">{% trans "High contrast" %}</option>
         <option value="dracula">{% trans "Dracula" %}</option>
     </select>
+    </span>
 </label>
