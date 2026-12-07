@@ -15,7 +15,8 @@
 
     function printStrip(el) {
         if (reduce.matches) return;
-        el.querySelectorAll('.psst-strip').forEach(strip => {
+        const strips = el.matches('.psst-strip') ? [el] : el.querySelectorAll('.psst-strip');
+        strips.forEach(strip => {
             gsap.fromTo(strip, { clipPath: 'inset(0 100% 0 0)' },
                 { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: 'power2.inOut', delay: 0.15, clearProps: 'clipPath' });
         });

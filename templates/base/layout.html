@@ -15,8 +15,8 @@
                 <span{% if hide_nav_brand_name %} class="sr-only"{% endif %} data-nav-brand-name>{{ brand_name }}</span>
             </a>
             <div class="flex items-center gap-1 sm:gap-2">
-                <div class="relative" x-data="{ menu: false }" @click.outside="menu = false" @keydown.escape="menu = false">
-                <button type="button" class="psst-btn-quiet sm:hidden" @click="menu = !menu" :aria-expanded="menu.toString()" aria-expanded="false" aria-controls="nav-links">
+                <div class="relative" x-data="{ menu: false }" @click.outside="menu = false" @keydown.escape="if (menu) { menu = false; $refs.menuToggle.focus(); }">
+                <button type="button" x-ref="menuToggle" class="psst-btn-quiet sm:hidden" @click="menu = !menu" :aria-expanded="menu.toString()" aria-expanded="false" aria-controls="nav-links">
                     {% icon "bars-3" class="size-4" %} {% trans "Menu" %}
                 </button>
                 <div id="nav-links" class="psst-navlinks" :data-open="menu ? 'true' : 'false'" data-open="false">

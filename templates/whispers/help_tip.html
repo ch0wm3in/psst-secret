@@ -3,7 +3,7 @@ Help tip beside a field label. Opens on hover, keyboard focus, or tap; Escape cl
 Pass `tip` (translated text), `tip_id`, and optionally `tip_align="end"` near a right edge.
 {% endcomment %}<span class="relative inline-flex" x-data="{ tip: false }" @mouseenter="tip = true" @mouseleave="tip = false" @keydown.escape="tip = false">
     <button type="button" class="psst-help" aria-label="{% trans 'More information' %}" aria-describedby="{{ tip_id }}"
-        :aria-expanded="tip.toString()" aria-expanded="false" @click="tip = !tip" @focus="tip = true" @blur="tip = false">?</button>
+        :aria-expanded="tip.toString()" aria-expanded="false" @click="tip = true" @focus="tip = true" @blur="tip = false">?</button>
     <span id="{{ tip_id }}" role="tooltip" x-show="tip" x-cloak
         class="psst-tip {% if tip_align == 'end' %}right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2{% else %}left-0 sm:left-1/2 sm:-translate-x-1/2{% endif %}">{{ tip }}</span>
 </span>
