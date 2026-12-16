@@ -36,6 +36,6 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@noble/post-quantum": "0.7.1"
+    "@noble/post-quantum": "0.8.0"
   }
 }
